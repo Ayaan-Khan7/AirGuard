@@ -27,3 +27,6 @@ frontend/dist/
 Thumbs.db
 .vscode/
 .idea/
+
+# Personal interview notes (kept local, not published)
+docs/interview_prep.md

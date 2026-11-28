@@ -13,6 +13,8 @@ Background (CPCB report, §2.5 and §3.3):
 
 Run from the repo root:   python analysis/src/hidden_risk.py
 """
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -20,7 +22,7 @@ import aqi
 import cleaning
 import eda
 
-PROCESSED = cleaning.ROOT / "data" / "processed"
+PROCESSED = cleaning.PROCESSED_DIR
 JSON_DIR = PROCESSED / "hidden_risk"
 FLAGS_PATH = PROCESSED / "hidden_risk_daily.parquet"
 
@@ -148,6 +150,7 @@ def _population(flags: pd.DataFrame) -> pd.DataFrame:
 
 
 def hidden_share(flags: pd.DataFrame, by: list[str] | None = None) -> pd.DataFrame:
+    """Hidden-risk days as % of Satisfactory/Moderate days, overall or grouped by `by`."""
     d = _population(flags).assign(
         ok=lambda x: x["category"].isin(OK_CATEGORIES),
         satisfactory_hidden=lambda x: x["hidden_risk"] & (x["category"] == "Satisfactory"),
@@ -251,7 +254,8 @@ DEFINITION = {
 }
 
 
-def export_all() -> list:
+def export_all() -> list[Path]:
+    """Flag every day, write hidden_risk_daily.parquet and the JSON files the API serves."""
     aqi_daily = pd.read_parquet(PROCESSED / "aqi_daily.parquet")
     flags = add_flags(aqi_daily)
     flags.to_parquet(FLAGS_PATH, index=False)

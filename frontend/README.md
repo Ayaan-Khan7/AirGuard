@@ -1,0 +1,49 @@
+# AQI Insight frontend (React + TypeScript + Vite)
+
+## Run locally
+
+Start the backend first (see `backend/README.md`), then:
+```powershell
+cd frontend
+npm install
+copy .env.example .env.local      # VITE_API_URL=http://127.0.0.1:8000
+npm run dev                        # http://localhost:5173
+```
+The backend's `CORS_ORIGINS` must include the frontend's address (default: `http://localhost:5173`).
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | development server with hot reload |
+| `npm run build` | strict type-check (`tsc -b`) + production build into `dist/` |
+| `npm test` | unit and component tests (Vitest + Testing Library) |
+| `npm run lint` | oxlint |
+| `npm run gen:api` | regenerate `src/api/schema.d.ts` from `openapi.json` |
+
+## Keeping types in sync with the backend
+
+`src/api/schema.d.ts` is **generated** from the backend's OpenAPI schema. Never edit it by hand.
+After changing a backend schema, export the spec and regenerate:
+```powershell
+cd backend
+python -c "import json; from app.main import create_app; from app.config import Settings; json.dump(create_app(Settings(_env_file=None)).openapi(), open('../frontend/openapi.json','w',encoding='utf-8'), indent=1)"
+cd ..\frontend
+npm run gen:api
+npm run build      # the type-check will now flag any code that no longer matches
+```
+
+## Structure
+
+```
+src/
+  api/         client.ts (fetch + errors), hooks.ts (React Query), types.ts, schema.d.ts (generated)
+  components/  Layout, CitySelect, ui.tsx (badge, loading/error/empty, wake-up banner)
+  lib/aqi.ts   CPCB categories, official colours + health statements, pollutant labels
+  pages/       Home, CityExplorer, HiddenRisk, Events, Forecast, Calculator, About
+```
+
+## Design decisions
+
+* **CPCB colours with text labels:** colours come from CPCB's AQI calculator; a category is never shown by colour alone.
+* **One chart per pollutant** in City Explorer: AQI (index), µg/m³ and mg/m³ never share one axis.
+* **Cold starts:** if any request runs over 4 s, a banner explains the free server is waking up; requests time out after 90 s.
+* **Pages load on demand** (`React.lazy`), so the Home page doesn't download the charting library.

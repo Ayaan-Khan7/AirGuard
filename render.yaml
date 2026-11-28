@@ -1,0 +1,30 @@
+# Render Blueprint: Dashboard -> New -> Blueprint -> pick this repo.
+# Spec: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: aqi-insight-api
+    runtime: docker
+    plan: free
+    region: singapore              # closest Render region to India
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .               # repo root: the image needs analysis/, data/, models/
+    healthCheckPath: /api/v1/health
+    # Deploy a new commit on main only after GitHub Actions CI passes.
+    autoDeployTrigger: checksPass
+    envVars:
+      # sync: false = Render asks for the value when the Blueprint is created.
+      # Secrets are never written in this file.
+      - key: CORS_ORIGINS          # your Vercel URL, e.g. https://aqi-insight.vercel.app (no trailing slash)
+        sync: false
+      - key: WAQI_TOKEN
+        sync: false
+      - key: OPENAQ_API_KEY
+        sync: false
+      # OpenAQ first: it reports measured concentrations; WAQI values are converted from US AQI.
+      - key: LIVE_PROVIDERS
+        value: openaq,waqi
+      # Behind Render's proxy, the visitor's IP arrives in X-Forwarded-For.
+      - key: TRUST_PROXY_HEADERS
+        value: "true"
+      - key: LOG_LEVEL
+        value: INFO

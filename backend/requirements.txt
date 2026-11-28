@@ -1,0 +1,18 @@
+# Backend runtime dependencies (Python 3.11). Pinned to the versions tested.
+# The analysis package (aqi.py, features.py, models.py, hidden_risk.py) is
+# installed separately, from the repo root:   uv pip install -e analysis
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+pydantic==2.14.4
+pydantic-settings==2.16.3
+httpx==0.29.0
+
+# Needed by the analysis modules and the saved model. These MUST match the
+# versions the model was trained with (see models/aqi_next_day_v1.json).
+pandas==3.1.1
+numpy==2.4.6
+pyarrow==26.0.1
+scikit-learn==1.9.1
+xgboost==3.2.0
+shap==0.51.0
+joblib==1.6.0

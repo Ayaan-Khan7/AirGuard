@@ -18,11 +18,12 @@ import pandas as pd
 import aqi
 import cleaning
 
-OUT_PATH = cleaning.ROOT / "data" / "processed" / "aqi_daily.parquet"
+OUT_PATH = cleaning.PROCESSED_DIR / "aqi_daily.parquet"
 AQI_POLLUTANTS = ["PM2.5", "PM10", "NO2", "SO2", "CO", "O3", "NH3"]
 
 
 def build(hourly_clean: pd.DataFrame) -> pd.DataFrame:
+    """Cleaned hourly rows -> one row per city-day with CPCB inputs, sub-indices and AQI."""
     parts = []
     for city, h in hourly_clean.groupby("City"):          # never mix cities
         daily = aqi.daily_inputs_from_hourly(h.set_index("Datetime")[AQI_POLLUTANTS])
@@ -34,7 +35,8 @@ def build(hourly_clean: pd.DataFrame) -> pd.DataFrame:
     return out[first + [c for c in out.columns if c not in first]]
 
 
-def main():
+def main() -> None:
+    """Clean the hourly file, build the daily AQI table and write it."""
     raw = cleaning.load_raw_hourly()
     hourly, log = cleaning.clean_hourly(raw)
     cleaning.HOURLY_LOG_PATH.parent.mkdir(parents=True, exist_ok=True)

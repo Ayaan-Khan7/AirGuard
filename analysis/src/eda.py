@@ -10,13 +10,15 @@ Run from the repo root:   python analysis/src/eda.py
 """
 import json
 from datetime import date
+from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
 
 import cleaning
 
-PROCESSED = cleaning.ROOT / "data" / "processed"
+PROCESSED = cleaning.PROCESSED_DIR
 JSON_DIR = PROCESSED / "eda"
 
 CORE = ["PM2.5", "PM10", "NO2", "SO2", "CO", "O3"]
@@ -45,7 +47,8 @@ DIWALI_WEEK = 3          # Diwali day ± 3 days
 DIWALI_SURROUND = 17     # compared with days 4..17 before and after
 
 
-def load():
+def load() -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Return (aqi_daily, city_day_clean) from data/processed."""
     aqi_daily = pd.read_parquet(PROCESSED / "aqi_daily.parquet")
     clean = pd.read_parquet(PROCESSED / "city_day_clean.parquet")
     return aqi_daily, clean
@@ -61,6 +64,7 @@ def observed_only(clean: pd.DataFrame) -> pd.DataFrame:
 
 
 def add_season(df: pd.DataFrame) -> pd.DataFrame:
+    """Add `month` and `season` columns (seasons as defined in SEASON_OF_MONTH)."""
     return df.assign(month=df["Date"].dt.month,
                      season=df["Date"].dt.month.map(SEASON_OF_MONTH))
 
@@ -131,7 +135,7 @@ def category_share_by_month(aqi_daily: pd.DataFrame) -> pd.DataFrame:
 # --------------------------------------------------------------------------- #
 # 3. Correlations
 # --------------------------------------------------------------------------- #
-def spearman_within_cities(clean: pd.DataFrame, cols=cleaning.POLLUTANTS,
+def spearman_within_cities(clean: pd.DataFrame, cols: list[str] = cleaning.POLLUTANTS,
                            min_pairs: int = 100) -> pd.DataFrame:
     """Spearman correlation for every pollutant pair, computed INSIDE each city
     (observed values only), then summarised across cities.
@@ -159,7 +163,8 @@ def spearman_within_cities(clean: pd.DataFrame, cols=cleaning.POLLUTANTS,
     return summary.sort_values("median_rho", key=abs, ascending=False).reset_index(drop=True)
 
 
-def correlation_matrix(summary: pd.DataFrame, cols=cleaning.POLLUTANTS) -> pd.DataFrame:
+def correlation_matrix(summary: pd.DataFrame, cols: list[str] = cleaning.POLLUTANTS) -> pd.DataFrame:
+    """Square matrix of median within-city Spearman rho (1 on the diagonal)."""
     m = pd.DataFrame(np.eye(len(cols)), index=cols, columns=cols)
     for r in summary.itertuples():
         m.loc[r.a, r.b] = m.loc[r.b, r.a] = r.median_rho
@@ -169,7 +174,9 @@ def correlation_matrix(summary: pd.DataFrame, cols=cleaning.POLLUTANTS) -> pd.Da
 # --------------------------------------------------------------------------- #
 # 4a. COVID lockdown
 # --------------------------------------------------------------------------- #
-def _window_mean(df, year, window, cols, min_coverage):
+def _window_mean(df: pd.DataFrame, year: int, window: tuple[str, str], cols: list[str],
+                 min_coverage: float) -> pd.DataFrame:
+    """Per-city mean over one year's date window; NaN where coverage is too low."""
     start, end = (pd.Timestamp(f"{year}-{d}") for d in window)
     w = df[df["Date"].between(start, end)]
     days = (end - start).days + 1
@@ -178,7 +185,8 @@ def _window_mean(df, year, window, cols, min_coverage):
     return means.where(coverage >= min_coverage)
 
 
-def _baseline_mean(df, window, cols, min_coverage):
+def _baseline_mean(df: pd.DataFrame, window: tuple[str, str], cols: list[str],
+                   min_coverage: float) -> pd.DataFrame:
     """Average of the window means over BASELINE_YEARS, but only where EVERY
     baseline year has enough data (otherwise one year would silently stand in)."""
     per_year = pd.concat([_window_mean(df, y, window, cols, min_coverage) for y in BASELINE_YEARS],
@@ -269,7 +277,7 @@ def diwali_effect(clean: pd.DataFrame, shift_days: int = 0, dates: dict | None =
     return summary, per.round(3), curve
 
 
-def diwali_placebo(clean: pd.DataFrame, offsets=(-35, -28, 28, 35)) -> pd.DataFrame:
+def diwali_placebo(clean: pd.DataFrame, offsets: tuple[int, ...] = (-35, -28, 28, 35)) -> pd.DataFrame:
     """Same calculation on dates with NO festival (Diwali ± 4–5 weeks). If the
     method were biased by the season, these would also show ratios far from 1."""
     rows = []
@@ -287,8 +295,10 @@ def _records(df: pd.DataFrame) -> list[dict]:
     return json.loads(df.to_json(orient="records", date_format="iso"))
 
 
-def write_json(name: str, data, title: str, description: str, method: str, extra=None,
-               folder=None):
+def write_json(name: str, data: Any, title: str, description: str, method: str,
+               extra: dict | None = None, folder: Path | None = None) -> Path:
+    """Write {"meta": ..., "data": ...} to <folder>/<name>.json and return the path.
+    `meta` documents title, method, units and source, so the API can show them."""
     folder = folder or JSON_DIR
     folder.mkdir(parents=True, exist_ok=True)
     payload = {
@@ -307,7 +317,8 @@ def write_json(name: str, data, title: str, description: str, method: str, extra
     return path
 
 
-def export_all() -> list:
+def export_all() -> list[Path]:
+    """Compute every EDA result and write the JSON files the API serves."""
     aqi_daily, clean = load()
     paths = []
 

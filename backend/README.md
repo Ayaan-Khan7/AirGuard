@@ -1,0 +1,48 @@
+# AQI Insight API (FastAPI)
+
+## Run locally
+
+From the **repo root**, once:
+```powershell
+.venv\Scripts\activate
+uv pip install -r backend\requirements-dev.txt
+uv pip install -e analysis
+copy backend\.env.example backend\.env     # then put your keys in backend\.env (never commit it)
+```
+Start the server (from `backend\`):
+```powershell
+cd backend
+uvicorn app.main:app --reload
+```
+Open **http://127.0.0.1:8000/docs**.
+
+Run the tests (from `backend\`): `python -m pytest -q`
+
+## Endpoints (prefix `/api/v1`)
+
+| Method | Path | What it returns |
+|---|---|---|
+| GET | `/health` | status, data/model info, which live providers are enabled |
+| GET | `/cities` | the 26 cities with date ranges |
+| GET | `/cities/{city}/timeseries?from=&to=&pollutant=` | daily series (`aqi`, `PM2.5`, `PM10`, `NO2`, `SO2`, `CO_8h`, `O3_8h`, `NH3`) |
+| GET | `/cities/{city}/summary` | mean/median AQI, category and dominant-pollutant shares, worst month, hidden risk |
+| GET | `/hidden-risk?city=&season=` | Part 4 hidden-risk statistics for any scope |
+| GET | `/events/lockdown`, `/events/diwali` | Part 3 natural-experiment results |
+| GET | `/forecast/{city}?date=` | next-day forecast (persistence, plus the model with top SHAP drivers) |
+| GET | `/live/{city}` | latest readings → CPCB AQI (WAQI, then OpenAQ; cached; rate-limited) |
+| POST | `/aqi/calculate` | sub-indices, AQI, category, dominant pollutant, hidden-risk flag |
+
+City names are case-insensitive. Errors: 404 unknown city, 422 invalid input,
+429 rate limit on `/live` (with `Retry-After`), 502 all live providers failed,
+503 live data not configured.
+
+## Important behaviour
+
+* **Live AQI is indicative.** Providers give the latest readings; CPCB's AQI uses
+  24-h means (8-h for CO/O3).
+* **WAQI gives US EPA index values, not concentrations.** The API converts them back with the
+  US EPA table (40 CFR 58 App. G) before applying the CPCB method, so the result is an estimate.
+  OpenAQ gives real concentrations. Change priority with `LIVE_PROVIDERS=openaq,waqi`.
+* **Forecasts use the historical dataset** (ends 2020-07-01), not today's data.
+  Persistence is the main forecast because the model did not beat it (Part 5).
+* Cache and rate limit live **in memory, per process**: fine for one Render instance.

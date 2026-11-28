@@ -1,0 +1,1610 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "AQI Insight API",
+  "description": "India AQI analysis: CPCB AQI, hidden multi-pollutant risk, next-day forecast and live readings.",
+  "version": "1.0.0"
+ },
+ "paths": {
+  "/api/v1/health": {
+   "get": {
+    "tags": [
+     "health"
+    ],
+    "summary": "Service status",
+    "operationId": "health_api_v1_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Health"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/cities": {
+   "get": {
+    "tags": [
+     "cities"
+    ],
+    "summary": "All cities in the dataset",
+    "operationId": "list_cities_api_v1_cities_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CityList"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/cities/{city}/timeseries": {
+   "get": {
+    "tags": [
+     "cities"
+    ],
+    "summary": "Daily values for one city",
+    "operationId": "timeseries_api_v1_cities__city__timeseries_get",
+    "parameters": [
+     {
+      "name": "city",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "City name, case-insensitive, e.g. 'delhi'",
+       "title": "City"
+      },
+      "description": "City name, case-insensitive, e.g. 'delhi'"
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "date"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "First date (YYYY-MM-DD), inclusive",
+       "title": "From"
+      },
+      "description": "First date (YYYY-MM-DD), inclusive"
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "date"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Last date (YYYY-MM-DD), inclusive",
+       "title": "To"
+      },
+      "description": "Last date (YYYY-MM-DD), inclusive"
+     },
+     {
+      "name": "pollutant",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "$ref": "#/components/schemas/Pollutant",
+       "description": "Which daily series",
+       "default": "aqi"
+      },
+      "description": "Which daily series"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TimeSeries"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/cities/{city}/summary": {
+   "get": {
+    "tags": [
+     "cities"
+    ],
+    "summary": "Key statistics for one city",
+    "operationId": "summary_api_v1_cities__city__summary_get",
+    "parameters": [
+     {
+      "name": "city",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "City name, case-insensitive, e.g. 'delhi'",
+       "title": "City"
+      },
+      "description": "City name, case-insensitive, e.g. 'delhi'"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CitySummary"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/hidden-risk": {
+   "get": {
+    "tags": [
+     "insights"
+    ],
+    "summary": "Share of Satisfactory/Moderate days with 2+ pollutant groups near their limits",
+    "operationId": "hidden_risk_api_v1_hidden_risk_get",
+    "parameters": [
+     {
+      "name": "city",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Optional city (case-insensitive)",
+       "title": "City"
+      },
+      "description": "Optional city (case-insensitive)"
+     },
+     {
+      "name": "season",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "$ref": "#/components/schemas/Season"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Optional season",
+       "title": "Season"
+      },
+      "description": "Optional season"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HiddenRiskResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/hidden-risk/matrix": {
+   "get": {
+    "tags": [
+     "insights"
+    ],
+    "summary": "Every city x season cell in one call (for a heatmap)",
+    "description": "Added in Part 7: a heatmap needs all 26 x 4 cells, which would otherwise take 104 calls.",
+    "operationId": "hidden_risk_matrix_api_v1_hidden_risk_matrix_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HiddenRiskMatrix"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/events/lockdown": {
+   "get": {
+    "tags": [
+     "insights"
+    ],
+    "summary": "COVID-19 lockdown vs 2018-19",
+    "operationId": "lockdown_api_v1_events_lockdown_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EventPayload"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/events/diwali": {
+   "get": {
+    "tags": [
+     "insights"
+    ],
+    "summary": "Diwali week vs surrounding weeks",
+    "operationId": "diwali_api_v1_events_diwali_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EventPayload"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/aqi/calculate": {
+   "post": {
+    "tags": [
+     "aqi"
+    ],
+    "summary": "CPCB AQI from pollutant concentrations",
+    "description": "Send AVERAGED concentrations: 24-h means, except CO and O3 (highest 8-h mean).\nUnits: \u00b5g/m\u00b3, CO in mg/m\u00b3. Fewer than 3 pollutants, or no PM2.5/PM10, is not an\nerror: the response says `valid: false` with the reason, as CPCB's own\ncalculator does.",
+    "operationId": "calculate_api_v1_aqi_calculate_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PollutantInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AQIResult"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/forecast/{city}": {
+   "get": {
+    "tags": [
+     "aqi"
+    ],
+    "summary": "Next-day AQI forecast",
+    "operationId": "forecast_api_v1_forecast__city__get",
+    "parameters": [
+     {
+      "name": "city",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "City name, case-insensitive, e.g. 'delhi'",
+       "title": "City"
+      },
+      "description": "City name, case-insensitive, e.g. 'delhi'"
+     },
+     {
+      "name": "date",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "date"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Forecast made at the end of this day (YYYY-MM-DD). Default: the latest day in the dataset.",
+       "title": "Date"
+      },
+      "description": "Forecast made at the end of this day (YYYY-MM-DD). Default: the latest day in the dataset."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForecastResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/live/{city}": {
+   "get": {
+    "tags": [
+     "aqi"
+    ],
+    "summary": "Current readings with the AQI recomputed by the CPCB method",
+    "description": "WAQI first, OpenAQ as fallback (configurable), cached 15-30 minutes,\nrate-limited per client. The AQI uses the latest readings, not 24-h/8-h\naverages, so it is indicative. See `caveats` in the response.",
+    "operationId": "live_api_v1_live__city__get",
+    "parameters": [
+     {
+      "name": "city",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "City name, case-insensitive, e.g. 'delhi'",
+       "title": "City"
+      },
+      "description": "City name, case-insensitive, e.g. 'delhi'"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LiveResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "AQIResult": {
+    "properties": {
+     "aqi": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Aqi",
+      "description": "CPCB AQI (0-500), or null if data is insufficient"
+     },
+     "category": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Category"
+     },
+     "dominant": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Dominant"
+     },
+     "valid": {
+      "type": "boolean",
+      "title": "Valid"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason",
+      "description": "Why the AQI is not valid, if it isn't"
+     },
+     "sub_indices": {
+      "items": {
+       "$ref": "#/components/schemas/SubIndex"
+      },
+      "type": "array",
+      "title": "Sub Indices"
+     },
+     "hidden_risk": {
+      "$ref": "#/components/schemas/HiddenRiskFlag"
+     }
+    },
+    "type": "object",
+    "required": [
+     "aqi",
+     "category",
+     "dominant",
+     "valid",
+     "reason",
+     "sub_indices",
+     "hidden_risk"
+    ],
+    "title": "AQIResult"
+   },
+   "Actual": {
+    "properties": {
+     "aqi": {
+      "type": "integer",
+      "title": "Aqi"
+     },
+     "category": {
+      "type": "string",
+      "title": "Category"
+     }
+    },
+    "type": "object",
+    "required": [
+     "aqi",
+     "category"
+    ],
+    "title": "Actual"
+   },
+   "City": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "first_date": {
+      "type": "string",
+      "format": "date",
+      "title": "First Date"
+     },
+     "last_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Last Date"
+     },
+     "n_valid_aqi_days": {
+      "type": "integer",
+      "title": "N Valid Aqi Days"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "first_date",
+     "last_date",
+     "n_valid_aqi_days"
+    ],
+    "title": "City"
+   },
+   "CityList": {
+    "properties": {
+     "count": {
+      "type": "integer",
+      "title": "Count"
+     },
+     "cities": {
+      "items": {
+       "$ref": "#/components/schemas/City"
+      },
+      "type": "array",
+      "title": "Cities"
+     }
+    },
+    "type": "object",
+    "required": [
+     "count",
+     "cities"
+    ],
+    "title": "CityList"
+   },
+   "CitySummary": {
+    "properties": {
+     "city": {
+      "type": "string",
+      "title": "City"
+     },
+     "first_date": {
+      "type": "string",
+      "format": "date",
+      "title": "First Date"
+     },
+     "last_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Last Date"
+     },
+     "n_days": {
+      "type": "integer",
+      "title": "N Days"
+     },
+     "n_valid_aqi_days": {
+      "type": "integer",
+      "title": "N Valid Aqi Days"
+     },
+     "mean_aqi": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Mean Aqi"
+     },
+     "median_aqi": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Median Aqi"
+     },
+     "category_share_pct": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "type": "object",
+      "title": "Category Share Pct"
+     },
+     "dominant_share_pct": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "type": "object",
+      "title": "Dominant Share Pct"
+     },
+     "worst_month": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/WorstMonth"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "hidden_risk": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/HiddenRiskStats"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "required": [
+     "city",
+     "first_date",
+     "last_date",
+     "n_days",
+     "n_valid_aqi_days",
+     "mean_aqi",
+     "median_aqi",
+     "category_share_pct",
+     "dominant_share_pct",
+     "worst_month",
+     "hidden_risk"
+    ],
+    "title": "CitySummary"
+   },
+   "Combination": {
+    "properties": {
+     "near_combo": {
+      "type": "string",
+      "title": "Near Combo"
+     },
+     "n_days": {
+      "type": "integer",
+      "title": "N Days"
+     },
+     "pct_of_hidden_days": {
+      "type": "number",
+      "title": "Pct Of Hidden Days"
+     }
+    },
+    "type": "object",
+    "required": [
+     "near_combo",
+     "n_days",
+     "pct_of_hidden_days"
+    ],
+    "title": "Combination"
+   },
+   "Driver": {
+    "properties": {
+     "feature": {
+      "type": "string",
+      "title": "Feature"
+     },
+     "value": {
+      "title": "Value"
+     },
+     "shap": {
+      "type": "number",
+      "title": "Shap"
+     },
+     "effect": {
+      "type": "string",
+      "title": "Effect"
+     }
+    },
+    "type": "object",
+    "required": [
+     "feature",
+     "value",
+     "shap",
+     "effect"
+    ],
+    "title": "Driver"
+   },
+   "EventPayload": {
+    "properties": {
+     "meta": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Meta"
+     },
+     "data": {
+      "title": "Data"
+     }
+    },
+    "type": "object",
+    "required": [
+     "meta",
+     "data"
+    ],
+    "title": "EventPayload",
+    "description": "Served exactly as exported by analysis/src/eda.py (meta + data)."
+   },
+   "ForecastResponse": {
+    "properties": {
+     "city": {
+      "type": "string",
+      "title": "City"
+     },
+     "origin_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Origin Date"
+     },
+     "target_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Target Date"
+     },
+     "forecast": {
+      "$ref": "#/components/schemas/ForecastValue"
+     },
+     "model": {
+      "$ref": "#/components/schemas/ModelForecast"
+     },
+     "actual": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Actual"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "note": {
+      "type": "string",
+      "title": "Note"
+     }
+    },
+    "type": "object",
+    "required": [
+     "city",
+     "origin_date",
+     "target_date",
+     "forecast",
+     "model",
+     "actual",
+     "note"
+    ],
+    "title": "ForecastResponse"
+   },
+   "ForecastValue": {
+    "properties": {
+     "aqi": {
+      "type": "integer",
+      "title": "Aqi"
+     },
+     "category": {
+      "type": "string",
+      "title": "Category"
+     },
+     "method": {
+      "type": "string",
+      "title": "Method"
+     }
+    },
+    "type": "object",
+    "required": [
+     "aqi",
+     "category",
+     "method"
+    ],
+    "title": "ForecastValue"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "Health": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "version": {
+      "type": "string",
+      "title": "Version"
+     },
+     "cities": {
+      "type": "integer",
+      "title": "Cities"
+     },
+     "data_rows": {
+      "type": "integer",
+      "title": "Data Rows"
+     },
+     "data_last_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Data Last Date"
+     },
+     "model": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Model"
+     },
+     "live_providers_enabled": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Live Providers Enabled"
+     },
+     "live_cache_seconds": {
+      "type": "integer",
+      "title": "Live Cache Seconds"
+     }
+    },
+    "type": "object",
+    "required": [
+     "status",
+     "version",
+     "cities",
+     "data_rows",
+     "data_last_date",
+     "model",
+     "live_providers_enabled",
+     "live_cache_seconds"
+    ],
+    "title": "Health"
+   },
+   "HiddenRiskFlag": {
+    "properties": {
+     "flag": {
+      "type": "boolean",
+      "title": "Flag"
+     },
+     "n_groups_near_limit": {
+      "type": "integer",
+      "title": "N Groups Near Limit"
+     },
+     "n_groups_above_limit": {
+      "type": "integer",
+      "title": "N Groups Above Limit"
+     },
+     "groups_near_limit": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Groups Near Limit"
+     },
+     "definition": {
+      "type": "string",
+      "title": "Definition"
+     }
+    },
+    "type": "object",
+    "required": [
+     "flag",
+     "n_groups_near_limit",
+     "n_groups_above_limit",
+     "groups_near_limit",
+     "definition"
+    ],
+    "title": "HiddenRiskFlag"
+   },
+   "HiddenRiskMatrix": {
+    "properties": {
+     "seasons": {
+      "items": {
+       "$ref": "#/components/schemas/Season"
+      },
+      "type": "array",
+      "title": "Seasons"
+     },
+     "cities": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Cities"
+     },
+     "cells": {
+      "items": {
+       "$ref": "#/components/schemas/MatrixCell"
+      },
+      "type": "array",
+      "title": "Cells"
+     },
+     "definition": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Definition"
+     }
+    },
+    "type": "object",
+    "required": [
+     "seasons",
+     "cities",
+     "cells",
+     "definition"
+    ],
+    "title": "HiddenRiskMatrix"
+   },
+   "HiddenRiskResponse": {
+    "properties": {
+     "scope": {
+      "type": "string",
+      "title": "Scope"
+     },
+     "city": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "City"
+     },
+     "season": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Season"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "stats": {
+      "$ref": "#/components/schemas/HiddenRiskStats"
+     },
+     "top_combinations": {
+      "items": {
+       "$ref": "#/components/schemas/Combination"
+      },
+      "type": "array",
+      "title": "Top Combinations"
+     },
+     "definition": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Definition"
+     }
+    },
+    "type": "object",
+    "required": [
+     "scope",
+     "city",
+     "season",
+     "stats",
+     "top_combinations",
+     "definition"
+    ],
+    "title": "HiddenRiskResponse"
+   },
+   "HiddenRiskStats": {
+    "properties": {
+     "n_days": {
+      "type": "integer",
+      "title": "N Days"
+     },
+     "n_ok_days": {
+      "type": "integer",
+      "title": "N Ok Days"
+     },
+     "n_hidden": {
+      "type": "integer",
+      "title": "N Hidden"
+     },
+     "n_satisfactory_hidden": {
+      "type": "integer",
+      "title": "N Satisfactory Hidden"
+     },
+     "pct_of_all_days": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pct Of All Days"
+     },
+     "pct_of_ok_days": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pct Of Ok Days"
+     },
+     "small_sample": {
+      "type": "boolean",
+      "title": "Small Sample"
+     }
+    },
+    "type": "object",
+    "required": [
+     "n_days",
+     "n_ok_days",
+     "n_hidden",
+     "n_satisfactory_hidden",
+     "pct_of_all_days",
+     "pct_of_ok_days",
+     "small_sample"
+    ],
+    "title": "HiddenRiskStats"
+   },
+   "LiveResponse": {
+    "properties": {
+     "city": {
+      "type": "string",
+      "title": "City"
+     },
+     "provider": {
+      "type": "string",
+      "title": "Provider"
+     },
+     "stations": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Stations"
+     },
+     "measured_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Measured At"
+     },
+     "fetched_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Fetched At"
+     },
+     "cached": {
+      "type": "boolean",
+      "title": "Cached"
+     },
+     "cache_expires_in_seconds": {
+      "type": "integer",
+      "title": "Cache Expires In Seconds"
+     },
+     "concentrations": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "type": "object",
+      "title": "Concentrations"
+     },
+     "concentration_source": {
+      "type": "string",
+      "title": "Concentration Source"
+     },
+     "provider_aqi": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Provider Aqi"
+     },
+     "cpcb": {
+      "$ref": "#/components/schemas/AQIResult"
+     },
+     "caveats": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Caveats"
+     }
+    },
+    "type": "object",
+    "required": [
+     "city",
+     "provider",
+     "stations",
+     "measured_at",
+     "fetched_at",
+     "cached",
+     "cache_expires_in_seconds",
+     "concentrations",
+     "concentration_source",
+     "provider_aqi",
+     "cpcb",
+     "caveats"
+    ],
+    "title": "LiveResponse"
+   },
+   "MatrixCell": {
+    "properties": {
+     "city": {
+      "type": "string",
+      "title": "City"
+     },
+     "season": {
+      "$ref": "#/components/schemas/Season"
+     },
+     "pct_of_ok_days": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pct Of Ok Days"
+     },
+     "n_ok_days": {
+      "type": "integer",
+      "title": "N Ok Days"
+     },
+     "small_sample": {
+      "type": "boolean",
+      "title": "Small Sample"
+     }
+    },
+    "type": "object",
+    "required": [
+     "city",
+     "season",
+     "pct_of_ok_days",
+     "n_ok_days",
+     "small_sample"
+    ],
+    "title": "MatrixCell"
+   },
+   "ModelForecast": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "version": {
+      "type": "string",
+      "title": "Version"
+     },
+     "algorithm": {
+      "type": "string",
+      "title": "Algorithm"
+     },
+     "aqi": {
+      "type": "integer",
+      "title": "Aqi"
+     },
+     "category": {
+      "type": "string",
+      "title": "Category"
+     },
+     "beats_persistence": {
+      "type": "boolean",
+      "title": "Beats Persistence"
+     },
+     "top_drivers": {
+      "items": {
+       "$ref": "#/components/schemas/Driver"
+      },
+      "type": "array",
+      "title": "Top Drivers"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "version",
+     "algorithm",
+     "aqi",
+     "category",
+     "beats_persistence",
+     "top_drivers"
+    ],
+    "title": "ModelForecast"
+   },
+   "Point": {
+    "properties": {
+     "date": {
+      "type": "string",
+      "format": "date",
+      "title": "Date"
+     },
+     "value": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Value"
+     }
+    },
+    "type": "object",
+    "required": [
+     "date",
+     "value"
+    ],
+    "title": "Point"
+   },
+   "Pollutant": {
+    "type": "string",
+    "enum": [
+     "aqi",
+     "PM2.5",
+     "PM10",
+     "NO2",
+     "SO2",
+     "CO_8h",
+     "O3_8h",
+     "NH3"
+    ],
+    "title": "Pollutant",
+    "description": "Series available per city. CO_8h/O3_8h are the day's highest 8-hour mean."
+   },
+   "PollutantInput": {
+    "properties": {
+     "PM2.5": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 2000.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pm2.5",
+      "description": "24-h mean, \u00b5g/m\u00b3"
+     },
+     "PM10": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 3000.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pm10",
+      "description": "24-h mean, \u00b5g/m\u00b3"
+     },
+     "NO2": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 2000.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "No2",
+      "description": "24-h mean, \u00b5g/m\u00b3"
+     },
+     "SO2": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 5000.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "So2",
+      "description": "24-h mean, \u00b5g/m\u00b3"
+     },
+     "CO": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 200.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Co",
+      "description": "highest 8-h mean, mg/m\u00b3"
+     },
+     "O3": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 2000.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "O3",
+      "description": "highest 8-h mean, \u00b5g/m\u00b3"
+     },
+     "NH3": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 5000.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Nh3",
+      "description": "24-h mean, \u00b5g/m\u00b3"
+     },
+     "Pb": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 50.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pb",
+      "description": "24-h mean, \u00b5g/m\u00b3"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "PollutantInput",
+    "description": "Averaged concentrations, CPCB units. Field names match the CPCB/dataset\nnames (\"PM2.5\", not \"pm25\"). Unknown fields are rejected (e.g. \"NOx\": NO2 is\nthe AQI pollutant). The upper limits reject obvious typos, not real extremes.",
+    "examples": [
+     {
+      "CO": 1.4,
+      "NO2": 45,
+      "O3": 60,
+      "PM10": 160,
+      "PM2.5": 85
+     }
+    ]
+   },
+   "Season": {
+    "type": "string",
+    "enum": [
+     "Winter",
+     "Pre-monsoon",
+     "Monsoon",
+     "Post-monsoon"
+    ],
+    "title": "Season"
+   },
+   "SubIndex": {
+    "properties": {
+     "pollutant": {
+      "type": "string",
+      "title": "Pollutant"
+     },
+     "concentration": {
+      "type": "number",
+      "title": "Concentration"
+     },
+     "unit": {
+      "type": "string",
+      "title": "Unit"
+     },
+     "averaging_hours": {
+      "type": "integer",
+      "title": "Averaging Hours"
+     },
+     "sub_index": {
+      "type": "number",
+      "title": "Sub Index"
+     },
+     "sub_index_rounded": {
+      "type": "integer",
+      "title": "Sub Index Rounded"
+     }
+    },
+    "type": "object",
+    "required": [
+     "pollutant",
+     "concentration",
+     "unit",
+     "averaging_hours",
+     "sub_index",
+     "sub_index_rounded"
+    ],
+    "title": "SubIndex"
+   },
+   "TimeSeries": {
+    "properties": {
+     "city": {
+      "type": "string",
+      "title": "City"
+     },
+     "pollutant": {
+      "$ref": "#/components/schemas/Pollutant"
+     },
+     "unit": {
+      "type": "string",
+      "title": "Unit"
+     },
+     "start": {
+      "type": "string",
+      "format": "date",
+      "title": "Start"
+     },
+     "end": {
+      "type": "string",
+      "format": "date",
+      "title": "End"
+     },
+     "n_points": {
+      "type": "integer",
+      "title": "N Points"
+     },
+     "points": {
+      "items": {
+       "$ref": "#/components/schemas/Point"
+      },
+      "type": "array",
+      "title": "Points"
+     }
+    },
+    "type": "object",
+    "required": [
+     "city",
+     "pollutant",
+     "unit",
+     "start",
+     "end",
+     "n_points",
+     "points"
+    ],
+    "title": "TimeSeries"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   },
+   "WorstMonth": {
+    "properties": {
+     "month": {
+      "type": "integer",
+      "title": "Month"
+     },
+     "median_aqi": {
+      "type": "number",
+      "title": "Median Aqi"
+     }
+    },
+    "type": "object",
+    "required": [
+     "month",
+     "median_aqi"
+    ],
+    "title": "WorstMonth"
+   }
+  }
+ }
+}

@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest==9.2.0
+# Starlette's TestClient now prefers httpx2 (it falls back to httpx with a deprecation warning).
+httpx2==2.16.2

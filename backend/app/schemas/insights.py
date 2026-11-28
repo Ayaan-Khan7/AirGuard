@@ -1,0 +1,116 @@
+"""Schemas for hidden risk, events (lockdown, Diwali) and health."""
+from datetime import date, datetime
+from enum import Enum
+from typing import Any
+
+from pydantic import BaseModel
+
+from app.schemas.aqi import AQIResult
+from app.schemas.cities import HiddenRiskStats
+
+
+class Season(str, Enum):
+    winter = "Winter"
+    pre_monsoon = "Pre-monsoon"
+    monsoon = "Monsoon"
+    post_monsoon = "Post-monsoon"
+
+
+class Combination(BaseModel):
+    near_combo: str
+    n_days: int
+    pct_of_hidden_days: float
+
+
+class HiddenRiskResponse(BaseModel):
+    scope: str                       # "overall" | "city" | "season" | "city+season"
+    city: str | None
+    season: Season | None
+    stats: HiddenRiskStats
+    top_combinations: list[Combination]
+    definition: dict[str, Any]
+
+
+class MatrixCell(BaseModel):
+    city: str
+    season: Season
+    pct_of_ok_days: float | None
+    n_ok_days: int
+    small_sample: bool
+
+
+class HiddenRiskMatrix(BaseModel):
+    seasons: list[Season]
+    cities: list[str]
+    cells: list[MatrixCell]
+    definition: dict[str, Any]
+
+
+class EventPayload(BaseModel):
+    """Served exactly as exported by analysis/src/eda.py (meta + data)."""
+    meta: dict[str, Any]
+    data: Any
+
+
+class Driver(BaseModel):
+    feature: str
+    value: Any
+    shap: float
+    effect: str
+
+
+class ForecastValue(BaseModel):
+    aqi: int
+    category: str
+    method: str
+
+
+class ModelForecast(BaseModel):
+    name: str
+    version: str
+    algorithm: str
+    aqi: int
+    category: str
+    beats_persistence: bool
+    top_drivers: list[Driver]
+
+
+class Actual(BaseModel):
+    aqi: int
+    category: str
+
+
+class ForecastResponse(BaseModel):
+    city: str
+    origin_date: date
+    target_date: date
+    forecast: ForecastValue
+    model: ModelForecast
+    actual: Actual | None
+    note: str
+
+
+class LiveResponse(BaseModel):
+    city: str
+    provider: str
+    stations: list[str]
+    measured_at: datetime | None     # when the provider's reading was taken (last-updated)
+    fetched_at: datetime             # when this API fetched it
+    cached: bool
+    cache_expires_in_seconds: int
+    concentrations: dict[str, float]
+    concentration_source: str
+    provider_aqi: dict[str, Any] | None
+    cpcb: AQIResult
+    caveats: list[str]
+
+
+class Health(BaseModel):
+    status: str
+    version: str
+    cities: int
+    data_rows: int
+    data_last_date: date
+    model: dict[str, Any]
+    live_providers_enabled: list[str]
+    live_cache_seconds: int

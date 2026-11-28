@@ -17,11 +17,14 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+# Every path is built from this file's location, so scripts work from any folder
+# and on any machine. Other modules import these instead of rebuilding them.
 ROOT = Path(__file__).resolve().parents[2]
+PROCESSED_DIR = ROOT / "data" / "processed"
 RAW_PATH = ROOT / "data" / "raw" / "city_day.csv"
-OUT_PATH = ROOT / "data" / "processed" / "city_day_clean.parquet"
+OUT_PATH = PROCESSED_DIR / "city_day_clean.parquet"
 LOG_PATH = ROOT / "analysis" / "reports" / "cleaning_log.csv"
-COVERAGE_PATH = ROOT / "data" / "processed" / "coverage.csv"
+COVERAGE_PATH = PROCESSED_DIR / "coverage.csv"
 
 # All pollutant columns in the file. Units: µg/m³, except CO in mg/m³.
 POLLUTANTS = ["PM2.5", "PM10", "NO", "NO2", "NOx", "NH3", "CO", "SO2", "O3",
@@ -52,6 +55,7 @@ SPIKE_FACTOR = 10     # flag values > 10x the median of the 3 days either side
 # Loading and structure
 # --------------------------------------------------------------------------- #
 def load_raw(path: Path = RAW_PATH) -> pd.DataFrame:
+    """Read city_day.csv, rename the dataset's AQI columns and sort by city and date."""
     df = pd.read_csv(path, parse_dates=["Date"])
     # The dataset's own AQI was computed from the UNCLEANED values, so it is
     # renamed to make that explicit. Part 2 recomputes AQI from cleaned data.
@@ -78,26 +82,29 @@ def to_daily_grid(df: pd.DataFrame) -> pd.DataFrame:
 # --------------------------------------------------------------------------- #
 # Rules that set impossible values to NaN
 # --------------------------------------------------------------------------- #
-def _invalidate(df, mask, col, step, reason, log):
+def _invalidate(df: pd.DataFrame, mask: pd.Series, col: str, step: str, reason: str,
+                log: list[dict]) -> None:
     """Set df.loc[mask, col] to NaN and record how many values changed."""
     mask = mask & df[col].notna()
     log.append({"step": step, "column": col, "n_values": int(mask.sum()), "reason": reason})
     df.loc[mask, col] = np.nan
 
 
-def remove_negatives(df, log):
+def remove_negatives(df: pd.DataFrame, log: list[dict]) -> None:
+    """Negative concentrations -> NaN (in place)."""
     for col in POLLUTANTS:
         _invalidate(df, df[col] < 0, col, "negative",
                     "Concentrations cannot be negative.", log)
 
 
-def remove_impossible_zeros(df, log):
+def remove_impossible_zeros(df: pd.DataFrame, log: list[dict]) -> None:
+    """Exact zeros -> NaN for pollutants that always have a background level (in place)."""
     for col in ZERO_IMPOSSIBLE:
         _invalidate(df, df[col] == 0, col, "zero",
                     "A city-wide daily mean of exactly 0 is below any real background level.", log)
 
 
-def remove_copied_co(df, log):
+def remove_copied_co(df: pd.DataFrame, log: list[dict]) -> None:
     """In some cities the CO column is an exact copy of the NO column.
     Rule: if CO == NO in more than half of a city's rows, treat every row where
     CO == NO in that city as a copy. A few coincidental matches elsewhere are kept."""
@@ -109,7 +116,8 @@ def remove_copied_co(df, log):
                 f"CO identical to NO (column copy) in: {', '.join(bad_cities)}.", log)
 
 
-def remove_instrument_ceiling(df, log):
+def remove_instrument_ceiling(df: pd.DataFrame, log: list[dict]) -> None:
+    """Values at the monitor's full-scale limit -> NaN; the true value is unknown (in place)."""
     for col, ceiling in INSTRUMENT_CEILING.items():
         _invalidate(df, df[col] >= ceiling, col, "instrument_ceiling",
                     f"Value at monitor full-scale ({ceiling:g}); true value unknown.", log)
@@ -122,7 +130,8 @@ def _run_length(s: pd.Series) -> pd.Series:
     return s.groupby(run_id).transform("size")
 
 
-def remove_flatlines(df, log, min_run=FLATLINE_DAYS, unit="days"):
+def remove_flatlines(df: pd.DataFrame, log: list[dict], min_run: int = FLATLINE_DAYS,
+                     unit: str = "days") -> None:
     """Rows must be sorted by City then time. min_run is counted in rows, so
     pass FLATLINE_HOURS for hourly data."""
     for col in POLLUTANTS:
@@ -144,7 +153,8 @@ def _spike_mask(s: pd.Series) -> pd.Series:
     return (s > SPIKE_FACTOR * med) & enough
 
 
-def add_flags(df, log):
+def add_flags(df: pd.DataFrame, log: list[dict]) -> None:
+    """Add spike / PM2.5>PM10 / AQI>500 flag columns. Values are kept (in place)."""
     aqi_cols = ["PM2.5", "PM10", "NO2", "SO2", "CO", "O3", "NH3"]
     spike = pd.Series(False, index=df.index)
     for col in aqi_cols:
@@ -190,7 +200,8 @@ def _fill_short_gaps(s: pd.Series) -> pd.Series:
     return s.mask(short, filled)
 
 
-def interpolate_short_gaps(df, log):
+def interpolate_short_gaps(df: pd.DataFrame, log: list[dict]) -> None:
+    """Fill gaps of <= MAX_INTERP_GAP days per city and add <pollutant>_imputed flags (in place)."""
     for col in POLLUTANTS:
         before = df[col].isna()
         df[col] = df.groupby("City", group_keys=False)[col].transform(_fill_short_gaps)
@@ -204,6 +215,7 @@ def interpolate_short_gaps(df, log):
 # Coverage table (how long gaps are reported instead of being filled)
 # --------------------------------------------------------------------------- #
 def coverage_table(df: pd.DataFrame) -> pd.DataFrame:
+    """Per city and pollutant: date range, % observed and gap lengths."""
     rows = []
     for (city, g) in df.groupby("City"):
         for col in POLLUTANTS:
@@ -241,6 +253,7 @@ def clean(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
 # Hourly data (needed for CO/O3 8-hour averages; see AQI validation report)
 # --------------------------------------------------------------------------- #
 def load_raw_hourly(path: Path = HOURLY_RAW_PATH) -> pd.DataFrame:
+    """Read city_hour.csv, rename the dataset's AQI columns and sort by city and time."""
     df = pd.read_csv(path, parse_dates=["Datetime"])
     df = df.rename(columns={"AQI": "AQI_dataset", "AQI_Bucket": "AQI_Bucket_dataset"})
     return df.sort_values(["City", "Datetime"]).reset_index(drop=True)
@@ -262,7 +275,8 @@ def clean_hourly(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     return df, pd.DataFrame(log)
 
 
-def main():
+def main() -> None:
+    """Clean city_day.csv and write the parquet file, cleaning log and coverage table."""
     raw = load_raw()
     clean_df, log = clean(raw)
 

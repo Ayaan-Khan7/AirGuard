@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+/* Respect users who ask the system for less motion (spinners, transitions). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

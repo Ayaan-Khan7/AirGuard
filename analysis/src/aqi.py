@@ -23,6 +23,7 @@ import math
 from dataclasses import dataclass, field
 
 import numpy as np
+from numpy.typing import ArrayLike
 import pandas as pd
 
 # --------------------------------------------------------------------------- #
@@ -71,7 +72,7 @@ CATEGORIES = [  # (lowest AQI in category, name)
 # --------------------------------------------------------------------------- #
 # Scalar functions (one reading)
 # --------------------------------------------------------------------------- #
-def _is_missing(x) -> bool:
+def _is_missing(x: object) -> bool:
     return x is None or (isinstance(x, float) and math.isnan(x))
 
 
@@ -128,6 +129,7 @@ def is_valid(subs: dict[str, float]) -> bool:
 
 
 def round_half_up(x: float) -> int:
+    """Round .5 upwards (100.5 -> 101), as published indices do."""
     # Python's round() rounds 100.5 to 100 ("banker's rounding"). Published
     # indices round .5 up, so we do it explicitly.
     return int(math.floor(x + 0.5))
@@ -213,7 +215,7 @@ def daily_inputs_from_hourly(hourly: pd.DataFrame) -> pd.DataFrame:
 # --------------------------------------------------------------------------- #
 # Vectorised versions (same rules, whole columns at once)
 # --------------------------------------------------------------------------- #
-def sub_index_array(pollutant: str, values) -> np.ndarray:
+def sub_index_array(pollutant: str, values: ArrayLike) -> np.ndarray:
     """sub_index() for a whole array. np.interp draws straight lines between the
     breakpoint points, which is exactly the formula above, and returns the last
     point's index (500) beyond the top, which is the cap. NaN stays NaN."""

@@ -34,6 +34,7 @@ def gap_lengths(df: pd.DataFrame, col: str) -> pd.Series:
 
 
 def gap_summary(df: pd.DataFrame, cols: list[str] = CORE) -> pd.DataFrame:
+    """Per pollutant: number of gaps, how many are short, and the longest gap (days)."""
     rows = []
     for col in cols:
         g = gap_lengths(df, col)

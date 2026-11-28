@@ -11,3 +11,9 @@ jupyter==1.1.1
 ipykernel==7.4.0
 kaggle==2.2.5          # dataset download CLI
 pytest==9.2.0
+# Part 5: forecasting. The saved model (models/*.joblib) only loads reliably
+# with these exact versions; the backend must pin the same ones.
+scikit-learn==1.9.1
+xgboost==3.2.0
+shap==0.51.0
+joblib==1.6.0
