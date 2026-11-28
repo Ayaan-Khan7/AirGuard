@@ -1,0 +1,220 @@
+{
+ "meta": {
+  "title": "Multi-pollutant exceedance by city",
+  "description": "% of days with 0, 1, 2, 3+ groups above the standard (sub-index > 100).",
+  "method": "CPCB AQI from cleaned hourly data; A hidden-risk day has an official AQI category of Satisfactory or Moderate, but 2 or more pollutant groups at sub-index >= 80 (about 80% of the national standard or more). PM2.5 and PM10 count as one group (PM).",
+  "units": {
+   "PM2.5": "µg/m³",
+   "PM10": "µg/m³",
+   "NO": "µg/m³",
+   "NO2": "µg/m³",
+   "NOx": "µg/m³",
+   "NH3": "µg/m³",
+   "CO": "mg/m³",
+   "SO2": "µg/m³",
+   "O3": "µg/m³",
+   "Benzene": "µg/m³",
+   "Toluene": "µg/m³",
+   "Xylene": "µg/m³",
+   "AQI": "index (0–500)"
+  },
+  "source": "Kaggle 'Air Quality Data in India (2015–2020)' (CPCB data), cleaned; AQI recomputed with the CPCB method from cleaned hourly data.",
+  "generated": "2026-11-28",
+  "definition": {
+   "near_threshold_subindex": 80,
+   "exceed_threshold_subindex": 101,
+   "ok_categories": [
+    "Satisfactory",
+    "Moderate"
+   ],
+   "min_groups_near": 2,
+   "pm_counted_once": true,
+   "core_groups": [
+    "PM",
+    "NO2",
+    "SO2",
+    "CO",
+    "O3"
+   ],
+   "population": "valid AQI days with all 5 core groups measured",
+   "text": "A hidden-risk day has an official AQI category of Satisfactory or Moderate, but 2 or more pollutant groups at sub-index >= 80 (about 80% of the national standard or more). PM2.5 and PM10 count as one group (PM)."
+  }
+ },
+ "data": [
+  {
+   "City": "Ahmedabad",
+   "0": 72.3,
+   "1": 27.7,
+   "2": 0.0,
+   "3+": 0.0
+  },
+  {
+   "City": "Aizawl",
+   "0": 100.0,
+   "1": 0.0,
+   "2": 0.0,
+   "3+": 0.0
+  },
+  {
+   "City": "Amaravati",
+   "0": 66.6,
+   "1": 23.1,
+   "2": 9.8,
+   "3+": 0.5
+  },
+  {
+   "City": "Amritsar",
+   "0": 43.5,
+   "1": 46.6,
+   "2": 9.0,
+   "3+": 1.0
+  },
+  {
+   "City": "Bengaluru",
+   "0": 61.2,
+   "1": 30.8,
+   "2": 7.3,
+   "3+": 0.7
+  },
+  {
+   "City": "Bhopal",
+   "0": 26.8,
+   "1": 38.2,
+   "2": 18.8,
+   "3+": 16.2
+  },
+  {
+   "City": "Brajrajnagar",
+   "0": 12.1,
+   "1": 42.5,
+   "2": 45.4,
+   "3+": 0.0
+  },
+  {
+   "City": "Chandigarh",
+   "0": 67.7,
+   "1": 30.5,
+   "2": 1.9,
+   "3+": 0.0
+  },
+  {
+   "City": "Chennai",
+   "0": 64.7,
+   "1": 27.5,
+   "2": 7.9,
+   "3+": 0.0
+  },
+  {
+   "City": "Coimbatore",
+   "0": 95.8,
+   "1": 4.2,
+   "2": 0.0,
+   "3+": 0.0
+  },
+  {
+   "City": "Delhi",
+   "0": 10.2,
+   "1": 40.2,
+   "2": 35.4,
+   "3+": 14.2
+  },
+  {
+   "City": "Gurugram",
+   "0": 19.8,
+   "1": 51.6,
+   "2": 26.5,
+   "3+": 2.1
+  },
+  {
+   "City": "Guwahati",
+   "0": 52.7,
+   "1": 33.6,
+   "2": 13.5,
+   "3+": 0.2
+  },
+  {
+   "City": "Hyderabad",
+   "0": 55.4,
+   "1": 41.4,
+   "2": 3.3,
+   "3+": 0.0
+  },
+  {
+   "City": "Jaipur",
+   "0": 35.1,
+   "1": 42.4,
+   "2": 20.2,
+   "3+": 2.3
+  },
+  {
+   "City": "Jorapokhar",
+   "0": 23.9,
+   "1": 54.9,
+   "2": 18.5,
+   "3+": 2.7
+  },
+  {
+   "City": "Kochi",
+   "0": 68.9,
+   "1": 31.1,
+   "2": 0.0,
+   "3+": 0.0
+  },
+  {
+   "City": "Kolkata",
+   "0": 54.0,
+   "1": 22.4,
+   "2": 16.3,
+   "3+": 7.3
+  },
+  {
+   "City": "Lucknow",
+   "0": 22.3,
+   "1": 42.3,
+   "2": 28.2,
+   "3+": 7.2
+  },
+  {
+   "City": "Mumbai",
+   "0": 59.6,
+   "1": 22.8,
+   "2": 14.0,
+   "3+": 3.6
+  },
+  {
+   "City": "Patna",
+   "0": 14.4,
+   "1": 27.0,
+   "2": 41.9,
+   "3+": 16.7
+  },
+  {
+   "City": "Shillong",
+   "0": 95.5,
+   "1": 3.9,
+   "2": 0.6,
+   "3+": 0.0
+  },
+  {
+   "City": "Talcher",
+   "0": 23.6,
+   "1": 34.0,
+   "2": 41.5,
+   "3+": 0.9
+  },
+  {
+   "City": "Thiruvananthapuram",
+   "0": 85.6,
+   "1": 11.3,
+   "2": 2.7,
+   "3+": 0.4
+  },
+  {
+   "City": "Visakhapatnam",
+   "0": 41.8,
+   "1": 39.8,
+   "2": 15.2,
+   "3+": 3.2
+  }
+ ]
+}

@@ -1,0 +1,297 @@
+{
+ "meta": {
+  "title": "Hidden-risk summary",
+  "description": "28.1% of Satisfactory/Moderate days have 2+ pollutant groups near or above their limits.",
+  "method": "CPCB AQI from cleaned hourly data; A hidden-risk day has an official AQI category of Satisfactory or Moderate, but 2 or more pollutant groups at sub-index >= 80 (about 80% of the national standard or more). PM2.5 and PM10 count as one group (PM).",
+  "units": {
+   "PM2.5": "µg/m³",
+   "PM10": "µg/m³",
+   "NO": "µg/m³",
+   "NO2": "µg/m³",
+   "NOx": "µg/m³",
+   "NH3": "µg/m³",
+   "CO": "mg/m³",
+   "SO2": "µg/m³",
+   "O3": "µg/m³",
+   "Benzene": "µg/m³",
+   "Toluene": "µg/m³",
+   "Xylene": "µg/m³",
+   "AQI": "index (0–500)"
+  },
+  "source": "Kaggle 'Air Quality Data in India (2015–2020)' (CPCB data), cleaned; AQI recomputed with the CPCB method from cleaned hourly data.",
+  "generated": "2026-11-28",
+  "definition": {
+   "near_threshold_subindex": 80,
+   "exceed_threshold_subindex": 101,
+   "ok_categories": [
+    "Satisfactory",
+    "Moderate"
+   ],
+   "min_groups_near": 2,
+   "pm_counted_once": true,
+   "core_groups": [
+    "PM",
+    "NO2",
+    "SO2",
+    "CO",
+    "O3"
+   ],
+   "population": "valid AQI days with all 5 core groups measured",
+   "text": "A hidden-risk day has an official AQI category of Satisfactory or Moderate, but 2 or more pollutant groups at sub-index >= 80 (about 80% of the national standard or more). PM2.5 and PM10 count as one group (PM)."
+  }
+ },
+ "data": {
+  "overall": [
+   {
+    "group": "all",
+    "n_days": 19441,
+    "n_ok_days": 13477,
+    "n_hidden": 3786,
+    "n_satisfactory_hidden": 461,
+    "pct_of_all_days": 19.5,
+    "pct_of_ok_days": 28.1,
+    "small_sample": false
+   }
+  ],
+  "by_category": [
+   {
+    "category": "Good",
+    "n_days": 1614,
+    "n_ok_days": 0,
+    "n_hidden": 0,
+    "n_satisfactory_hidden": 0,
+    "pct_of_all_days": 0.0,
+    "pct_of_ok_days": null,
+    "small_sample": true
+   },
+   {
+    "category": "Moderate",
+    "n_days": 6639,
+    "n_ok_days": 6639,
+    "n_hidden": 3325,
+    "n_satisfactory_hidden": 0,
+    "pct_of_all_days": 50.1,
+    "pct_of_ok_days": 50.1,
+    "small_sample": false
+   },
+   {
+    "category": "Poor",
+    "n_days": 1659,
+    "n_ok_days": 0,
+    "n_hidden": 0,
+    "n_satisfactory_hidden": 0,
+    "pct_of_all_days": 0.0,
+    "pct_of_ok_days": null,
+    "small_sample": true
+   },
+   {
+    "category": "Satisfactory",
+    "n_days": 6838,
+    "n_ok_days": 6838,
+    "n_hidden": 461,
+    "n_satisfactory_hidden": 461,
+    "pct_of_all_days": 6.7,
+    "pct_of_ok_days": 6.7,
+    "small_sample": false
+   },
+   {
+    "category": "Severe",
+    "n_days": 485,
+    "n_ok_days": 0,
+    "n_hidden": 0,
+    "n_satisfactory_hidden": 0,
+    "pct_of_all_days": 0.0,
+    "pct_of_ok_days": null,
+    "small_sample": true
+   },
+   {
+    "category": "Very Poor",
+    "n_days": 2206,
+    "n_ok_days": 0,
+    "n_hidden": 0,
+    "n_satisfactory_hidden": 0,
+    "pct_of_all_days": 0.0,
+    "pct_of_ok_days": null,
+    "small_sample": true
+   }
+  ],
+  "exceedance_distribution": [
+   {
+    "0": 43.5,
+    "1": 34.1,
+    "2": 18.1,
+    "3+": 4.3
+   }
+  ],
+  "group_involvement": [
+   {
+    "group": "PM",
+    "pct_of_hidden_days": 96.7
+   },
+   {
+    "group": "NO2",
+    "pct_of_hidden_days": 9.4
+   },
+   {
+    "group": "SO2",
+    "pct_of_hidden_days": 0.9
+   },
+   {
+    "group": "CO",
+    "pct_of_hidden_days": 59.5
+   },
+   {
+    "group": "O3",
+    "pct_of_hidden_days": 57.3
+   },
+   {
+    "group": "NH3",
+    "pct_of_hidden_days": 0.1
+   }
+  ],
+  "thresholds": [
+   {
+    "pollutant": "PM2.5",
+    "unit": "µg/m³",
+    "averaging_hours": 24,
+    "standard_at_subindex_100": 60.0,
+    "concentration_at_subindex_80": 48.163,
+    "pct_of_standard": 80.3
+   },
+   {
+    "pollutant": "PM10",
+    "unit": "µg/m³",
+    "averaging_hours": 24,
+    "standard_at_subindex_100": 100.0,
+    "concentration_at_subindex_80": 80.0,
+    "pct_of_standard": 80.0
+   },
+   {
+    "pollutant": "NO2",
+    "unit": "µg/m³",
+    "averaging_hours": 24,
+    "standard_at_subindex_100": 80.0,
+    "concentration_at_subindex_80": 64.082,
+    "pct_of_standard": 80.1
+   },
+   {
+    "pollutant": "SO2",
+    "unit": "µg/m³",
+    "averaging_hours": 24,
+    "standard_at_subindex_100": 80.0,
+    "concentration_at_subindex_80": 64.082,
+    "pct_of_standard": 80.1
+   },
+   {
+    "pollutant": "CO",
+    "unit": "mg/m³",
+    "averaging_hours": 8,
+    "standard_at_subindex_100": 2.0,
+    "concentration_at_subindex_80": 1.633,
+    "pct_of_standard": 81.6
+   },
+   {
+    "pollutant": "O3",
+    "unit": "µg/m³",
+    "averaging_hours": 8,
+    "standard_at_subindex_100": 100.0,
+    "concentration_at_subindex_80": 80.0,
+    "pct_of_standard": 80.0
+   },
+   {
+    "pollutant": "NH3",
+    "unit": "µg/m³",
+    "averaging_hours": 24,
+    "standard_at_subindex_100": 400.0,
+    "concentration_at_subindex_80": 318.776,
+    "pct_of_standard": 79.7
+   }
+  ],
+  "sensitivity": [
+   {
+    "variant": "PM counted once",
+    "near_threshold": 70,
+    "pct_of_ok_days": 40.9,
+    "pct_of_all_days": 28.3,
+    "n_hidden": 5506
+   },
+   {
+    "variant": "PM counted once",
+    "near_threshold": 80,
+    "pct_of_ok_days": 28.1,
+    "pct_of_all_days": 19.5,
+    "n_hidden": 3786
+   },
+   {
+    "variant": "PM counted once",
+    "near_threshold": 90,
+    "pct_of_ok_days": 19.1,
+    "pct_of_all_days": 13.3,
+    "n_hidden": 2578
+   },
+   {
+    "variant": "PM counted once",
+    "near_threshold": 101,
+    "pct_of_ok_days": 11.8,
+    "pct_of_all_days": 8.2,
+    "n_hidden": 1585
+   },
+   {
+    "variant": "PM2.5 and PM10 separate",
+    "near_threshold": 70,
+    "pct_of_ok_days": 51.4,
+    "pct_of_all_days": 35.6,
+    "n_hidden": 6929
+   },
+   {
+    "variant": "PM2.5 and PM10 separate",
+    "near_threshold": 80,
+    "pct_of_ok_days": 40.0,
+    "pct_of_all_days": 27.7,
+    "n_hidden": 5393
+   },
+   {
+    "variant": "PM2.5 and PM10 separate",
+    "near_threshold": 90,
+    "pct_of_ok_days": 31.0,
+    "pct_of_all_days": 21.5,
+    "n_hidden": 4178
+   },
+   {
+    "variant": "PM2.5 and PM10 separate",
+    "near_threshold": 101,
+    "pct_of_ok_days": 21.8,
+    "pct_of_all_days": 15.1,
+    "n_hidden": 2944
+   },
+   {
+    "variant": "PM counted once, CO ignored",
+    "near_threshold": 70,
+    "pct_of_ok_days": 26.6,
+    "pct_of_all_days": 18.4,
+    "n_hidden": 3584
+   },
+   {
+    "variant": "PM counted once, CO ignored",
+    "near_threshold": 80,
+    "pct_of_ok_days": 17.1,
+    "pct_of_all_days": 11.9,
+    "n_hidden": 2306
+   },
+   {
+    "variant": "PM counted once, CO ignored",
+    "near_threshold": 90,
+    "pct_of_ok_days": 10.0,
+    "pct_of_all_days": 6.9,
+    "n_hidden": 1351
+   },
+   {
+    "variant": "PM counted once, CO ignored",
+    "near_threshold": 101,
+    "pct_of_ok_days": 5.4,
+    "pct_of_all_days": 3.8,
+    "n_hidden": 730
+   }
+  ]
+ }
+}

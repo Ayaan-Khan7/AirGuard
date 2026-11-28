@@ -1,0 +1,259 @@
+{
+ "meta": {
+  "title": "City rankings 2019: official AQI vs composite scores",
+  "description": "Mean daily score per city; rank 1 = most polluted. Composite = power mean of the 5 core group sub-indices.",
+  "method": "CPCB AQI from cleaned hourly data; A hidden-risk day has an official AQI category of Satisfactory or Moderate, but 2 or more pollutant groups at sub-index >= 80 (about 80% of the national standard or more). PM2.5 and PM10 count as one group (PM).",
+  "units": {
+   "PM2.5": "µg/m³",
+   "PM10": "µg/m³",
+   "NO": "µg/m³",
+   "NO2": "µg/m³",
+   "NOx": "µg/m³",
+   "NH3": "µg/m³",
+   "CO": "mg/m³",
+   "SO2": "µg/m³",
+   "O3": "µg/m³",
+   "Benzene": "µg/m³",
+   "Toluene": "µg/m³",
+   "Xylene": "µg/m³",
+   "AQI": "index (0–500)"
+  },
+  "source": "Kaggle 'Air Quality Data in India (2015–2020)' (CPCB data), cleaned; AQI recomputed with the CPCB method from cleaned hourly data.",
+  "generated": "2026-11-28",
+  "definition": {
+   "near_threshold_subindex": 80,
+   "exceed_threshold_subindex": 101,
+   "ok_categories": [
+    "Satisfactory",
+    "Moderate"
+   ],
+   "min_groups_near": 2,
+   "pm_counted_once": true,
+   "core_groups": [
+    "PM",
+    "NO2",
+    "SO2",
+    "CO",
+    "O3"
+   ],
+   "population": "valid AQI days with all 5 core groups measured",
+   "text": "A hidden-risk day has an official AQI category of Satisfactory or Moderate, but 2 or more pollutant groups at sub-index >= 80 (about 80% of the national standard or more). PM2.5 and PM10 count as one group (PM)."
+  }
+ },
+ "data": {
+  "cities": [
+   {
+    "City": "Patna",
+    "aqi": 222.9,
+    "composite_p1": 101.3,
+    "composite_p2": 124.4,
+    "composite_p4": 156.1,
+    "pct_hidden_risk_days": 36.0,
+    "n_days": 311,
+    "rank_aqi": 1,
+    "rank_composite_p1": 1,
+    "rank_composite_p2": 1,
+    "rank_composite_p4": 1,
+    "rank_pct_hidden_risk_days": 2
+   },
+   {
+    "City": "Delhi",
+    "aqi": 220.6,
+    "composite_p1": 88.3,
+    "composite_p2": 114.5,
+    "composite_p4": 150.5,
+    "pct_hidden_risk_days": 19.2,
+    "n_days": 365,
+    "rank_aqi": 2,
+    "rank_composite_p1": 2,
+    "rank_composite_p2": 2,
+    "rank_composite_p4": 2,
+    "rank_pct_hidden_risk_days": 5
+   },
+   {
+    "City": "Lucknow",
+    "aqi": 199.6,
+    "composite_p1": 74.7,
+    "composite_p2": 101.4,
+    "composite_p4": 136.0,
+    "pct_hidden_risk_days": 11.2,
+    "n_days": 365,
+    "rank_aqi": 3,
+    "rank_composite_p1": 3,
+    "rank_composite_p2": 3,
+    "rank_composite_p4": 3,
+    "rank_pct_hidden_risk_days": 8
+   },
+   {
+    "City": "Gurugram",
+    "aqi": 195.9,
+    "composite_p1": 72.7,
+    "composite_p2": 99.5,
+    "composite_p4": 133.7,
+    "pct_hidden_risk_days": 10.5,
+    "n_days": 314,
+    "rank_aqi": 4,
+    "rank_composite_p1": 4,
+    "rank_composite_p2": 4,
+    "rank_composite_p4": 4,
+    "rank_pct_hidden_risk_days": 9
+   },
+   {
+    "City": "Kolkata",
+    "aqi": 138.5,
+    "composite_p1": 61.6,
+    "composite_p2": 76.2,
+    "composite_p4": 96.2,
+    "pct_hidden_risk_days": 12.9,
+    "n_days": 365,
+    "rank_aqi": 5,
+    "rank_composite_p1": 5,
+    "rank_composite_p2": 5,
+    "rank_composite_p4": 5,
+    "rank_pct_hidden_risk_days": 7
+   },
+   {
+    "City": "Visakhapatnam",
+    "aqi": 124.1,
+    "composite_p1": 59.4,
+    "composite_p2": 71.3,
+    "composite_p4": 87.4,
+    "pct_hidden_risk_days": 17.9,
+    "n_days": 301,
+    "rank_aqi": 6,
+    "rank_composite_p1": 7,
+    "rank_composite_p2": 6,
+    "rank_composite_p4": 6,
+    "rank_pct_hidden_risk_days": 6
+   },
+   {
+    "City": "Guwahati",
+    "aqi": 118.5,
+    "composite_p1": 47.7,
+    "composite_p2": 62.9,
+    "composite_p4": 82.1,
+    "pct_hidden_risk_days": 6.9,
+    "n_days": 306,
+    "rank_aqi": 7,
+    "rank_composite_p1": 9,
+    "rank_composite_p2": 8,
+    "rank_composite_p4": 7,
+    "rank_pct_hidden_risk_days": 12
+   },
+   {
+    "City": "Jaipur",
+    "aqi": 111.0,
+    "composite_p1": 59.7,
+    "composite_p2": 68.9,
+    "composite_p4": 81.0,
+    "pct_hidden_risk_days": 40.0,
+    "n_days": 365,
+    "rank_aqi": 8,
+    "rank_composite_p1": 6,
+    "rank_composite_p2": 7,
+    "rank_composite_p4": 8,
+    "rank_pct_hidden_risk_days": 1
+   },
+   {
+    "City": "Mumbai",
+    "aqi": 98.7,
+    "composite_p1": 49.8,
+    "composite_p2": 58.7,
+    "composite_p4": 70.9,
+    "pct_hidden_risk_days": 25.1,
+    "n_days": 355,
+    "rank_aqi": 9,
+    "rank_composite_p1": 8,
+    "rank_composite_p2": 9,
+    "rank_composite_p4": 9,
+    "rank_pct_hidden_risk_days": 4
+   },
+   {
+    "City": "Amaravati",
+    "aqi": 93.3,
+    "composite_p1": 46.6,
+    "composite_p2": 55.0,
+    "composite_p4": 66.7,
+    "pct_hidden_risk_days": 8.2,
+    "n_days": 291,
+    "rank_aqi": 10,
+    "rank_composite_p1": 11,
+    "rank_composite_p2": 10,
+    "rank_composite_p4": 10,
+    "rank_pct_hidden_risk_days": 10
+   },
+   {
+    "City": "Hyderabad",
+    "aqi": 91.1,
+    "composite_p1": 43.9,
+    "composite_p2": 52.0,
+    "composite_p4": 63.6,
+    "pct_hidden_risk_days": 3.6,
+    "n_days": 365,
+    "rank_aqi": 11,
+    "rank_composite_p1": 12,
+    "rank_composite_p2": 13,
+    "rank_composite_p4": 12,
+    "rank_pct_hidden_risk_days": 13
+   },
+   {
+    "City": "Chennai",
+    "aqi": 89.7,
+    "composite_p1": 43.6,
+    "composite_p2": 53.2,
+    "composite_p4": 64.8,
+    "pct_hidden_risk_days": 7.9,
+    "n_days": 365,
+    "rank_aqi": 12,
+    "rank_composite_p1": 13,
+    "rank_composite_p2": 12,
+    "rank_composite_p4": 11,
+    "rank_pct_hidden_risk_days": 11
+   },
+   {
+    "City": "Bengaluru",
+    "aqi": 79.9,
+    "composite_p1": 47.1,
+    "composite_p2": 53.8,
+    "composite_p4": 61.0,
+    "pct_hidden_risk_days": 25.5,
+    "n_days": 365,
+    "rank_aqi": 13,
+    "rank_composite_p1": 10,
+    "rank_composite_p2": 11,
+    "rank_composite_p4": 13,
+    "rank_pct_hidden_risk_days": 3
+   }
+  ],
+  "agreement": [
+   {
+    "score": "composite_p1",
+    "spearman_vs_aqi_rank": 0.94,
+    "cities_changing_rank": 8,
+    "max_rank_shift": 3,
+    "n_cities": 13
+   },
+   {
+    "score": "composite_p2",
+    "spearman_vs_aqi_rank": 0.973,
+    "cities_changing_rank": 4,
+    "max_rank_shift": 2,
+    "n_cities": 13
+   },
+   {
+    "score": "composite_p4",
+    "spearman_vs_aqi_rank": 0.995,
+    "cities_changing_rank": 2,
+    "max_rank_shift": 1,
+    "n_cities": 13
+   },
+   {
+    "score": "pct_hidden_risk_days",
+    "spearman_vs_aqi_rank": 0.264,
+    "cities_changing_rank": 11,
+    "max_rank_shift": 10,
+    "n_cities": 13
+   }
+  ]
+ }
+}

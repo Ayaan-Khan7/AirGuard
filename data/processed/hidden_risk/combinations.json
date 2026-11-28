@@ -1,0 +1,687 @@
+{
+ "meta": {
+  "title": "Pollutant combinations on hidden-risk days",
+  "description": "Which groups are near/above their limits together.",
+  "method": "CPCB AQI from cleaned hourly data; A hidden-risk day has an official AQI category of Satisfactory or Moderate, but 2 or more pollutant groups at sub-index >= 80 (about 80% of the national standard or more). PM2.5 and PM10 count as one group (PM).",
+  "units": {
+   "PM2.5": "µg/m³",
+   "PM10": "µg/m³",
+   "NO": "µg/m³",
+   "NO2": "µg/m³",
+   "NOx": "µg/m³",
+   "NH3": "µg/m³",
+   "CO": "mg/m³",
+   "SO2": "µg/m³",
+   "O3": "µg/m³",
+   "Benzene": "µg/m³",
+   "Toluene": "µg/m³",
+   "Xylene": "µg/m³",
+   "AQI": "index (0–500)"
+  },
+  "source": "Kaggle 'Air Quality Data in India (2015–2020)' (CPCB data), cleaned; AQI recomputed with the CPCB method from cleaned hourly data.",
+  "generated": "2026-11-28",
+  "definition": {
+   "near_threshold_subindex": 80,
+   "exceed_threshold_subindex": 101,
+   "ok_categories": [
+    "Satisfactory",
+    "Moderate"
+   ],
+   "min_groups_near": 2,
+   "pm_counted_once": true,
+   "core_groups": [
+    "PM",
+    "NO2",
+    "SO2",
+    "CO",
+    "O3"
+   ],
+   "population": "valid AQI days with all 5 core groups measured",
+   "text": "A hidden-risk day has an official AQI category of Satisfactory or Moderate, but 2 or more pollutant groups at sub-index >= 80 (about 80% of the national standard or more). PM2.5 and PM10 count as one group (PM)."
+  }
+ },
+ "data": {
+  "overall": [
+   {
+    "near_combo": "PM+CO",
+    "n_days": 1375,
+    "pct_of_hidden_days": 36.3
+   },
+   {
+    "near_combo": "PM+O3",
+    "n_days": 1338,
+    "pct_of_hidden_days": 35.3
+   },
+   {
+    "near_combo": "PM+CO+O3",
+    "n_days": 601,
+    "pct_of_hidden_days": 15.9
+   },
+   {
+    "near_combo": "PM+NO2",
+    "n_days": 115,
+    "pct_of_hidden_days": 3.0
+   },
+   {
+    "near_combo": "PM+NO2+CO+O3",
+    "n_days": 82,
+    "pct_of_hidden_days": 2.2
+   },
+   {
+    "near_combo": "CO+O3",
+    "n_days": 81,
+    "pct_of_hidden_days": 2.1
+   },
+   {
+    "near_combo": "PM+NO2+CO",
+    "n_days": 74,
+    "pct_of_hidden_days": 2.0
+   },
+   {
+    "near_combo": "PM+NO2+O3",
+    "n_days": 43,
+    "pct_of_hidden_days": 1.1
+   },
+   {
+    "near_combo": "PM+SO2",
+    "n_days": 25,
+    "pct_of_hidden_days": 0.7
+   },
+   {
+    "near_combo": "NO2+CO",
+    "n_days": 22,
+    "pct_of_hidden_days": 0.6
+   }
+  ],
+  "by_city": [
+   {
+    "City": "Ahmedabad",
+    "near_combo": "PM+O3",
+    "n_days": 14,
+    "pct_of_hidden_days": 93.3
+   },
+   {
+    "City": "Ahmedabad",
+    "near_combo": "CO+O3",
+    "n_days": 1,
+    "pct_of_hidden_days": 6.7
+   },
+   {
+    "City": "Amaravati",
+    "near_combo": "PM+O3",
+    "n_days": 62,
+    "pct_of_hidden_days": 65.3
+   },
+   {
+    "City": "Amaravati",
+    "near_combo": "PM+NO2",
+    "n_days": 10,
+    "pct_of_hidden_days": 10.5
+   },
+   {
+    "City": "Amaravati",
+    "near_combo": "PM+NO2+CO",
+    "n_days": 9,
+    "pct_of_hidden_days": 9.5
+   },
+   {
+    "City": "Amaravati",
+    "near_combo": "PM+CO",
+    "n_days": 7,
+    "pct_of_hidden_days": 7.4
+   },
+   {
+    "City": "Amaravati",
+    "near_combo": "CO+O3",
+    "n_days": 3,
+    "pct_of_hidden_days": 3.2
+   },
+   {
+    "City": "Amritsar",
+    "near_combo": "PM+CO",
+    "n_days": 28,
+    "pct_of_hidden_days": 65.1
+   },
+   {
+    "City": "Amritsar",
+    "near_combo": "PM+NO2",
+    "n_days": 11,
+    "pct_of_hidden_days": 25.6
+   },
+   {
+    "City": "Amritsar",
+    "near_combo": "PM+NO2+CO",
+    "n_days": 4,
+    "pct_of_hidden_days": 9.3
+   },
+   {
+    "City": "Bengaluru",
+    "near_combo": "PM+O3",
+    "n_days": 148,
+    "pct_of_hidden_days": 41.7
+   },
+   {
+    "City": "Bengaluru",
+    "near_combo": "PM+CO",
+    "n_days": 113,
+    "pct_of_hidden_days": 31.8
+   },
+   {
+    "City": "Bengaluru",
+    "near_combo": "PM+CO+O3",
+    "n_days": 61,
+    "pct_of_hidden_days": 17.2
+   },
+   {
+    "City": "Bengaluru",
+    "near_combo": "CO+O3",
+    "n_days": 13,
+    "pct_of_hidden_days": 3.7
+   },
+   {
+    "City": "Bengaluru",
+    "near_combo": "PM+NO2",
+    "n_days": 10,
+    "pct_of_hidden_days": 2.8
+   },
+   {
+    "City": "Bhopal",
+    "near_combo": "PM+O3",
+    "n_days": 68,
+    "pct_of_hidden_days": 44.2
+   },
+   {
+    "City": "Bhopal",
+    "near_combo": "PM+CO+O3",
+    "n_days": 66,
+    "pct_of_hidden_days": 42.9
+   },
+   {
+    "City": "Bhopal",
+    "near_combo": "PM+CO",
+    "n_days": 19,
+    "pct_of_hidden_days": 12.3
+   },
+   {
+    "City": "Bhopal",
+    "near_combo": "CO+O3",
+    "n_days": 1,
+    "pct_of_hidden_days": 0.6
+   },
+   {
+    "City": "Brajrajnagar",
+    "near_combo": "PM+CO",
+    "n_days": 161,
+    "pct_of_hidden_days": 93.6
+   },
+   {
+    "City": "Brajrajnagar",
+    "near_combo": "PM+O3",
+    "n_days": 11,
+    "pct_of_hidden_days": 6.4
+   },
+   {
+    "City": "Chandigarh",
+    "near_combo": "PM+CO",
+    "n_days": 11,
+    "pct_of_hidden_days": 64.7
+   },
+   {
+    "City": "Chandigarh",
+    "near_combo": "PM+O3",
+    "n_days": 6,
+    "pct_of_hidden_days": 35.3
+   },
+   {
+    "City": "Chennai",
+    "near_combo": "PM+CO",
+    "n_days": 121,
+    "pct_of_hidden_days": 51.7
+   },
+   {
+    "City": "Chennai",
+    "near_combo": "PM+O3",
+    "n_days": 88,
+    "pct_of_hidden_days": 37.6
+   },
+   {
+    "City": "Chennai",
+    "near_combo": "PM+CO+O3",
+    "n_days": 12,
+    "pct_of_hidden_days": 5.1
+   },
+   {
+    "City": "Chennai",
+    "near_combo": "CO+O3",
+    "n_days": 7,
+    "pct_of_hidden_days": 3.0
+   },
+   {
+    "City": "Chennai",
+    "near_combo": "PM+NO2",
+    "n_days": 2,
+    "pct_of_hidden_days": 0.9
+   },
+   {
+    "City": "Coimbatore",
+    "near_combo": "PM+O3",
+    "n_days": 6,
+    "pct_of_hidden_days": 54.5
+   },
+   {
+    "City": "Coimbatore",
+    "near_combo": "PM+NO2",
+    "n_days": 3,
+    "pct_of_hidden_days": 27.3
+   },
+   {
+    "City": "Coimbatore",
+    "near_combo": "CO+O3",
+    "n_days": 1,
+    "pct_of_hidden_days": 9.1
+   },
+   {
+    "City": "Coimbatore",
+    "near_combo": "PM+CO",
+    "n_days": 1,
+    "pct_of_hidden_days": 9.1
+   },
+   {
+    "City": "Delhi",
+    "near_combo": "PM+O3",
+    "n_days": 137,
+    "pct_of_hidden_days": 36.9
+   },
+   {
+    "City": "Delhi",
+    "near_combo": "PM+CO",
+    "n_days": 122,
+    "pct_of_hidden_days": 32.9
+   },
+   {
+    "City": "Delhi",
+    "near_combo": "PM+CO+O3",
+    "n_days": 81,
+    "pct_of_hidden_days": 21.8
+   },
+   {
+    "City": "Delhi",
+    "near_combo": "PM+NO2",
+    "n_days": 11,
+    "pct_of_hidden_days": 3.0
+   },
+   {
+    "City": "Delhi",
+    "near_combo": "PM+NO2+CO+O3",
+    "n_days": 9,
+    "pct_of_hidden_days": 2.4
+   },
+   {
+    "City": "Gurugram",
+    "near_combo": "PM+O3",
+    "n_days": 106,
+    "pct_of_hidden_days": 60.2
+   },
+   {
+    "City": "Gurugram",
+    "near_combo": "PM+CO",
+    "n_days": 51,
+    "pct_of_hidden_days": 29.0
+   },
+   {
+    "City": "Gurugram",
+    "near_combo": "PM+CO+O3",
+    "n_days": 14,
+    "pct_of_hidden_days": 8.0
+   },
+   {
+    "City": "Gurugram",
+    "near_combo": "PM+NO2",
+    "n_days": 4,
+    "pct_of_hidden_days": 2.3
+   },
+   {
+    "City": "Gurugram",
+    "near_combo": "PM+NO2+O3",
+    "n_days": 1,
+    "pct_of_hidden_days": 0.6
+   },
+   {
+    "City": "Guwahati",
+    "near_combo": "PM+CO",
+    "n_days": 15,
+    "pct_of_hidden_days": 57.7
+   },
+   {
+    "City": "Guwahati",
+    "near_combo": "PM+O3",
+    "n_days": 7,
+    "pct_of_hidden_days": 26.9
+   },
+   {
+    "City": "Guwahati",
+    "near_combo": "PM+CO+O3",
+    "n_days": 3,
+    "pct_of_hidden_days": 11.5
+   },
+   {
+    "City": "Guwahati",
+    "near_combo": "CO+O3",
+    "n_days": 1,
+    "pct_of_hidden_days": 3.8
+   },
+   {
+    "City": "Hyderabad",
+    "near_combo": "PM+O3",
+    "n_days": 173,
+    "pct_of_hidden_days": 58.2
+   },
+   {
+    "City": "Hyderabad",
+    "near_combo": "PM+CO",
+    "n_days": 58,
+    "pct_of_hidden_days": 19.5
+   },
+   {
+    "City": "Hyderabad",
+    "near_combo": "PM+NO2",
+    "n_days": 38,
+    "pct_of_hidden_days": 12.8
+   },
+   {
+    "City": "Hyderabad",
+    "near_combo": "PM+CO+O3",
+    "n_days": 14,
+    "pct_of_hidden_days": 4.7
+   },
+   {
+    "City": "Hyderabad",
+    "near_combo": "PM+NO2+O3",
+    "n_days": 7,
+    "pct_of_hidden_days": 2.4
+   },
+   {
+    "City": "Jaipur",
+    "near_combo": "PM+O3",
+    "n_days": 190,
+    "pct_of_hidden_days": 48.0
+   },
+   {
+    "City": "Jaipur",
+    "near_combo": "PM+CO+O3",
+    "n_days": 107,
+    "pct_of_hidden_days": 27.0
+   },
+   {
+    "City": "Jaipur",
+    "near_combo": "PM+CO",
+    "n_days": 82,
+    "pct_of_hidden_days": 20.7
+   },
+   {
+    "City": "Jaipur",
+    "near_combo": "PM+NO2+CO",
+    "n_days": 7,
+    "pct_of_hidden_days": 1.8
+   },
+   {
+    "City": "Jaipur",
+    "near_combo": "PM+NO2+CO+O3",
+    "n_days": 7,
+    "pct_of_hidden_days": 1.8
+   },
+   {
+    "City": "Jorapokhar",
+    "near_combo": "PM+CO",
+    "n_days": 30,
+    "pct_of_hidden_days": 28.8
+   },
+   {
+    "City": "Jorapokhar",
+    "near_combo": "PM+SO2",
+    "n_days": 25,
+    "pct_of_hidden_days": 24.0
+   },
+   {
+    "City": "Jorapokhar",
+    "near_combo": "PM+O3",
+    "n_days": 17,
+    "pct_of_hidden_days": 16.3
+   },
+   {
+    "City": "Jorapokhar",
+    "near_combo": "PM+CO+O3",
+    "n_days": 15,
+    "pct_of_hidden_days": 14.4
+   },
+   {
+    "City": "Jorapokhar",
+    "near_combo": "CO+O3",
+    "n_days": 14,
+    "pct_of_hidden_days": 13.5
+   },
+   {
+    "City": "Kochi",
+    "near_combo": "PM+CO",
+    "n_days": 5,
+    "pct_of_hidden_days": 83.3
+   },
+   {
+    "City": "Kochi",
+    "near_combo": "PM+NO2",
+    "n_days": 1,
+    "pct_of_hidden_days": 16.7
+   },
+   {
+    "City": "Kolkata",
+    "near_combo": "PM+O3",
+    "n_days": 37,
+    "pct_of_hidden_days": 33.9
+   },
+   {
+    "City": "Kolkata",
+    "near_combo": "PM+CO",
+    "n_days": 34,
+    "pct_of_hidden_days": 31.2
+   },
+   {
+    "City": "Kolkata",
+    "near_combo": "PM+CO+O3",
+    "n_days": 17,
+    "pct_of_hidden_days": 15.6
+   },
+   {
+    "City": "Kolkata",
+    "near_combo": "PM+NO2",
+    "n_days": 12,
+    "pct_of_hidden_days": 11.0
+   },
+   {
+    "City": "Kolkata",
+    "near_combo": "PM+NO2+O3",
+    "n_days": 6,
+    "pct_of_hidden_days": 5.5
+   },
+   {
+    "City": "Lucknow",
+    "near_combo": "PM+CO",
+    "n_days": 129,
+    "pct_of_hidden_days": 66.8
+   },
+   {
+    "City": "Lucknow",
+    "near_combo": "PM+CO+O3",
+    "n_days": 28,
+    "pct_of_hidden_days": 14.5
+   },
+   {
+    "City": "Lucknow",
+    "near_combo": "PM+O3",
+    "n_days": 25,
+    "pct_of_hidden_days": 13.0
+   },
+   {
+    "City": "Lucknow",
+    "near_combo": "CO+O3",
+    "n_days": 5,
+    "pct_of_hidden_days": 2.6
+   },
+   {
+    "City": "Lucknow",
+    "near_combo": "PM+NO2",
+    "n_days": 2,
+    "pct_of_hidden_days": 1.0
+   },
+   {
+    "City": "Mumbai",
+    "near_combo": "PM+CO",
+    "n_days": 87,
+    "pct_of_hidden_days": 48.3
+   },
+   {
+    "City": "Mumbai",
+    "near_combo": "PM+CO+O3",
+    "n_days": 63,
+    "pct_of_hidden_days": 35.0
+   },
+   {
+    "City": "Mumbai",
+    "near_combo": "PM+NO2+CO",
+    "n_days": 15,
+    "pct_of_hidden_days": 8.3
+   },
+   {
+    "City": "Mumbai",
+    "near_combo": "PM+O3",
+    "n_days": 10,
+    "pct_of_hidden_days": 5.6
+   },
+   {
+    "City": "Mumbai",
+    "near_combo": "PM+NO2+CO+O3",
+    "n_days": 3,
+    "pct_of_hidden_days": 1.7
+   },
+   {
+    "City": "Patna",
+    "near_combo": "PM+CO",
+    "n_days": 105,
+    "pct_of_hidden_days": 30.0
+   },
+   {
+    "City": "Patna",
+    "near_combo": "PM+CO+O3",
+    "n_days": 62,
+    "pct_of_hidden_days": 17.7
+   },
+   {
+    "City": "Patna",
+    "near_combo": "PM+O3",
+    "n_days": 47,
+    "pct_of_hidden_days": 13.4
+   },
+   {
+    "City": "Patna",
+    "near_combo": "PM+NO2+CO+O3",
+    "n_days": 32,
+    "pct_of_hidden_days": 9.1
+   },
+   {
+    "City": "Patna",
+    "near_combo": "CO+O3",
+    "n_days": 23,
+    "pct_of_hidden_days": 6.6
+   },
+   {
+    "City": "Shillong",
+    "near_combo": "PM+O3",
+    "n_days": 4,
+    "pct_of_hidden_days": 100.0
+   },
+   {
+    "City": "Talcher",
+    "near_combo": "PM+CO",
+    "n_days": 91,
+    "pct_of_hidden_days": 91.0
+   },
+   {
+    "City": "Talcher",
+    "near_combo": "PM+CO+O3",
+    "n_days": 3,
+    "pct_of_hidden_days": 3.0
+   },
+   {
+    "City": "Talcher",
+    "near_combo": "SO2+CO",
+    "n_days": 2,
+    "pct_of_hidden_days": 2.0
+   },
+   {
+    "City": "Talcher",
+    "near_combo": "CO+O3",
+    "n_days": 1,
+    "pct_of_hidden_days": 1.0
+   },
+   {
+    "City": "Talcher",
+    "near_combo": "NO2+CO",
+    "n_days": 1,
+    "pct_of_hidden_days": 1.0
+   },
+   {
+    "City": "Thiruvananthapuram",
+    "near_combo": "PM+O3",
+    "n_days": 39,
+    "pct_of_hidden_days": 37.9
+   },
+   {
+    "City": "Thiruvananthapuram",
+    "near_combo": "PM+CO",
+    "n_days": 33,
+    "pct_of_hidden_days": 32.0
+   },
+   {
+    "City": "Thiruvananthapuram",
+    "near_combo": "PM+CO+O3",
+    "n_days": 29,
+    "pct_of_hidden_days": 28.2
+   },
+   {
+    "City": "Thiruvananthapuram",
+    "near_combo": "CO+O3",
+    "n_days": 2,
+    "pct_of_hidden_days": 1.9
+   },
+   {
+    "City": "Visakhapatnam",
+    "near_combo": "PM+O3",
+    "n_days": 142,
+    "pct_of_hidden_days": 51.6
+   },
+   {
+    "City": "Visakhapatnam",
+    "near_combo": "PM+CO",
+    "n_days": 72,
+    "pct_of_hidden_days": 26.2
+   },
+   {
+    "City": "Visakhapatnam",
+    "near_combo": "PM+CO+O3",
+    "n_days": 25,
+    "pct_of_hidden_days": 9.1
+   },
+   {
+    "City": "Visakhapatnam",
+    "near_combo": "PM+NO2+CO+O3",
+    "n_days": 23,
+    "pct_of_hidden_days": 8.4
+   },
+   {
+    "City": "Visakhapatnam",
+    "near_combo": "PM+NO2",
+    "n_days": 5,
+    "pct_of_hidden_days": 1.8
+   }
+  ]
+ }
+}

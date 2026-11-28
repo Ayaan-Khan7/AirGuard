@@ -1,0 +1,70 @@
+{
+ "meta": {
+  "title": "Dominant pollutant by season (all cities)",
+  "description": "Average of the city-level shares, so each city counts equally.",
+  "method": "Seasons: {\"12\": \"Winter\", \"1\": \"Winter\", \"2\": \"Winter\", \"3\": \"Pre-monsoon\", \"4\": \"Pre-monsoon\", \"5\": \"Pre-monsoon\", \"6\": \"Monsoon\", \"7\": \"Monsoon\", \"8\": \"Monsoon\", \"9\": \"Monsoon\", \"10\": \"Post-monsoon\", \"11\": \"Post-monsoon\"}",
+  "units": {
+   "PM2.5": "µg/m³",
+   "PM10": "µg/m³",
+   "NO": "µg/m³",
+   "NO2": "µg/m³",
+   "NOx": "µg/m³",
+   "NH3": "µg/m³",
+   "CO": "mg/m³",
+   "SO2": "µg/m³",
+   "O3": "µg/m³",
+   "Benzene": "µg/m³",
+   "Toluene": "µg/m³",
+   "Xylene": "µg/m³",
+   "AQI": "index (0–500)"
+  },
+  "source": "Kaggle 'Air Quality Data in India (2015–2020)' (CPCB data), cleaned; AQI recomputed with the CPCB method from cleaned hourly data.",
+  "generated": "2026-11-28"
+ },
+ "data": [
+  {
+   "season": "Winter",
+   "PM2.5": 55.4,
+   "PM10": 30.8,
+   "NO2": 0.8,
+   "SO2": 0.1,
+   "CO": 5.4,
+   "O3": 7.4,
+   "NH3": 0.0,
+   "n_cities": 25
+  },
+  {
+   "season": "Pre-monsoon",
+   "PM2.5": 26.6,
+   "PM10": 36.9,
+   "NO2": 1.8,
+   "SO2": 0.4,
+   "CO": 16.5,
+   "O3": 17.8,
+   "NH3": 0.0,
+   "n_cities": 26
+  },
+  {
+   "season": "Monsoon",
+   "PM2.5": 15.5,
+   "PM10": 31.6,
+   "NO2": 2.6,
+   "SO2": 1.6,
+   "CO": 35.0,
+   "O3": 13.3,
+   "NH3": 0.3,
+   "n_cities": 26
+  },
+  {
+   "season": "Post-monsoon",
+   "PM2.5": 46.0,
+   "PM10": 28.7,
+   "NO2": 1.6,
+   "SO2": 0.1,
+   "CO": 15.6,
+   "O3": 8.0,
+   "NH3": 0.1,
+   "n_cities": 23
+  }
+ ]
+}

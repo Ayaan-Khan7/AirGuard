@@ -1,0 +1,85 @@
+{
+ "meta": {
+  "title": "Hidden-risk days by season",
+  "description": "As by_city, per season.",
+  "method": "CPCB AQI from cleaned hourly data; A hidden-risk day has an official AQI category of Satisfactory or Moderate, but 2 or more pollutant groups at sub-index >= 80 (about 80% of the national standard or more). PM2.5 and PM10 count as one group (PM).",
+  "units": {
+   "PM2.5": "µg/m³",
+   "PM10": "µg/m³",
+   "NO": "µg/m³",
+   "NO2": "µg/m³",
+   "NOx": "µg/m³",
+   "NH3": "µg/m³",
+   "CO": "mg/m³",
+   "SO2": "µg/m³",
+   "O3": "µg/m³",
+   "Benzene": "µg/m³",
+   "Toluene": "µg/m³",
+   "Xylene": "µg/m³",
+   "AQI": "index (0–500)"
+  },
+  "source": "Kaggle 'Air Quality Data in India (2015–2020)' (CPCB data), cleaned; AQI recomputed with the CPCB method from cleaned hourly data.",
+  "generated": "2026-11-28",
+  "definition": {
+   "near_threshold_subindex": 80,
+   "exceed_threshold_subindex": 101,
+   "ok_categories": [
+    "Satisfactory",
+    "Moderate"
+   ],
+   "min_groups_near": 2,
+   "pm_counted_once": true,
+   "core_groups": [
+    "PM",
+    "NO2",
+    "SO2",
+    "CO",
+    "O3"
+   ],
+   "population": "valid AQI days with all 5 core groups measured",
+   "text": "A hidden-risk day has an official AQI category of Satisfactory or Moderate, but 2 or more pollutant groups at sub-index >= 80 (about 80% of the national standard or more). PM2.5 and PM10 count as one group (PM)."
+  }
+ },
+ "data": [
+  {
+   "season": "Monsoon",
+   "n_days": 5984,
+   "n_ok_days": 4626,
+   "n_hidden": 760,
+   "n_satisfactory_hidden": 113,
+   "pct_of_all_days": 12.7,
+   "pct_of_ok_days": 16.4,
+   "small_sample": false
+  },
+  {
+   "season": "Post-monsoon",
+   "n_days": 3012,
+   "n_ok_days": 1796,
+   "n_hidden": 549,
+   "n_satisfactory_hidden": 61,
+   "pct_of_all_days": 18.2,
+   "pct_of_ok_days": 30.6,
+   "small_sample": false
+  },
+  {
+   "season": "Pre-monsoon",
+   "n_days": 5419,
+   "n_ok_days": 4135,
+   "n_hidden": 1342,
+   "n_satisfactory_hidden": 172,
+   "pct_of_all_days": 24.8,
+   "pct_of_ok_days": 32.5,
+   "small_sample": false
+  },
+  {
+   "season": "Winter",
+   "n_days": 5026,
+   "n_ok_days": 2920,
+   "n_hidden": 1135,
+   "n_satisfactory_hidden": 115,
+   "pct_of_all_days": 22.6,
+   "pct_of_ok_days": 38.9,
+   "small_sample": false
+  }
+ ]
+}

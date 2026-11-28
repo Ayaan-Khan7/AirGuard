@@ -1,0 +1,13 @@
+# Analysis environment (Python 3.11). Versions are the ones resolved and tested
+# on 2026-11-28. Pinned with == so the notebook gives identical numbers on any
+# machine. ML libraries (scikit-learn, xgboost, shap, statsmodels) are added in
+# the part that first uses them. The backend gets its own, smaller
+# backend/requirements.txt so the Docker image doesn't ship Jupyter.
+pandas==3.1.1
+numpy==2.4.6
+pyarrow==26.0.1        # parquet read/write
+matplotlib==3.11.2
+jupyter==1.1.1
+ipykernel==7.4.0
+kaggle==2.2.5          # dataset download CLI
+pytest==9.2.0

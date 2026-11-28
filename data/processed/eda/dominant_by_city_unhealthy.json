@@ -1,0 +1,301 @@
+{
+ "meta": {
+  "title": "Dominant pollutant by city, Moderate-or-worse days",
+  "description": "As dominant_by_city, but only days with AQI >= 101. On clean days the dominant pollutant is simply the one closest to its limit, which says little about risk.",
+  "method": "CPCB AQI from cleaned hourly data.",
+  "units": {
+   "PM2.5": "µg/m³",
+   "PM10": "µg/m³",
+   "NO": "µg/m³",
+   "NO2": "µg/m³",
+   "NOx": "µg/m³",
+   "NH3": "µg/m³",
+   "CO": "mg/m³",
+   "SO2": "µg/m³",
+   "O3": "µg/m³",
+   "Benzene": "µg/m³",
+   "Toluene": "µg/m³",
+   "Xylene": "µg/m³",
+   "AQI": "index (0–500)"
+  },
+  "source": "Kaggle 'Air Quality Data in India (2015–2020)' (CPCB data), cleaned; AQI recomputed with the CPCB method from cleaned hourly data.",
+  "generated": "2026-11-28"
+ },
+ "data": [
+  {
+   "City": "Ahmedabad",
+   "PM2.5": 59.5,
+   "PM10": 9.5,
+   "NO2": 13.9,
+   "SO2": 4.7,
+   "CO": 0.0,
+   "O3": 12.3,
+   "NH3": 0.0,
+   "n_days": 870
+  },
+  {
+   "City": "Amaravati",
+   "PM2.5": 60.5,
+   "PM10": 26.2,
+   "NO2": 0.0,
+   "SO2": 0.0,
+   "CO": 2.0,
+   "O3": 11.3,
+   "NH3": 0.0,
+   "n_days": 248
+  },
+  {
+   "City": "Amritsar",
+   "PM2.5": 37.9,
+   "PM10": 60.4,
+   "NO2": 0.2,
+   "SO2": 0.0,
+   "CO": 1.5,
+   "O3": 0.0,
+   "NH3": 0.0,
+   "n_days": 533
+  },
+  {
+   "City": "Bengaluru",
+   "PM2.5": 17.8,
+   "PM10": 44.3,
+   "NO2": 0.4,
+   "SO2": 0.0,
+   "CO": 27.4,
+   "O3": 10.0,
+   "NH3": 0.0,
+   "n_days": 707
+  },
+  {
+   "City": "Bhopal",
+   "PM2.5": 36.8,
+   "PM10": 46.8,
+   "NO2": 0.0,
+   "SO2": 0.0,
+   "CO": 3.5,
+   "O3": 12.9,
+   "NH3": 0.0,
+   "n_days": 201
+  },
+  {
+   "City": "Brajrajnagar",
+   "PM2.5": 49.1,
+   "PM10": 20.5,
+   "NO2": 0.0,
+   "SO2": 0.0,
+   "CO": 28.4,
+   "O3": 1.9,
+   "NH3": 0.0,
+   "n_days": 517
+  },
+  {
+   "City": "Chandigarh",
+   "PM2.5": 49.5,
+   "PM10": 49.5,
+   "NO2": 0.0,
+   "SO2": 0.0,
+   "CO": 0.0,
+   "O3": 1.0,
+   "NH3": 0.0,
+   "n_days": 101
+  },
+  {
+   "City": "Chennai",
+   "PM2.5": 66.7,
+   "PM10": 1.1,
+   "NO2": 0.2,
+   "SO2": 0.0,
+   "CO": 26.2,
+   "O3": 5.9,
+   "NH3": 0.0,
+   "n_days": 660
+  },
+  {
+   "City": "Coimbatore",
+   "PM2.5": 8.3,
+   "PM10": 8.3,
+   "NO2": 8.3,
+   "SO2": 0.0,
+   "CO": 41.7,
+   "O3": 33.3,
+   "NH3": 0.0,
+   "n_days": 12
+  },
+  {
+   "City": "Delhi",
+   "PM2.5": 58.8,
+   "PM10": 33.9,
+   "NO2": 0.4,
+   "SO2": 0.0,
+   "CO": 5.8,
+   "O3": 1.0,
+   "NH3": 0.0,
+   "n_days": 1732
+  },
+  {
+   "City": "Ernakulam",
+   "PM2.5": 4.8,
+   "PM10": 0.0,
+   "NO2": 0.0,
+   "SO2": 0.0,
+   "CO": 95.2,
+   "O3": 0.0,
+   "NH3": 0.0,
+   "n_days": 42
+  },
+  {
+   "City": "Gurugram",
+   "PM2.5": 79.5,
+   "PM10": 14.4,
+   "NO2": 0.4,
+   "SO2": 0.0,
+   "CO": 1.4,
+   "O3": 4.4,
+   "NH3": 0.0,
+   "n_days": 1108
+  },
+  {
+   "City": "Guwahati",
+   "PM2.5": 78.4,
+   "PM10": 20.3,
+   "NO2": 0.0,
+   "SO2": 0.0,
+   "CO": 0.9,
+   "O3": 0.4,
+   "NH3": 0.0,
+   "n_days": 231
+  },
+  {
+   "City": "Hyderabad",
+   "PM2.5": 42.6,
+   "PM10": 49.0,
+   "NO2": 0.5,
+   "SO2": 0.0,
+   "CO": 5.2,
+   "O3": 2.7,
+   "NH3": 0.0,
+   "n_days": 845
+  },
+  {
+   "City": "Jaipur",
+   "PM2.5": 26.9,
+   "PM10": 67.4,
+   "NO2": 0.0,
+   "SO2": 0.0,
+   "CO": 1.5,
+   "O3": 4.2,
+   "NH3": 0.0,
+   "n_days": 715
+  },
+  {
+   "City": "Jorapokhar",
+   "PM2.5": 20.8,
+   "PM10": 61.1,
+   "NO2": 0.0,
+   "SO2": 0.2,
+   "CO": 10.3,
+   "O3": 7.6,
+   "NH3": 0.0,
+   "n_days": 581
+  },
+  {
+   "City": "Kochi",
+   "PM2.5": 19.2,
+   "PM10": 63.5,
+   "NO2": 0.0,
+   "SO2": 0.0,
+   "CO": 17.3,
+   "O3": 0.0,
+   "NH3": 0.0,
+   "n_days": 52
+  },
+  {
+   "City": "Kolkata",
+   "PM2.5": 77.3,
+   "PM10": 15.7,
+   "NO2": 0.3,
+   "SO2": 0.0,
+   "CO": 3.5,
+   "O3": 3.2,
+   "NH3": 0.0,
+   "n_days": 344
+  },
+  {
+   "City": "Lucknow",
+   "PM2.5": 87.3,
+   "PM10": 0.0,
+   "NO2": 0.1,
+   "SO2": 0.0,
+   "CO": 11.5,
+   "O3": 1.1,
+   "NH3": 0.0,
+   "n_days": 1407
+  },
+  {
+   "City": "Mumbai",
+   "PM2.5": 28.2,
+   "PM10": 62.0,
+   "NO2": 0.0,
+   "SO2": 0.0,
+   "CO": 5.2,
+   "O3": 4.6,
+   "NH3": 0.0,
+   "n_days": 305
+  },
+  {
+   "City": "Patna",
+   "PM2.5": 71.4,
+   "PM10": 4.5,
+   "NO2": 1.6,
+   "SO2": 0.1,
+   "CO": 11.8,
+   "O3": 10.7,
+   "NH3": 0.0,
+   "n_days": 1146
+  },
+  {
+   "City": "Shillong",
+   "PM2.5": 100.0,
+   "PM10": 0.0,
+   "NO2": 0.0,
+   "SO2": 0.0,
+   "CO": 0.0,
+   "O3": 0.0,
+   "NH3": 0.0,
+   "n_days": 8
+  },
+  {
+   "City": "Talcher",
+   "PM2.5": 22.6,
+   "PM10": 56.0,
+   "NO2": 0.2,
+   "SO2": 0.0,
+   "CO": 17.4,
+   "O3": 3.8,
+   "NH3": 0.0,
+   "n_days": 477
+  },
+  {
+   "City": "Thiruvananthapuram",
+   "PM2.5": 38.8,
+   "PM10": 3.8,
+   "NO2": 0.0,
+   "SO2": 0.0,
+   "CO": 39.4,
+   "O3": 18.1,
+   "NH3": 0.0,
+   "n_days": 160
+  },
+  {
+   "City": "Visakhapatnam",
+   "PM2.5": 40.3,
+   "PM10": 48.7,
+   "NO2": 0.2,
+   "SO2": 0.0,
+   "CO": 3.3,
+   "O3": 7.6,
+   "NH3": 0.0,
+   "n_days": 608
+  }
+ ]
+}

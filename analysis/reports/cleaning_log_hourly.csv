@@ -1,0 +1,37 @@
+step,column,n_values,reason
+negative,PM2.5,0,Concentrations cannot be negative.
+negative,PM10,0,Concentrations cannot be negative.
+negative,NO,0,Concentrations cannot be negative.
+negative,NO2,0,Concentrations cannot be negative.
+negative,NOx,0,Concentrations cannot be negative.
+negative,NH3,0,Concentrations cannot be negative.
+negative,CO,0,Concentrations cannot be negative.
+negative,SO2,0,Concentrations cannot be negative.
+negative,O3,0,Concentrations cannot be negative.
+negative,Benzene,0,Concentrations cannot be negative.
+negative,Toluene,0,Concentrations cannot be negative.
+negative,Xylene,0,Concentrations cannot be negative.
+zero,PM2.5,0,A city-wide daily mean of exactly 0 is below any real background level.
+zero,PM10,0,A city-wide daily mean of exactly 0 is below any real background level.
+zero,NO,0,A city-wide daily mean of exactly 0 is below any real background level.
+zero,NO2,0,A city-wide daily mean of exactly 0 is below any real background level.
+zero,NOx,19811,A city-wide daily mean of exactly 0 is below any real background level.
+zero,NH3,0,A city-wide daily mean of exactly 0 is below any real background level.
+zero,CO,66088,A city-wide daily mean of exactly 0 is below any real background level.
+zero,SO2,0,A city-wide daily mean of exactly 0 is below any real background level.
+zero,O3,0,A city-wide daily mean of exactly 0 is below any real background level.
+co_copy_of_no,CO,29649,CO identical to NO (column copy) in: Ahmedabad.
+instrument_ceiling,PM2.5,193,Value at monitor full-scale (999.99); true value unknown.
+instrument_ceiling,PM10,98,Value at monitor full-scale (999.99); true value unknown.
+flatline,PM2.5,1393,Same exact non-zero value for >= 24 consecutive hours (stuck sensor).
+flatline,PM10,420,Same exact non-zero value for >= 24 consecutive hours (stuck sensor).
+flatline,NO,264,Same exact non-zero value for >= 24 consecutive hours (stuck sensor).
+flatline,NO2,1233,Same exact non-zero value for >= 24 consecutive hours (stuck sensor).
+flatline,NOx,10744,Same exact non-zero value for >= 24 consecutive hours (stuck sensor).
+flatline,NH3,518,Same exact non-zero value for >= 24 consecutive hours (stuck sensor).
+flatline,CO,1408,Same exact non-zero value for >= 24 consecutive hours (stuck sensor).
+flatline,SO2,469,Same exact non-zero value for >= 24 consecutive hours (stuck sensor).
+flatline,O3,2218,Same exact non-zero value for >= 24 consecutive hours (stuck sensor).
+flatline,Benzene,12404,Same exact non-zero value for >= 24 consecutive hours (stuck sensor).
+flatline,Toluene,10090,Same exact non-zero value for >= 24 consecutive hours (stuck sensor).
+flatline,Xylene,15269,Same exact non-zero value for >= 24 consecutive hours (stuck sensor).

@@ -1,0 +1,295 @@
+{
+ "meta": {
+  "title": "Hidden-risk days by city",
+  "description": "Share of days (and of Satisfactory/Moderate days) that are hidden-risk days.",
+  "method": "CPCB AQI from cleaned hourly data; A hidden-risk day has an official AQI category of Satisfactory or Moderate, but 2 or more pollutant groups at sub-index >= 80 (about 80% of the national standard or more). PM2.5 and PM10 count as one group (PM).",
+  "units": {
+   "PM2.5": "µg/m³",
+   "PM10": "µg/m³",
+   "NO": "µg/m³",
+   "NO2": "µg/m³",
+   "NOx": "µg/m³",
+   "NH3": "µg/m³",
+   "CO": "mg/m³",
+   "SO2": "µg/m³",
+   "O3": "µg/m³",
+   "Benzene": "µg/m³",
+   "Toluene": "µg/m³",
+   "Xylene": "µg/m³",
+   "AQI": "index (0–500)"
+  },
+  "source": "Kaggle 'Air Quality Data in India (2015–2020)' (CPCB data), cleaned; AQI recomputed with the CPCB method from cleaned hourly data.",
+  "generated": "2026-11-28",
+  "definition": {
+   "near_threshold_subindex": 80,
+   "exceed_threshold_subindex": 101,
+   "ok_categories": [
+    "Satisfactory",
+    "Moderate"
+   ],
+   "min_groups_near": 2,
+   "pm_counted_once": true,
+   "core_groups": [
+    "PM",
+    "NO2",
+    "SO2",
+    "CO",
+    "O3"
+   ],
+   "population": "valid AQI days with all 5 core groups measured",
+   "text": "A hidden-risk day has an official AQI category of Satisfactory or Moderate, but 2 or more pollutant groups at sub-index >= 80 (about 80% of the national standard or more). PM2.5 and PM10 count as one group (PM)."
+  }
+ },
+ "data": [
+  {
+   "City": "Ahmedabad",
+   "n_days": 47,
+   "n_ok_days": 46,
+   "n_hidden": 15,
+   "n_satisfactory_hidden": 8,
+   "pct_of_all_days": 31.9,
+   "pct_of_ok_days": 32.6,
+   "small_sample": true
+  },
+  {
+   "City": "Aizawl",
+   "n_days": 73,
+   "n_ok_days": 24,
+   "n_hidden": 0,
+   "n_satisfactory_hidden": 0,
+   "pct_of_all_days": 0.0,
+   "pct_of_ok_days": 0.0,
+   "small_sample": true
+  },
+  {
+   "City": "Amaravati",
+   "n_days": 728,
+   "n_ok_days": 529,
+   "n_hidden": 95,
+   "n_satisfactory_hidden": 6,
+   "pct_of_all_days": 13.0,
+   "pct_of_ok_days": 18.0,
+   "small_sample": false
+  },
+  {
+   "City": "Amritsar",
+   "n_days": 513,
+   "n_ok_days": 377,
+   "n_hidden": 43,
+   "n_satisfactory_hidden": 1,
+   "pct_of_all_days": 8.4,
+   "pct_of_ok_days": 11.4,
+   "small_sample": false
+  },
+  {
+   "City": "Bengaluru",
+   "n_days": 1649,
+   "n_ok_days": 1465,
+   "n_hidden": 355,
+   "n_satisfactory_hidden": 58,
+   "pct_of_all_days": 21.5,
+   "pct_of_ok_days": 24.2,
+   "small_sample": false
+  },
+  {
+   "City": "Bhopal",
+   "n_days": 272,
+   "n_ok_days": 237,
+   "n_hidden": 154,
+   "n_satisfactory_hidden": 18,
+   "pct_of_all_days": 56.6,
+   "pct_of_ok_days": 65.0,
+   "small_sample": false
+  },
+  {
+   "City": "Brajrajnagar",
+   "n_days": 511,
+   "n_ok_days": 374,
+   "n_hidden": 172,
+   "n_satisfactory_hidden": 4,
+   "pct_of_all_days": 33.7,
+   "pct_of_ok_days": 46.0,
+   "small_sample": false
+  },
+  {
+   "City": "Chandigarh",
+   "n_days": 269,
+   "n_ok_days": 197,
+   "n_hidden": 17,
+   "n_satisfactory_hidden": 5,
+   "pct_of_all_days": 6.3,
+   "pct_of_ok_days": 8.6,
+   "small_sample": false
+  },
+  {
+   "City": "Chennai",
+   "n_days": 1573,
+   "n_ok_days": 1355,
+   "n_hidden": 234,
+   "n_satisfactory_hidden": 43,
+   "pct_of_all_days": 14.9,
+   "pct_of_ok_days": 17.3,
+   "small_sample": false
+  },
+  {
+   "City": "Coimbatore",
+   "n_days": 287,
+   "n_ok_days": 262,
+   "n_hidden": 11,
+   "n_satisfactory_hidden": 9,
+   "pct_of_all_days": 3.8,
+   "pct_of_ok_days": 4.2,
+   "small_sample": false
+  },
+  {
+   "City": "Delhi",
+   "n_days": 1878,
+   "n_ok_days": 761,
+   "n_hidden": 371,
+   "n_satisfactory_hidden": 17,
+   "pct_of_all_days": 19.8,
+   "pct_of_ok_days": 48.8,
+   "small_sample": false
+  },
+  {
+   "City": "Gurugram",
+   "n_days": 1059,
+   "n_ok_days": 514,
+   "n_hidden": 176,
+   "n_satisfactory_hidden": 16,
+   "pct_of_all_days": 16.6,
+   "pct_of_ok_days": 34.2,
+   "small_sample": false
+  },
+  {
+   "City": "Guwahati",
+   "n_days": 488,
+   "n_ok_days": 236,
+   "n_hidden": 26,
+   "n_satisfactory_hidden": 4,
+   "pct_of_all_days": 5.3,
+   "pct_of_ok_days": 11.0,
+   "small_sample": false
+  },
+  {
+   "City": "Hyderabad",
+   "n_days": 1792,
+   "n_ok_days": 1479,
+   "n_hidden": 297,
+   "n_satisfactory_hidden": 57,
+   "pct_of_all_days": 16.6,
+   "pct_of_ok_days": 20.1,
+   "small_sample": false
+  },
+  {
+   "City": "Jaipur",
+   "n_days": 1010,
+   "n_ok_days": 906,
+   "n_hidden": 396,
+   "n_satisfactory_hidden": 38,
+   "pct_of_all_days": 39.2,
+   "pct_of_ok_days": 43.7,
+   "small_sample": false
+  },
+  {
+   "City": "Jorapokhar",
+   "n_days": 335,
+   "n_ok_days": 321,
+   "n_hidden": 104,
+   "n_satisfactory_hidden": 10,
+   "pct_of_all_days": 31.0,
+   "pct_of_ok_days": 32.4,
+   "small_sample": false
+  },
+  {
+   "City": "Kochi",
+   "n_days": 119,
+   "n_ok_days": 100,
+   "n_hidden": 6,
+   "n_satisfactory_hidden": 1,
+   "pct_of_all_days": 5.0,
+   "pct_of_ok_days": 6.0,
+   "small_sample": false
+  },
+  {
+   "City": "Kolkata",
+   "n_days": 741,
+   "n_ok_days": 399,
+   "n_hidden": 109,
+   "n_satisfactory_hidden": 13,
+   "pct_of_all_days": 14.7,
+   "pct_of_ok_days": 27.3,
+   "small_sample": false
+  },
+  {
+   "City": "Lucknow",
+   "n_days": 1742,
+   "n_ok_days": 837,
+   "n_hidden": 193,
+   "n_satisfactory_hidden": 18,
+   "pct_of_all_days": 11.1,
+   "pct_of_ok_days": 23.1,
+   "small_sample": false
+  },
+  {
+   "City": "Mumbai",
+   "n_days": 728,
+   "n_ok_days": 575,
+   "n_hidden": 180,
+   "n_satisfactory_hidden": 20,
+   "pct_of_all_days": 24.7,
+   "pct_of_ok_days": 31.3,
+   "small_sample": false
+  },
+  {
+   "City": "Patna",
+   "n_days": 1204,
+   "n_ok_days": 588,
+   "n_hidden": 350,
+   "n_satisfactory_hidden": 40,
+   "pct_of_all_days": 29.1,
+   "pct_of_ok_days": 59.5,
+   "small_sample": false
+  },
+  {
+   "City": "Shillong",
+   "n_days": 179,
+   "n_ok_days": 79,
+   "n_hidden": 4,
+   "n_satisfactory_hidden": 2,
+   "pct_of_all_days": 2.2,
+   "pct_of_ok_days": 5.1,
+   "small_sample": true
+  },
+  {
+   "City": "Talcher",
+   "n_days": 335,
+   "n_ok_days": 215,
+   "n_hidden": 100,
+   "n_satisfactory_hidden": 8,
+   "pct_of_all_days": 29.9,
+   "pct_of_ok_days": 46.5,
+   "small_sample": false
+  },
+  {
+   "City": "Thiruvananthapuram",
+   "n_days": 929,
+   "n_ok_days": 743,
+   "n_hidden": 103,
+   "n_satisfactory_hidden": 33,
+   "pct_of_all_days": 11.1,
+   "pct_of_ok_days": 13.9,
+   "small_sample": false
+  },
+  {
+   "City": "Visakhapatnam",
+   "n_days": 980,
+   "n_ok_days": 858,
+   "n_hidden": 275,
+   "n_satisfactory_hidden": 32,
+   "pct_of_all_days": 28.1,
+   "pct_of_ok_days": 32.1,
+   "small_sample": false
+  }
+ ]
+}

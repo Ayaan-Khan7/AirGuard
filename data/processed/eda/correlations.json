@@ -1,0 +1,620 @@
+{
+ "meta": {
+  "title": "Spearman correlations between pollutants",
+  "description": "Correlation of daily values computed within each city, summarised across cities.",
+  "method": "Observed (non-interpolated) values; cities with >= 100 paired days.",
+  "units": {
+   "PM2.5": "µg/m³",
+   "PM10": "µg/m³",
+   "NO": "µg/m³",
+   "NO2": "µg/m³",
+   "NOx": "µg/m³",
+   "NH3": "µg/m³",
+   "CO": "mg/m³",
+   "SO2": "µg/m³",
+   "O3": "µg/m³",
+   "Benzene": "µg/m³",
+   "Toluene": "µg/m³",
+   "Xylene": "µg/m³",
+   "AQI": "index (0–500)"
+  },
+  "source": "Kaggle 'Air Quality Data in India (2015–2020)' (CPCB data), cleaned; AQI recomputed with the CPCB method from cleaned hourly data.",
+  "generated": "2026-11-28"
+ },
+ "data": [
+  {
+   "a": "PM2.5",
+   "b": "PM10",
+   "median_rho": 0.908,
+   "q25": 0.842,
+   "q75": 0.925,
+   "n_cities": 25,
+   "pct_cities_positive": 100.0
+  },
+  {
+   "a": "NO2",
+   "b": "NOx",
+   "median_rho": 0.804,
+   "q25": 0.518,
+   "q75": 0.875,
+   "n_cities": 24,
+   "pct_cities_positive": 100.0
+  },
+  {
+   "a": "NO",
+   "b": "NOx",
+   "median_rho": 0.791,
+   "q25": 0.718,
+   "q75": 0.851,
+   "n_cities": 25,
+   "pct_cities_positive": 96.0
+  },
+  {
+   "a": "Toluene",
+   "b": "Xylene",
+   "median_rho": 0.774,
+   "q25": 0.363,
+   "q75": 0.857,
+   "n_cities": 12,
+   "pct_cities_positive": 100.0
+  },
+  {
+   "a": "Benzene",
+   "b": "Toluene",
+   "median_rho": 0.757,
+   "q25": 0.477,
+   "q75": 0.86,
+   "n_cities": 19,
+   "pct_cities_positive": 94.737
+  },
+  {
+   "a": "Benzene",
+   "b": "Xylene",
+   "median_rho": 0.736,
+   "q25": 0.368,
+   "q75": 0.835,
+   "n_cities": 12,
+   "pct_cities_positive": 91.667
+  },
+  {
+   "a": "NO",
+   "b": "NO2",
+   "median_rho": 0.574,
+   "q25": 0.443,
+   "q75": 0.682,
+   "n_cities": 25,
+   "pct_cities_positive": 84.0
+  },
+  {
+   "a": "PM10",
+   "b": "NOx",
+   "median_rho": 0.474,
+   "q25": 0.267,
+   "q75": 0.634,
+   "n_cities": 24,
+   "pct_cities_positive": 91.667
+  },
+  {
+   "a": "PM10",
+   "b": "NO2",
+   "median_rho": 0.468,
+   "q25": 0.148,
+   "q75": 0.641,
+   "n_cities": 24,
+   "pct_cities_positive": 100.0
+  },
+  {
+   "a": "NO2",
+   "b": "NH3",
+   "median_rho": 0.433,
+   "q25": 0.275,
+   "q75": 0.599,
+   "n_cities": 24,
+   "pct_cities_positive": 87.5
+  },
+  {
+   "a": "PM2.5",
+   "b": "NOx",
+   "median_rho": 0.428,
+   "q25": 0.276,
+   "q75": 0.602,
+   "n_cities": 25,
+   "pct_cities_positive": 88.0
+  },
+  {
+   "a": "PM2.5",
+   "b": "CO",
+   "median_rho": 0.413,
+   "q25": 0.209,
+   "q75": 0.619,
+   "n_cities": 24,
+   "pct_cities_positive": 91.667
+  },
+  {
+   "a": "PM2.5",
+   "b": "NO2",
+   "median_rho": 0.412,
+   "q25": 0.207,
+   "q75": 0.642,
+   "n_cities": 25,
+   "pct_cities_positive": 100.0
+  },
+  {
+   "a": "NOx",
+   "b": "NH3",
+   "median_rho": 0.376,
+   "q25": 0.223,
+   "q75": 0.532,
+   "n_cities": 24,
+   "pct_cities_positive": 83.333
+  },
+  {
+   "a": "PM10",
+   "b": "CO",
+   "median_rho": 0.357,
+   "q25": 0.271,
+   "q75": 0.619,
+   "n_cities": 24,
+   "pct_cities_positive": 83.333
+  },
+  {
+   "a": "PM10",
+   "b": "Benzene",
+   "median_rho": 0.341,
+   "q25": 0.132,
+   "q75": 0.437,
+   "n_cities": 20,
+   "pct_cities_positive": 80.0
+  },
+  {
+   "a": "NOx",
+   "b": "CO",
+   "median_rho": 0.339,
+   "q25": 0.023,
+   "q75": 0.605,
+   "n_cities": 24,
+   "pct_cities_positive": 75.0
+  },
+  {
+   "a": "NO",
+   "b": "NH3",
+   "median_rho": 0.33,
+   "q25": 0.174,
+   "q75": 0.514,
+   "n_cities": 25,
+   "pct_cities_positive": 88.0
+  },
+  {
+   "a": "PM2.5",
+   "b": "O3",
+   "median_rho": 0.312,
+   "q25": 0.113,
+   "q75": 0.474,
+   "n_cities": 25,
+   "pct_cities_positive": 88.0
+  },
+  {
+   "a": "NOx",
+   "b": "Xylene",
+   "median_rho": 0.305,
+   "q25": 0.175,
+   "q75": 0.502,
+   "n_cities": 12,
+   "pct_cities_positive": 83.333
+  },
+  {
+   "a": "NO2",
+   "b": "CO",
+   "median_rho": 0.294,
+   "q25": 0.087,
+   "q75": 0.455,
+   "n_cities": 24,
+   "pct_cities_positive": 83.333
+  },
+  {
+   "a": "PM2.5",
+   "b": "Benzene",
+   "median_rho": 0.293,
+   "q25": 0.119,
+   "q75": 0.445,
+   "n_cities": 21,
+   "pct_cities_positive": 90.476
+  },
+  {
+   "a": "CO",
+   "b": "Benzene",
+   "median_rho": 0.283,
+   "q25": 0.004,
+   "q75": 0.447,
+   "n_cities": 20,
+   "pct_cities_positive": 75.0
+  },
+  {
+   "a": "NO2",
+   "b": "Xylene",
+   "median_rho": 0.281,
+   "q25": 0.218,
+   "q75": 0.494,
+   "n_cities": 10,
+   "pct_cities_positive": 80.0
+  },
+  {
+   "a": "PM10",
+   "b": "O3",
+   "median_rho": 0.281,
+   "q25": 0.006,
+   "q75": 0.437,
+   "n_cities": 24,
+   "pct_cities_positive": 75.0
+  },
+  {
+   "a": "PM10",
+   "b": "SO2",
+   "median_rho": 0.276,
+   "q25": 0.081,
+   "q75": 0.346,
+   "n_cities": 25,
+   "pct_cities_positive": 80.0
+  },
+  {
+   "a": "PM2.5",
+   "b": "SO2",
+   "median_rho": 0.267,
+   "q25": 0.08,
+   "q75": 0.385,
+   "n_cities": 26,
+   "pct_cities_positive": 80.769
+  },
+  {
+   "a": "CO",
+   "b": "Xylene",
+   "median_rho": 0.257,
+   "q25": 0.168,
+   "q75": 0.333,
+   "n_cities": 11,
+   "pct_cities_positive": 90.909
+  },
+  {
+   "a": "PM10",
+   "b": "NO",
+   "median_rho": 0.256,
+   "q25": 0.095,
+   "q75": 0.57,
+   "n_cities": 25,
+   "pct_cities_positive": 84.0
+  },
+  {
+   "a": "NO",
+   "b": "Xylene",
+   "median_rho": 0.253,
+   "q25": 0.077,
+   "q75": 0.361,
+   "n_cities": 11,
+   "pct_cities_positive": 81.818
+  },
+  {
+   "a": "SO2",
+   "b": "Xylene",
+   "median_rho": 0.249,
+   "q25": 0.111,
+   "q75": 0.465,
+   "n_cities": 11,
+   "pct_cities_positive": 81.818
+  },
+  {
+   "a": "PM10",
+   "b": "NH3",
+   "median_rho": 0.241,
+   "q25": 0.107,
+   "q75": 0.515,
+   "n_cities": 24,
+   "pct_cities_positive": 83.333
+  },
+  {
+   "a": "PM2.5",
+   "b": "NO",
+   "median_rho": 0.24,
+   "q25": 0.103,
+   "q75": 0.536,
+   "n_cities": 26,
+   "pct_cities_positive": 80.769
+  },
+  {
+   "a": "CO",
+   "b": "Toluene",
+   "median_rho": 0.226,
+   "q25": 0.105,
+   "q75": 0.367,
+   "n_cities": 19,
+   "pct_cities_positive": 89.474
+  },
+  {
+   "a": "NO",
+   "b": "CO",
+   "median_rho": 0.224,
+   "q25": 0.054,
+   "q75": 0.445,
+   "n_cities": 25,
+   "pct_cities_positive": 84.0
+  },
+  {
+   "a": "NOx",
+   "b": "SO2",
+   "median_rho": 0.224,
+   "q25": 0.126,
+   "q75": 0.38,
+   "n_cities": 25,
+   "pct_cities_positive": 76.0
+  },
+  {
+   "a": "NOx",
+   "b": "Benzene",
+   "median_rho": 0.222,
+   "q25": -0.078,
+   "q75": 0.499,
+   "n_cities": 21,
+   "pct_cities_positive": 61.905
+  },
+  {
+   "a": "SO2",
+   "b": "O3",
+   "median_rho": 0.221,
+   "q25": 0.029,
+   "q75": 0.338,
+   "n_cities": 25,
+   "pct_cities_positive": 92.0
+  },
+  {
+   "a": "NO2",
+   "b": "Benzene",
+   "median_rho": 0.211,
+   "q25": 0.0,
+   "q75": 0.41,
+   "n_cities": 20,
+   "pct_cities_positive": 75.0
+  },
+  {
+   "a": "PM2.5",
+   "b": "Xylene",
+   "median_rho": 0.21,
+   "q25": 0.053,
+   "q75": 0.38,
+   "n_cities": 11,
+   "pct_cities_positive": 90.909
+  },
+  {
+   "a": "NO2",
+   "b": "SO2",
+   "median_rho": 0.21,
+   "q25": 0.13,
+   "q75": 0.36,
+   "n_cities": 25,
+   "pct_cities_positive": 80.0
+  },
+  {
+   "a": "PM10",
+   "b": "Xylene",
+   "median_rho": 0.209,
+   "q25": 0.114,
+   "q75": 0.456,
+   "n_cities": 11,
+   "pct_cities_positive": 81.818
+  },
+  {
+   "a": "PM10",
+   "b": "Toluene",
+   "median_rho": 0.209,
+   "q25": -0.037,
+   "q75": 0.406,
+   "n_cities": 18,
+   "pct_cities_positive": 66.667
+  },
+  {
+   "a": "NO2",
+   "b": "O3",
+   "median_rho": 0.208,
+   "q25": 0.112,
+   "q75": 0.274,
+   "n_cities": 25,
+   "pct_cities_positive": 84.0
+  },
+  {
+   "a": "PM2.5",
+   "b": "Toluene",
+   "median_rho": 0.205,
+   "q25": 0.014,
+   "q75": 0.263,
+   "n_cities": 19,
+   "pct_cities_positive": 73.684
+  },
+  {
+   "a": "NO",
+   "b": "SO2",
+   "median_rho": 0.203,
+   "q25": 0.078,
+   "q75": 0.352,
+   "n_cities": 26,
+   "pct_cities_positive": 84.615
+  },
+  {
+   "a": "NO2",
+   "b": "Toluene",
+   "median_rho": 0.195,
+   "q25": -0.074,
+   "q75": 0.322,
+   "n_cities": 18,
+   "pct_cities_positive": 72.222
+  },
+  {
+   "a": "PM2.5",
+   "b": "NH3",
+   "median_rho": 0.183,
+   "q25": 0.036,
+   "q75": 0.5,
+   "n_cities": 25,
+   "pct_cities_positive": 80.0
+  },
+  {
+   "a": "NH3",
+   "b": "CO",
+   "median_rho": 0.174,
+   "q25": 0.047,
+   "q75": 0.365,
+   "n_cities": 25,
+   "pct_cities_positive": 84.0
+  },
+  {
+   "a": "NH3",
+   "b": "Xylene",
+   "median_rho": 0.166,
+   "q25": 0.058,
+   "q75": 0.31,
+   "n_cities": 10,
+   "pct_cities_positive": 80.0
+  },
+  {
+   "a": "NO",
+   "b": "Toluene",
+   "median_rho": 0.165,
+   "q25": -0.005,
+   "q75": 0.272,
+   "n_cities": 19,
+   "pct_cities_positive": 73.684
+  },
+  {
+   "a": "SO2",
+   "b": "Toluene",
+   "median_rho": 0.157,
+   "q25": 0.032,
+   "q75": 0.252,
+   "n_cities": 19,
+   "pct_cities_positive": 73.684
+  },
+  {
+   "a": "NH3",
+   "b": "SO2",
+   "median_rho": 0.152,
+   "q25": -0.13,
+   "q75": 0.281,
+   "n_cities": 25,
+   "pct_cities_positive": 68.0
+  },
+  {
+   "a": "NH3",
+   "b": "Benzene",
+   "median_rho": 0.148,
+   "q25": -0.013,
+   "q75": 0.392,
+   "n_cities": 20,
+   "pct_cities_positive": 65.0
+  },
+  {
+   "a": "NOx",
+   "b": "Toluene",
+   "median_rho": 0.146,
+   "q25": -0.004,
+   "q75": 0.348,
+   "n_cities": 20,
+   "pct_cities_positive": 75.0
+  },
+  {
+   "a": "NO",
+   "b": "Benzene",
+   "median_rho": 0.124,
+   "q25": 0.018,
+   "q75": 0.43,
+   "n_cities": 21,
+   "pct_cities_positive": 76.19
+  },
+  {
+   "a": "NH3",
+   "b": "Toluene",
+   "median_rho": 0.109,
+   "q25": -0.019,
+   "q75": 0.198,
+   "n_cities": 18,
+   "pct_cities_positive": 61.111
+  },
+  {
+   "a": "CO",
+   "b": "SO2",
+   "median_rho": 0.106,
+   "q25": 0.028,
+   "q75": 0.222,
+   "n_cities": 25,
+   "pct_cities_positive": 76.0
+  },
+  {
+   "a": "SO2",
+   "b": "Benzene",
+   "median_rho": 0.106,
+   "q25": -0.093,
+   "q75": 0.352,
+   "n_cities": 21,
+   "pct_cities_positive": 57.143
+  },
+  {
+   "a": "NO",
+   "b": "O3",
+   "median_rho": -0.092,
+   "q25": -0.214,
+   "q75": 0.106,
+   "n_cities": 25,
+   "pct_cities_positive": 44.0
+  },
+  {
+   "a": "NH3",
+   "b": "O3",
+   "median_rho": 0.083,
+   "q25": -0.049,
+   "q75": 0.225,
+   "n_cities": 24,
+   "pct_cities_positive": 66.667
+  },
+  {
+   "a": "O3",
+   "b": "Benzene",
+   "median_rho": 0.082,
+   "q25": -0.062,
+   "q75": 0.178,
+   "n_cities": 20,
+   "pct_cities_positive": 60.0
+  },
+  {
+   "a": "CO",
+   "b": "O3",
+   "median_rho": 0.081,
+   "q25": -0.135,
+   "q75": 0.159,
+   "n_cities": 24,
+   "pct_cities_positive": 58.333
+  },
+  {
+   "a": "O3",
+   "b": "Toluene",
+   "median_rho": 0.056,
+   "q25": -0.101,
+   "q75": 0.136,
+   "n_cities": 18,
+   "pct_cities_positive": 55.556
+  },
+  {
+   "a": "O3",
+   "b": "Xylene",
+   "median_rho": -0.028,
+   "q25": -0.107,
+   "q75": 0.136,
+   "n_cities": 10,
+   "pct_cities_positive": 30.0
+  },
+  {
+   "a": "NOx",
+   "b": "O3",
+   "median_rho": -0.007,
+   "q25": -0.159,
+   "q75": 0.246,
+   "n_cities": 24,
+   "pct_cities_positive": 50.0
+  }
+ ]
+}

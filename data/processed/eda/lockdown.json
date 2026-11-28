@@ -1,0 +1,553 @@
+{
+ "meta": {
+  "title": "COVID-19 lockdown vs same dates in 2018–2019",
+  "description": "% change in mean concentration, 25 Mar – 31 May 2020 vs 2018–2019.",
+  "method": "adjusted_change = raw ratio divided by the pre-lockdown (1 Jan – 21 Mar) ratio. Weather not controlled. Cities need >= 70% of days in every window.",
+  "units": {
+   "PM2.5": "µg/m³",
+   "PM10": "µg/m³",
+   "NO": "µg/m³",
+   "NO2": "µg/m³",
+   "NOx": "µg/m³",
+   "NH3": "µg/m³",
+   "CO": "mg/m³",
+   "SO2": "µg/m³",
+   "O3": "µg/m³",
+   "Benzene": "µg/m³",
+   "Toluene": "µg/m³",
+   "Xylene": "µg/m³",
+   "AQI": "index (0–500)"
+  },
+  "source": "Kaggle 'Air Quality Data in India (2015–2020)' (CPCB data), cleaned; AQI recomputed with the CPCB method from cleaned hourly data.",
+  "generated": "2026-11-28",
+  "lockdown_window": [
+   "03-25",
+   "05-31"
+  ],
+  "pre_window": [
+   "01-01",
+   "03-21"
+  ],
+  "baseline_years": [
+   2018,
+   2019
+  ]
+ },
+ "data": {
+  "summary": [
+   {
+    "pollutant": "PM2.5",
+    "median_raw_change_pct": -45.1,
+    "median_adjusted_change_pct": -24.3,
+    "n_cities": 13,
+    "pct_cities_decreased": 84.6
+   },
+   {
+    "pollutant": "PM10",
+    "median_raw_change_pct": -39.0,
+    "median_adjusted_change_pct": -23.3,
+    "n_cities": 8,
+    "pct_cities_decreased": 75.0
+   },
+   {
+    "pollutant": "NO2",
+    "median_raw_change_pct": -54.0,
+    "median_adjusted_change_pct": -23.8,
+    "n_cities": 13,
+    "pct_cities_decreased": 76.9
+   },
+   {
+    "pollutant": "SO2",
+    "median_raw_change_pct": -14.6,
+    "median_adjusted_change_pct": -2.8,
+    "n_cities": 10,
+    "pct_cities_decreased": 50.0
+   },
+   {
+    "pollutant": "CO",
+    "median_raw_change_pct": -30.0,
+    "median_adjusted_change_pct": -23.4,
+    "n_cities": 10,
+    "pct_cities_decreased": 90.0
+   },
+   {
+    "pollutant": "O3",
+    "median_raw_change_pct": -14.1,
+    "median_adjusted_change_pct": 15.2,
+    "n_cities": 11,
+    "pct_cities_decreased": 36.4
+   },
+   {
+    "pollutant": "AQI",
+    "median_raw_change_pct": -35.0,
+    "median_adjusted_change_pct": -14.8,
+    "n_cities": 12,
+    "pct_cities_decreased": 83.3
+   }
+  ],
+  "by_city": [
+   {
+    "City": "Ahmedabad",
+    "pollutant": "PM2.5",
+    "raw_change_pct": -61.7,
+    "adjusted_change_pct": -48.1
+   },
+   {
+    "City": "Ahmedabad",
+    "pollutant": "NO2",
+    "raw_change_pct": -66.4,
+    "adjusted_change_pct": -8.8
+   },
+   {
+    "City": "Ahmedabad",
+    "pollutant": "O3",
+    "raw_change_pct": 22.4,
+    "adjusted_change_pct": 48.1
+   },
+   {
+    "City": "Ahmedabad",
+    "pollutant": "AQI",
+    "raw_change_pct": -29.0,
+    "adjusted_change_pct": -1.7
+   },
+   {
+    "City": "Amaravati",
+    "pollutant": "PM2.5",
+    "raw_change_pct": -19.8,
+    "adjusted_change_pct": 31.5
+   },
+   {
+    "City": "Amaravati",
+    "pollutant": "PM10",
+    "raw_change_pct": -29.2,
+    "adjusted_change_pct": 35.4
+   },
+   {
+    "City": "Amaravati",
+    "pollutant": "NO2",
+    "raw_change_pct": -54.0,
+    "adjusted_change_pct": 34.0
+   },
+   {
+    "City": "Amaravati",
+    "pollutant": "SO2",
+    "raw_change_pct": 10.0,
+    "adjusted_change_pct": -22.0
+   },
+   {
+    "City": "Amaravati",
+    "pollutant": "O3",
+    "raw_change_pct": -17.4,
+    "adjusted_change_pct": -24.2
+   },
+   {
+    "City": "Amritsar",
+    "pollutant": "PM2.5",
+    "raw_change_pct": -52.4,
+    "adjusted_change_pct": -50.0
+   },
+   {
+    "City": "Amritsar",
+    "pollutant": "PM10",
+    "raw_change_pct": -44.4,
+    "adjusted_change_pct": -38.4
+   },
+   {
+    "City": "Amritsar",
+    "pollutant": "NO2",
+    "raw_change_pct": -25.7,
+    "adjusted_change_pct": 66.8
+   },
+   {
+    "City": "Amritsar",
+    "pollutant": "AQI",
+    "raw_change_pct": -44.3,
+    "adjusted_change_pct": -43.0
+   },
+   {
+    "City": "Bengaluru",
+    "pollutant": "PM2.5",
+    "raw_change_pct": -48.5,
+    "adjusted_change_pct": -47.0
+   },
+   {
+    "City": "Bengaluru",
+    "pollutant": "NO2",
+    "raw_change_pct": -55.8,
+    "adjusted_change_pct": -50.5
+   },
+   {
+    "City": "Bengaluru",
+    "pollutant": "SO2",
+    "raw_change_pct": 33.5,
+    "adjusted_change_pct": -12.5
+   },
+   {
+    "City": "Bengaluru",
+    "pollutant": "CO",
+    "raw_change_pct": -19.9,
+    "adjusted_change_pct": -25.1
+   },
+   {
+    "City": "Bengaluru",
+    "pollutant": "AQI",
+    "raw_change_pct": -36.1,
+    "adjusted_change_pct": -30.1
+   },
+   {
+    "City": "Chennai",
+    "pollutant": "PM2.5",
+    "raw_change_pct": -51.8,
+    "adjusted_change_pct": -24.3
+   },
+   {
+    "City": "Chennai",
+    "pollutant": "NO2",
+    "raw_change_pct": -61.6,
+    "adjusted_change_pct": -55.8
+   },
+   {
+    "City": "Chennai",
+    "pollutant": "SO2",
+    "raw_change_pct": -20.4,
+    "adjusted_change_pct": -20.5
+   },
+   {
+    "City": "Chennai",
+    "pollutant": "CO",
+    "raw_change_pct": -25.0,
+    "adjusted_change_pct": -19.1
+   },
+   {
+    "City": "Chennai",
+    "pollutant": "O3",
+    "raw_change_pct": 41.7,
+    "adjusted_change_pct": 63.9
+   },
+   {
+    "City": "Chennai",
+    "pollutant": "AQI",
+    "raw_change_pct": -31.1,
+    "adjusted_change_pct": 15.0
+   },
+   {
+    "City": "Delhi",
+    "pollutant": "PM2.5",
+    "raw_change_pct": -45.1,
+    "adjusted_change_pct": -33.0
+   },
+   {
+    "City": "Delhi",
+    "pollutant": "PM10",
+    "raw_change_pct": -52.3,
+    "adjusted_change_pct": -40.8
+   },
+   {
+    "City": "Delhi",
+    "pollutant": "NO2",
+    "raw_change_pct": -54.6,
+    "adjusted_change_pct": -48.2
+   },
+   {
+    "City": "Delhi",
+    "pollutant": "SO2",
+    "raw_change_pct": -12.9,
+    "adjusted_change_pct": 2.5
+   },
+   {
+    "City": "Delhi",
+    "pollutant": "CO",
+    "raw_change_pct": -41.2,
+    "adjusted_change_pct": -33.6
+   },
+   {
+    "City": "Delhi",
+    "pollutant": "O3",
+    "raw_change_pct": -9.6,
+    "adjusted_change_pct": 15.2
+   },
+   {
+    "City": "Delhi",
+    "pollutant": "AQI",
+    "raw_change_pct": -48.3,
+    "adjusted_change_pct": -39.9
+   },
+   {
+    "City": "Gurugram",
+    "pollutant": "PM2.5",
+    "raw_change_pct": -50.4,
+    "adjusted_change_pct": -33.8
+   },
+   {
+    "City": "Gurugram",
+    "pollutant": "PM10",
+    "raw_change_pct": -52.0,
+    "adjusted_change_pct": -34.6
+   },
+   {
+    "City": "Gurugram",
+    "pollutant": "NO2",
+    "raw_change_pct": -20.5,
+    "adjusted_change_pct": -6.3
+   },
+   {
+    "City": "Gurugram",
+    "pollutant": "CO",
+    "raw_change_pct": -3.0,
+    "adjusted_change_pct": -21.6
+   },
+   {
+    "City": "Gurugram",
+    "pollutant": "O3",
+    "raw_change_pct": 90.8,
+    "adjusted_change_pct": 96.3
+   },
+   {
+    "City": "Gurugram",
+    "pollutant": "AQI",
+    "raw_change_pct": -48.2,
+    "adjusted_change_pct": -32.6
+   },
+   {
+    "City": "Hyderabad",
+    "pollutant": "PM2.5",
+    "raw_change_pct": -24.0,
+    "adjusted_change_pct": -2.7
+   },
+   {
+    "City": "Hyderabad",
+    "pollutant": "PM10",
+    "raw_change_pct": -32.4,
+    "adjusted_change_pct": -14.0
+   },
+   {
+    "City": "Hyderabad",
+    "pollutant": "NO2",
+    "raw_change_pct": -30.9,
+    "adjusted_change_pct": -0.9
+   },
+   {
+    "City": "Hyderabad",
+    "pollutant": "SO2",
+    "raw_change_pct": -16.3,
+    "adjusted_change_pct": 17.6
+   },
+   {
+    "City": "Hyderabad",
+    "pollutant": "CO",
+    "raw_change_pct": -31.1,
+    "adjusted_change_pct": 1.1
+   },
+   {
+    "City": "Hyderabad",
+    "pollutant": "O3",
+    "raw_change_pct": -32.5,
+    "adjusted_change_pct": -3.2
+   },
+   {
+    "City": "Hyderabad",
+    "pollutant": "AQI",
+    "raw_change_pct": -30.4,
+    "adjusted_change_pct": -13.2
+   },
+   {
+    "City": "Jaipur",
+    "pollutant": "PM2.5",
+    "raw_change_pct": -41.9,
+    "adjusted_change_pct": -24.6
+   },
+   {
+    "City": "Jaipur",
+    "pollutant": "PM10",
+    "raw_change_pct": -43.8,
+    "adjusted_change_pct": -32.6
+   },
+   {
+    "City": "Jaipur",
+    "pollutant": "NO2",
+    "raw_change_pct": -55.0,
+    "adjusted_change_pct": -63.8
+   },
+   {
+    "City": "Jaipur",
+    "pollutant": "SO2",
+    "raw_change_pct": 5.1,
+    "adjusted_change_pct": 0.4
+   },
+   {
+    "City": "Jaipur",
+    "pollutant": "CO",
+    "raw_change_pct": -33.2,
+    "adjusted_change_pct": -34.4
+   },
+   {
+    "City": "Jaipur",
+    "pollutant": "O3",
+    "raw_change_pct": -14.1,
+    "adjusted_change_pct": -19.0
+   },
+   {
+    "City": "Jaipur",
+    "pollutant": "AQI",
+    "raw_change_pct": -33.9,
+    "adjusted_change_pct": -15.8
+   },
+   {
+    "City": "Lucknow",
+    "pollutant": "PM2.5",
+    "raw_change_pct": -44.7,
+    "adjusted_change_pct": -20.4
+   },
+   {
+    "City": "Lucknow",
+    "pollutant": "NO2",
+    "raw_change_pct": -65.7,
+    "adjusted_change_pct": -71.6
+   },
+   {
+    "City": "Lucknow",
+    "pollutant": "SO2",
+    "raw_change_pct": -23.2,
+    "adjusted_change_pct": -14.1
+   },
+   {
+    "City": "Lucknow",
+    "pollutant": "CO",
+    "raw_change_pct": 10.4,
+    "adjusted_change_pct": -11.6
+   },
+   {
+    "City": "Lucknow",
+    "pollutant": "O3",
+    "raw_change_pct": -29.9,
+    "adjusted_change_pct": -20.5
+   },
+   {
+    "City": "Lucknow",
+    "pollutant": "AQI",
+    "raw_change_pct": -52.3,
+    "adjusted_change_pct": -36.6
+   },
+   {
+    "City": "Mumbai",
+    "pollutant": "CO",
+    "raw_change_pct": -75.3,
+    "adjusted_change_pct": -48.3
+   },
+   {
+    "City": "Patna",
+    "pollutant": "PM2.5",
+    "raw_change_pct": -47.8,
+    "adjusted_change_pct": -7.5
+   },
+   {
+    "City": "Patna",
+    "pollutant": "NO2",
+    "raw_change_pct": -22.8,
+    "adjusted_change_pct": -23.8
+   },
+   {
+    "City": "Patna",
+    "pollutant": "SO2",
+    "raw_change_pct": -78.1,
+    "adjusted_change_pct": -5.9
+   },
+   {
+    "City": "Patna",
+    "pollutant": "CO",
+    "raw_change_pct": -28.9,
+    "adjusted_change_pct": -12.3
+   },
+   {
+    "City": "Patna",
+    "pollutant": "O3",
+    "raw_change_pct": -57.1,
+    "adjusted_change_pct": 36.7
+   },
+   {
+    "City": "Patna",
+    "pollutant": "AQI",
+    "raw_change_pct": -42.5,
+    "adjusted_change_pct": -13.8
+   },
+   {
+    "City": "Thiruvananthapuram",
+    "pollutant": "PM2.5",
+    "raw_change_pct": -25.6,
+    "adjusted_change_pct": 1.4
+   },
+   {
+    "City": "Thiruvananthapuram",
+    "pollutant": "PM10",
+    "raw_change_pct": -25.1,
+    "adjusted_change_pct": -4.3
+   },
+   {
+    "City": "Thiruvananthapuram",
+    "pollutant": "NO2",
+    "raw_change_pct": 7.0,
+    "adjusted_change_pct": -42.8
+   },
+   {
+    "City": "Thiruvananthapuram",
+    "pollutant": "SO2",
+    "raw_change_pct": 30.7,
+    "adjusted_change_pct": 39.7
+   },
+   {
+    "City": "Thiruvananthapuram",
+    "pollutant": "CO",
+    "raw_change_pct": -43.8,
+    "adjusted_change_pct": -48.6
+   },
+   {
+    "City": "Thiruvananthapuram",
+    "pollutant": "O3",
+    "raw_change_pct": -16.8,
+    "adjusted_change_pct": 9.4
+   },
+   {
+    "City": "Thiruvananthapuram",
+    "pollutant": "AQI",
+    "raw_change_pct": -28.2,
+    "adjusted_change_pct": -0.2
+   },
+   {
+    "City": "Visakhapatnam",
+    "pollutant": "PM2.5",
+    "raw_change_pct": -39.0,
+    "adjusted_change_pct": -1.5
+   },
+   {
+    "City": "Visakhapatnam",
+    "pollutant": "PM10",
+    "raw_change_pct": -34.3,
+    "adjusted_change_pct": 5.0
+   },
+   {
+    "City": "Visakhapatnam",
+    "pollutant": "NO2",
+    "raw_change_pct": -16.3,
+    "adjusted_change_pct": 21.4
+   },
+   {
+    "City": "Visakhapatnam",
+    "pollutant": "SO2",
+    "raw_change_pct": -25.3,
+    "adjusted_change_pct": 33.9
+   },
+   {
+    "City": "Visakhapatnam",
+    "pollutant": "O3",
+    "raw_change_pct": 15.9,
+    "adjusted_change_pct": 66.8
+   },
+   {
+    "City": "Visakhapatnam",
+    "pollutant": "AQI",
+    "raw_change_pct": -33.0,
+    "adjusted_change_pct": 15.2
+   }
+  ]
+ }
+}

@@ -1,0 +1,29 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+build/
+
+# Data: raw files are re-downloadable from Kaggle and not ours to redistribute
+# in bulk. Processed outputs ARE committed (small, needed by backend and CI).
+data/raw/*
+!data/raw/.gitkeep
+
+# Secrets: never commit API tokens
+.env
+.env.*
+!.env.example
+kaggle.json
+
+# Node / frontend
+node_modules/
+frontend/dist/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

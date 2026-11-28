@@ -1,0 +1,3767 @@
+{
+ "meta": {
+  "title": "Diwali week vs surrounding weeks",
+  "description": "Ratio of mean concentration in Diwali day ±3 to days 4–17 before and after.",
+  "method": "Observed values only. Placebo = same method on non-festival dates.",
+  "units": {
+   "PM2.5": "µg/m³",
+   "PM10": "µg/m³",
+   "NO": "µg/m³",
+   "NO2": "µg/m³",
+   "NOx": "µg/m³",
+   "NH3": "µg/m³",
+   "CO": "mg/m³",
+   "SO2": "µg/m³",
+   "O3": "µg/m³",
+   "Benzene": "µg/m³",
+   "Toluene": "µg/m³",
+   "Xylene": "µg/m³",
+   "AQI": "index (0–500)"
+  },
+  "source": "Kaggle 'Air Quality Data in India (2015–2020)' (CPCB data), cleaned; AQI recomputed with the CPCB method from cleaned hourly data.",
+  "generated": "2026-11-28",
+  "diwali_dates": {
+   "2015": "2015-11-11",
+   "2016": "2016-10-30",
+   "2017": "2017-10-19",
+   "2018": "2018-11-07",
+   "2019": "2019-10-27"
+  }
+ },
+ "data": {
+  "summary": [
+   {
+    "pollutant": "PM2.5",
+    "median_ratio": 1.132,
+    "q25": 0.939,
+    "q75": 1.303,
+    "n_city_years": 60,
+    "pct_higher_in_diwali_week": 66.667,
+    "median_ratio_day_after": 1.475,
+    "pct_higher_day_after": 75.862
+   },
+   {
+    "pollutant": "PM10",
+    "median_ratio": 1.019,
+    "q25": 0.836,
+    "q75": 1.162,
+    "n_city_years": 43,
+    "pct_higher_in_diwali_week": 51.163,
+    "median_ratio_day_after": 1.152,
+    "pct_higher_day_after": 69.048
+   },
+   {
+    "pollutant": "NO2",
+    "median_ratio": 0.947,
+    "q25": 0.759,
+    "q75": 1.125,
+    "n_city_years": 60,
+    "pct_higher_in_diwali_week": 41.667,
+    "median_ratio_day_after": 0.885,
+    "pct_higher_day_after": 41.667
+   },
+   {
+    "pollutant": "SO2",
+    "median_ratio": 1.046,
+    "q25": 0.907,
+    "q75": 1.317,
+    "n_city_years": 59,
+    "pct_higher_in_diwali_week": 62.712,
+    "median_ratio_day_after": 1.19,
+    "pct_higher_day_after": 62.712
+   },
+   {
+    "pollutant": "CO",
+    "median_ratio": 0.947,
+    "q25": 0.829,
+    "q75": 1.139,
+    "n_city_years": 54,
+    "pct_higher_in_diwali_week": 40.741,
+    "median_ratio_day_after": 0.938,
+    "pct_higher_day_after": 46.296
+   },
+   {
+    "pollutant": "O3",
+    "median_ratio": 0.97,
+    "q25": 0.791,
+    "q75": 1.113,
+    "n_city_years": 60,
+    "pct_higher_in_diwali_week": 45.0,
+    "median_ratio_day_after": 0.915,
+    "pct_higher_day_after": 35.0
+   }
+  ],
+  "by_city_year": [
+   {
+    "City": "Bengaluru",
+    "year": 2015,
+    "pollutant": "PM2.5",
+    "ratio": 1.208,
+    "ratio_day_after": 2.055
+   },
+   {
+    "City": "Bengaluru",
+    "year": 2015,
+    "pollutant": "NO2",
+    "ratio": 0.733,
+    "ratio_day_after": 0.418
+   },
+   {
+    "City": "Bengaluru",
+    "year": 2015,
+    "pollutant": "SO2",
+    "ratio": 0.814,
+    "ratio_day_after": 0.843
+   },
+   {
+    "City": "Bengaluru",
+    "year": 2015,
+    "pollutant": "CO",
+    "ratio": 0.828,
+    "ratio_day_after": 0.939
+   },
+   {
+    "City": "Bengaluru",
+    "year": 2015,
+    "pollutant": "O3",
+    "ratio": 1.555,
+    "ratio_day_after": 1.002
+   },
+   {
+    "City": "Chennai",
+    "year": 2015,
+    "pollutant": "PM2.5",
+    "ratio": 1.204,
+    "ratio_day_after": 1.092
+   },
+   {
+    "City": "Chennai",
+    "year": 2015,
+    "pollutant": "NO2",
+    "ratio": 1.251,
+    "ratio_day_after": 1.301
+   },
+   {
+    "City": "Chennai",
+    "year": 2015,
+    "pollutant": "SO2",
+    "ratio": 0.817,
+    "ratio_day_after": 0.764
+   },
+   {
+    "City": "Chennai",
+    "year": 2015,
+    "pollutant": "CO",
+    "ratio": 0.948,
+    "ratio_day_after": 0.839
+   },
+   {
+    "City": "Chennai",
+    "year": 2015,
+    "pollutant": "O3",
+    "ratio": 1.272,
+    "ratio_day_after": 0.88
+   },
+   {
+    "City": "Delhi",
+    "year": 2015,
+    "pollutant": "PM2.5",
+    "ratio": 1.181,
+    "ratio_day_after": 1.287
+   },
+   {
+    "City": "Delhi",
+    "year": 2015,
+    "pollutant": "PM10",
+    "ratio": 1.209,
+    "ratio_day_after": 1.192
+   },
+   {
+    "City": "Delhi",
+    "year": 2015,
+    "pollutant": "NO2",
+    "ratio": 0.961,
+    "ratio_day_after": 0.779
+   },
+   {
+    "City": "Delhi",
+    "year": 2015,
+    "pollutant": "SO2",
+    "ratio": 1.319,
+    "ratio_day_after": 1.299
+   },
+   {
+    "City": "Delhi",
+    "year": 2015,
+    "pollutant": "CO",
+    "ratio": 0.909,
+    "ratio_day_after": 0.819
+   },
+   {
+    "City": "Delhi",
+    "year": 2015,
+    "pollutant": "O3",
+    "ratio": 1.073,
+    "ratio_day_after": 0.828
+   },
+   {
+    "City": "Hyderabad",
+    "year": 2015,
+    "pollutant": "PM2.5",
+    "ratio": 0.72,
+    "ratio_day_after": 0.924
+   },
+   {
+    "City": "Hyderabad",
+    "year": 2015,
+    "pollutant": "PM10",
+    "ratio": 1.105,
+    "ratio_day_after": 1.072
+   },
+   {
+    "City": "Hyderabad",
+    "year": 2015,
+    "pollutant": "NO2",
+    "ratio": 2.319,
+    "ratio_day_after": 2.816
+   },
+   {
+    "City": "Hyderabad",
+    "year": 2015,
+    "pollutant": "SO2",
+    "ratio": 1.349,
+    "ratio_day_after": 1.474
+   },
+   {
+    "City": "Hyderabad",
+    "year": 2015,
+    "pollutant": "CO",
+    "ratio": 0.764,
+    "ratio_day_after": 0.585
+   },
+   {
+    "City": "Hyderabad",
+    "year": 2015,
+    "pollutant": "O3",
+    "ratio": 1.008,
+    "ratio_day_after": 0.954
+   },
+   {
+    "City": "Lucknow",
+    "year": 2015,
+    "pollutant": "PM2.5",
+    "ratio": 1.286,
+    "ratio_day_after": 1.579
+   },
+   {
+    "City": "Lucknow",
+    "year": 2015,
+    "pollutant": "NO2",
+    "ratio": 1.016,
+    "ratio_day_after": 0.863
+   },
+   {
+    "City": "Lucknow",
+    "year": 2015,
+    "pollutant": "SO2",
+    "ratio": 1.5,
+    "ratio_day_after": 2.089
+   },
+   {
+    "City": "Lucknow",
+    "year": 2015,
+    "pollutant": "CO",
+    "ratio": 0.545,
+    "ratio_day_after": 0.322
+   },
+   {
+    "City": "Lucknow",
+    "year": 2015,
+    "pollutant": "O3",
+    "ratio": 1.279,
+    "ratio_day_after": 1.537
+   },
+   {
+    "City": "Patna",
+    "year": 2015,
+    "pollutant": "PM2.5",
+    "ratio": 1.04,
+    "ratio_day_after": 1.044
+   },
+   {
+    "City": "Patna",
+    "year": 2015,
+    "pollutant": "NO2",
+    "ratio": 0.932,
+    "ratio_day_after": 0.879
+   },
+   {
+    "City": "Patna",
+    "year": 2015,
+    "pollutant": "SO2",
+    "ratio": 0.952,
+    "ratio_day_after": 1.292
+   },
+   {
+    "City": "Patna",
+    "year": 2015,
+    "pollutant": "CO",
+    "ratio": 0.817,
+    "ratio_day_after": 0.703
+   },
+   {
+    "City": "Patna",
+    "year": 2015,
+    "pollutant": "O3",
+    "ratio": 0.865,
+    "ratio_day_after": 0.917
+   },
+   {
+    "City": "Bengaluru",
+    "year": 2016,
+    "pollutant": "PM2.5",
+    "ratio": 1.01,
+    "ratio_day_after": 0.744
+   },
+   {
+    "City": "Bengaluru",
+    "year": 2016,
+    "pollutant": "PM10",
+    "ratio": 0.912,
+    "ratio_day_after": 0.689
+   },
+   {
+    "City": "Bengaluru",
+    "year": 2016,
+    "pollutant": "NO2",
+    "ratio": 1.144,
+    "ratio_day_after": 0.991
+   },
+   {
+    "City": "Bengaluru",
+    "year": 2016,
+    "pollutant": "SO2",
+    "ratio": 0.835,
+    "ratio_day_after": 0.823
+   },
+   {
+    "City": "Bengaluru",
+    "year": 2016,
+    "pollutant": "CO",
+    "ratio": 1.401,
+    "ratio_day_after": 0.603
+   },
+   {
+    "City": "Bengaluru",
+    "year": 2016,
+    "pollutant": "O3",
+    "ratio": 0.946,
+    "ratio_day_after": 0.692
+   },
+   {
+    "City": "Chennai",
+    "year": 2016,
+    "pollutant": "PM2.5",
+    "ratio": 1.17,
+    "ratio_day_after": 0.722
+   },
+   {
+    "City": "Chennai",
+    "year": 2016,
+    "pollutant": "NO2",
+    "ratio": 0.649,
+    "ratio_day_after": 0.654
+   },
+   {
+    "City": "Chennai",
+    "year": 2016,
+    "pollutant": "SO2",
+    "ratio": 0.861,
+    "ratio_day_after": 0.604
+   },
+   {
+    "City": "Chennai",
+    "year": 2016,
+    "pollutant": "CO",
+    "ratio": 2.319,
+    "ratio_day_after": 0.154
+   },
+   {
+    "City": "Chennai",
+    "year": 2016,
+    "pollutant": "O3",
+    "ratio": 0.67,
+    "ratio_day_after": 0.222
+   },
+   {
+    "City": "Delhi",
+    "year": 2016,
+    "pollutant": "PM2.5",
+    "ratio": 1.521,
+    "ratio_day_after": 1.723
+   },
+   {
+    "City": "Delhi",
+    "year": 2016,
+    "pollutant": "PM10",
+    "ratio": 1.308,
+    "ratio_day_after": 1.244
+   },
+   {
+    "City": "Delhi",
+    "year": 2016,
+    "pollutant": "NO2",
+    "ratio": 1.2,
+    "ratio_day_after": 1.059
+   },
+   {
+    "City": "Delhi",
+    "year": 2016,
+    "pollutant": "SO2",
+    "ratio": 1.568,
+    "ratio_day_after": 2.826
+   },
+   {
+    "City": "Delhi",
+    "year": 2016,
+    "pollutant": "CO",
+    "ratio": 1.379,
+    "ratio_day_after": 1.421
+   },
+   {
+    "City": "Delhi",
+    "year": 2016,
+    "pollutant": "O3",
+    "ratio": 2.11,
+    "ratio_day_after": 2.075
+   },
+   {
+    "City": "Gurugram",
+    "year": 2016,
+    "pollutant": "PM2.5",
+    "ratio": 1.964,
+    "ratio_day_after": 1.745
+   },
+   {
+    "City": "Gurugram",
+    "year": 2016,
+    "pollutant": "NO2",
+    "ratio": 0.307,
+    "ratio_day_after": 0.305
+   },
+   {
+    "City": "Gurugram",
+    "year": 2016,
+    "pollutant": "SO2",
+    "ratio": 0.955,
+    "ratio_day_after": 1.493
+   },
+   {
+    "City": "Gurugram",
+    "year": 2016,
+    "pollutant": "O3",
+    "ratio": 1.14,
+    "ratio_day_after": 1.433
+   },
+   {
+    "City": "Hyderabad",
+    "year": 2016,
+    "pollutant": "PM2.5",
+    "ratio": 1.09,
+    "ratio_day_after": 0.965
+   },
+   {
+    "City": "Hyderabad",
+    "year": 2016,
+    "pollutant": "PM10",
+    "ratio": 0.969,
+    "ratio_day_after": 0.822
+   },
+   {
+    "City": "Hyderabad",
+    "year": 2016,
+    "pollutant": "NO2",
+    "ratio": 0.641,
+    "ratio_day_after": 0.438
+   },
+   {
+    "City": "Hyderabad",
+    "year": 2016,
+    "pollutant": "SO2",
+    "ratio": 1.258,
+    "ratio_day_after": 0.758
+   },
+   {
+    "City": "Hyderabad",
+    "year": 2016,
+    "pollutant": "CO",
+    "ratio": 0.795,
+    "ratio_day_after": 1.001
+   },
+   {
+    "City": "Hyderabad",
+    "year": 2016,
+    "pollutant": "O3",
+    "ratio": 1.128,
+    "ratio_day_after": 0.898
+   },
+   {
+    "City": "Lucknow",
+    "year": 2016,
+    "pollutant": "PM2.5",
+    "ratio": 1.137,
+    "ratio_day_after": 2.236
+   },
+   {
+    "City": "Lucknow",
+    "year": 2016,
+    "pollutant": "NO2",
+    "ratio": 0.947,
+    "ratio_day_after": 0.87
+   },
+   {
+    "City": "Lucknow",
+    "year": 2016,
+    "pollutant": "SO2",
+    "ratio": 1.447,
+    "ratio_day_after": 2.395
+   },
+   {
+    "City": "Lucknow",
+    "year": 2016,
+    "pollutant": "CO",
+    "ratio": 1.104,
+    "ratio_day_after": 0.782
+   },
+   {
+    "City": "Lucknow",
+    "year": 2016,
+    "pollutant": "O3",
+    "ratio": 0.909,
+    "ratio_day_after": 0.672
+   },
+   {
+    "City": "Patna",
+    "year": 2016,
+    "pollutant": "PM2.5",
+    "ratio": 1.302,
+    "ratio_day_after": 2.348
+   },
+   {
+    "City": "Patna",
+    "year": 2016,
+    "pollutant": "NO2",
+    "ratio": 1.078,
+    "ratio_day_after": 1.098
+   },
+   {
+    "City": "Patna",
+    "year": 2016,
+    "pollutant": "SO2",
+    "ratio": 1.45,
+    "ratio_day_after": 1.632
+   },
+   {
+    "City": "Patna",
+    "year": 2016,
+    "pollutant": "CO",
+    "ratio": 1.145,
+    "ratio_day_after": 1.143
+   },
+   {
+    "City": "Patna",
+    "year": 2016,
+    "pollutant": "O3",
+    "ratio": 0.807,
+    "ratio_day_after": 0.786
+   },
+   {
+    "City": "Visakhapatnam",
+    "year": 2016,
+    "pollutant": "PM2.5",
+    "ratio": 0.807,
+    "ratio_day_after": 0.964
+   },
+   {
+    "City": "Visakhapatnam",
+    "year": 2016,
+    "pollutant": "PM10",
+    "ratio": 0.862,
+    "ratio_day_after": 0.99
+   },
+   {
+    "City": "Visakhapatnam",
+    "year": 2016,
+    "pollutant": "NO2",
+    "ratio": 0.569,
+    "ratio_day_after": 0.577
+   },
+   {
+    "City": "Visakhapatnam",
+    "year": 2016,
+    "pollutant": "SO2",
+    "ratio": 0.632,
+    "ratio_day_after": 0.641
+   },
+   {
+    "City": "Visakhapatnam",
+    "year": 2016,
+    "pollutant": "CO",
+    "ratio": 0.743,
+    "ratio_day_after": 0.805
+   },
+   {
+    "City": "Visakhapatnam",
+    "year": 2016,
+    "pollutant": "O3",
+    "ratio": 0.936,
+    "ratio_day_after": 1.133
+   },
+   {
+    "City": "Amritsar",
+    "year": 2017,
+    "pollutant": "O3",
+    "ratio": 0.851,
+    "ratio_day_after": 0.615
+   },
+   {
+    "City": "Bengaluru",
+    "year": 2017,
+    "pollutant": "PM2.5",
+    "ratio": 0.945,
+    "ratio_day_after": 1.915
+   },
+   {
+    "City": "Bengaluru",
+    "year": 2017,
+    "pollutant": "PM10",
+    "ratio": 2.09,
+    "ratio_day_after": 3.61
+   },
+   {
+    "City": "Bengaluru",
+    "year": 2017,
+    "pollutant": "NO2",
+    "ratio": 1.1,
+    "ratio_day_after": 1.284
+   },
+   {
+    "City": "Bengaluru",
+    "year": 2017,
+    "pollutant": "SO2",
+    "ratio": 1.103,
+    "ratio_day_after": 1.316
+   },
+   {
+    "City": "Bengaluru",
+    "year": 2017,
+    "pollutant": "CO",
+    "ratio": 0.755,
+    "ratio_day_after": 0.695
+   },
+   {
+    "City": "Bengaluru",
+    "year": 2017,
+    "pollutant": "O3",
+    "ratio": 0.961,
+    "ratio_day_after": 1.328
+   },
+   {
+    "City": "Chennai",
+    "year": 2017,
+    "pollutant": "PM2.5",
+    "ratio": 2.512,
+    "ratio_day_after": 1.577
+   },
+   {
+    "City": "Chennai",
+    "year": 2017,
+    "pollutant": "NO2",
+    "ratio": 1.176,
+    "ratio_day_after": 1.037
+   },
+   {
+    "City": "Chennai",
+    "year": 2017,
+    "pollutant": "SO2",
+    "ratio": 1.164,
+    "ratio_day_after": 0.752
+   },
+   {
+    "City": "Chennai",
+    "year": 2017,
+    "pollutant": "CO",
+    "ratio": 1.136,
+    "ratio_day_after": 0.91
+   },
+   {
+    "City": "Chennai",
+    "year": 2017,
+    "pollutant": "O3",
+    "ratio": 1.173,
+    "ratio_day_after": 1.481
+   },
+   {
+    "City": "Delhi",
+    "year": 2017,
+    "pollutant": "PM2.5",
+    "ratio": 1.389,
+    "ratio_day_after": 2.987
+   },
+   {
+    "City": "Delhi",
+    "year": 2017,
+    "pollutant": "PM10",
+    "ratio": 1.141,
+    "ratio_day_after": 1.721
+   },
+   {
+    "City": "Delhi",
+    "year": 2017,
+    "pollutant": "NO2",
+    "ratio": 1.218,
+    "ratio_day_after": 1.188
+   },
+   {
+    "City": "Delhi",
+    "year": 2017,
+    "pollutant": "SO2",
+    "ratio": 1.435,
+    "ratio_day_after": 2.153
+   },
+   {
+    "City": "Delhi",
+    "year": 2017,
+    "pollutant": "CO",
+    "ratio": 1.368,
+    "ratio_day_after": 1.26
+   },
+   {
+    "City": "Delhi",
+    "year": 2017,
+    "pollutant": "O3",
+    "ratio": 0.607,
+    "ratio_day_after": 0.717
+   },
+   {
+    "City": "Gurugram",
+    "year": 2017,
+    "pollutant": "PM2.5",
+    "ratio": 1.214,
+    "ratio_day_after": 2.525
+   },
+   {
+    "City": "Gurugram",
+    "year": 2017,
+    "pollutant": "NO2",
+    "ratio": 1.205,
+    "ratio_day_after": 1.275
+   },
+   {
+    "City": "Gurugram",
+    "year": 2017,
+    "pollutant": "SO2",
+    "ratio": 1.578,
+    "ratio_day_after": 2.27
+   },
+   {
+    "City": "Gurugram",
+    "year": 2017,
+    "pollutant": "CO",
+    "ratio": 1.554,
+    "ratio_day_after": 1.996
+   },
+   {
+    "City": "Gurugram",
+    "year": 2017,
+    "pollutant": "O3",
+    "ratio": 0.951,
+    "ratio_day_after": 1.185
+   },
+   {
+    "City": "Hyderabad",
+    "year": 2017,
+    "pollutant": "PM2.5",
+    "ratio": 1.556,
+    "ratio_day_after": 1.681
+   },
+   {
+    "City": "Hyderabad",
+    "year": 2017,
+    "pollutant": "PM10",
+    "ratio": 1.422,
+    "ratio_day_after": 1.265
+   },
+   {
+    "City": "Hyderabad",
+    "year": 2017,
+    "pollutant": "NO2",
+    "ratio": 1.037,
+    "ratio_day_after": 0.717
+   },
+   {
+    "City": "Hyderabad",
+    "year": 2017,
+    "pollutant": "SO2",
+    "ratio": 0.875,
+    "ratio_day_after": 0.22
+   },
+   {
+    "City": "Hyderabad",
+    "year": 2017,
+    "pollutant": "CO",
+    "ratio": 0.376,
+    "ratio_day_after": 0.173
+   },
+   {
+    "City": "Hyderabad",
+    "year": 2017,
+    "pollutant": "O3",
+    "ratio": 1.313,
+    "ratio_day_after": 1.592
+   },
+   {
+    "City": "Jaipur",
+    "year": 2017,
+    "pollutant": "PM2.5",
+    "ratio": 1.046,
+    "ratio_day_after": 1.449
+   },
+   {
+    "City": "Jaipur",
+    "year": 2017,
+    "pollutant": "PM10",
+    "ratio": 1.207,
+    "ratio_day_after": 1.455
+   },
+   {
+    "City": "Jaipur",
+    "year": 2017,
+    "pollutant": "NO2",
+    "ratio": 0.749,
+    "ratio_day_after": 0.574
+   },
+   {
+    "City": "Jaipur",
+    "year": 2017,
+    "pollutant": "SO2",
+    "ratio": 1.26,
+    "ratio_day_after": 1.837
+   },
+   {
+    "City": "Jaipur",
+    "year": 2017,
+    "pollutant": "CO",
+    "ratio": 1.133,
+    "ratio_day_after": 1.3
+   },
+   {
+    "City": "Jaipur",
+    "year": 2017,
+    "pollutant": "O3",
+    "ratio": 1.244,
+    "ratio_day_after": 0.968
+   },
+   {
+    "City": "Lucknow",
+    "year": 2017,
+    "pollutant": "PM2.5",
+    "ratio": 1.331,
+    "ratio_day_after": 1.292
+   },
+   {
+    "City": "Lucknow",
+    "year": 2017,
+    "pollutant": "NO2",
+    "ratio": 0.946,
+    "ratio_day_after": 0.559
+   },
+   {
+    "City": "Lucknow",
+    "year": 2017,
+    "pollutant": "SO2",
+    "ratio": 1.741,
+    "ratio_day_after": 1.434
+   },
+   {
+    "City": "Lucknow",
+    "year": 2017,
+    "pollutant": "CO",
+    "ratio": 0.945,
+    "ratio_day_after": 1.226
+   },
+   {
+    "City": "Lucknow",
+    "year": 2017,
+    "pollutant": "O3",
+    "ratio": 0.682,
+    "ratio_day_after": 0.509
+   },
+   {
+    "City": "Patna",
+    "year": 2017,
+    "pollutant": "PM2.5",
+    "ratio": 0.994,
+    "ratio_day_after": null
+   },
+   {
+    "City": "Patna",
+    "year": 2017,
+    "pollutant": "NO2",
+    "ratio": 0.642,
+    "ratio_day_after": 0.383
+   },
+   {
+    "City": "Patna",
+    "year": 2017,
+    "pollutant": "SO2",
+    "ratio": 1.046,
+    "ratio_day_after": 0.986
+   },
+   {
+    "City": "Patna",
+    "year": 2017,
+    "pollutant": "CO",
+    "ratio": 0.418,
+    "ratio_day_after": 0.032
+   },
+   {
+    "City": "Patna",
+    "year": 2017,
+    "pollutant": "O3",
+    "ratio": 0.843,
+    "ratio_day_after": 0.089
+   },
+   {
+    "City": "Ahmedabad",
+    "year": 2018,
+    "pollutant": "PM2.5",
+    "ratio": 1.389,
+    "ratio_day_after": 2.125
+   },
+   {
+    "City": "Ahmedabad",
+    "year": 2018,
+    "pollutant": "NO2",
+    "ratio": 1.045,
+    "ratio_day_after": 1.103
+   },
+   {
+    "City": "Ahmedabad",
+    "year": 2018,
+    "pollutant": "SO2",
+    "ratio": 0.95,
+    "ratio_day_after": 1.188
+   },
+   {
+    "City": "Ahmedabad",
+    "year": 2018,
+    "pollutant": "O3",
+    "ratio": 1.019,
+    "ratio_day_after": 1.108
+   },
+   {
+    "City": "Amaravati",
+    "year": 2018,
+    "pollutant": "PM2.5",
+    "ratio": 0.713,
+    "ratio_day_after": 0.893
+   },
+   {
+    "City": "Amaravati",
+    "year": 2018,
+    "pollutant": "PM10",
+    "ratio": 0.751,
+    "ratio_day_after": 0.907
+   },
+   {
+    "City": "Amaravati",
+    "year": 2018,
+    "pollutant": "NO2",
+    "ratio": 0.946,
+    "ratio_day_after": 0.994
+   },
+   {
+    "City": "Amaravati",
+    "year": 2018,
+    "pollutant": "SO2",
+    "ratio": 0.677,
+    "ratio_day_after": 0.813
+   },
+   {
+    "City": "Amaravati",
+    "year": 2018,
+    "pollutant": "CO",
+    "ratio": 0.775,
+    "ratio_day_after": 0.768
+   },
+   {
+    "City": "Amaravati",
+    "year": 2018,
+    "pollutant": "O3",
+    "ratio": 0.755,
+    "ratio_day_after": 1.022
+   },
+   {
+    "City": "Amritsar",
+    "year": 2018,
+    "pollutant": "PM2.5",
+    "ratio": 0.964,
+    "ratio_day_after": 1.753
+   },
+   {
+    "City": "Amritsar",
+    "year": 2018,
+    "pollutant": "PM10",
+    "ratio": 0.976,
+    "ratio_day_after": 1.475
+   },
+   {
+    "City": "Amritsar",
+    "year": 2018,
+    "pollutant": "NO2",
+    "ratio": 1.213,
+    "ratio_day_after": 1.108
+   },
+   {
+    "City": "Amritsar",
+    "year": 2018,
+    "pollutant": "SO2",
+    "ratio": 1.445,
+    "ratio_day_after": 1.793
+   },
+   {
+    "City": "Amritsar",
+    "year": 2018,
+    "pollutant": "O3",
+    "ratio": 1.103,
+    "ratio_day_after": 1.603
+   },
+   {
+    "City": "Bengaluru",
+    "year": 2018,
+    "pollutant": "PM2.5",
+    "ratio": 0.961,
+    "ratio_day_after": 1.436
+   },
+   {
+    "City": "Bengaluru",
+    "year": 2018,
+    "pollutant": "PM10",
+    "ratio": 1.029,
+    "ratio_day_after": 1.132
+   },
+   {
+    "City": "Bengaluru",
+    "year": 2018,
+    "pollutant": "NO2",
+    "ratio": 0.818,
+    "ratio_day_after": 0.892
+   },
+   {
+    "City": "Bengaluru",
+    "year": 2018,
+    "pollutant": "SO2",
+    "ratio": 1.008,
+    "ratio_day_after": 1.19
+   },
+   {
+    "City": "Bengaluru",
+    "year": 2018,
+    "pollutant": "CO",
+    "ratio": 0.915,
+    "ratio_day_after": 0.901
+   },
+   {
+    "City": "Bengaluru",
+    "year": 2018,
+    "pollutant": "O3",
+    "ratio": 0.99,
+    "ratio_day_after": 0.94
+   },
+   {
+    "City": "Chennai",
+    "year": 2018,
+    "pollutant": "PM2.5",
+    "ratio": 1.063,
+    "ratio_day_after": 0.863
+   },
+   {
+    "City": "Chennai",
+    "year": 2018,
+    "pollutant": "NO2",
+    "ratio": 0.978,
+    "ratio_day_after": 1.215
+   },
+   {
+    "City": "Chennai",
+    "year": 2018,
+    "pollutant": "SO2",
+    "ratio": 1.28,
+    "ratio_day_after": 0.905
+   },
+   {
+    "City": "Chennai",
+    "year": 2018,
+    "pollutant": "CO",
+    "ratio": 1.011,
+    "ratio_day_after": 0.937
+   },
+   {
+    "City": "Chennai",
+    "year": 2018,
+    "pollutant": "O3",
+    "ratio": 0.963,
+    "ratio_day_after": 0.842
+   },
+   {
+    "City": "Delhi",
+    "year": 2018,
+    "pollutant": "PM2.5",
+    "ratio": 1.408,
+    "ratio_day_after": 2.273
+   },
+   {
+    "City": "Delhi",
+    "year": 2018,
+    "pollutant": "PM10",
+    "ratio": 1.12,
+    "ratio_day_after": 1.485
+   },
+   {
+    "City": "Delhi",
+    "year": 2018,
+    "pollutant": "NO2",
+    "ratio": 0.869,
+    "ratio_day_after": 1.023
+   },
+   {
+    "City": "Delhi",
+    "year": 2018,
+    "pollutant": "SO2",
+    "ratio": 1.031,
+    "ratio_day_after": 1.515
+   },
+   {
+    "City": "Delhi",
+    "year": 2018,
+    "pollutant": "CO",
+    "ratio": 0.913,
+    "ratio_day_after": 1.141
+   },
+   {
+    "City": "Delhi",
+    "year": 2018,
+    "pollutant": "O3",
+    "ratio": 1.013,
+    "ratio_day_after": 0.845
+   },
+   {
+    "City": "Gurugram",
+    "year": 2018,
+    "pollutant": "PM2.5",
+    "ratio": 1.147,
+    "ratio_day_after": 1.53
+   },
+   {
+    "City": "Gurugram",
+    "year": 2018,
+    "pollutant": "PM10",
+    "ratio": 1.143,
+    "ratio_day_after": 1.161
+   },
+   {
+    "City": "Gurugram",
+    "year": 2018,
+    "pollutant": "NO2",
+    "ratio": 0.839,
+    "ratio_day_after": 1.224
+   },
+   {
+    "City": "Gurugram",
+    "year": 2018,
+    "pollutant": "SO2",
+    "ratio": 1.066,
+    "ratio_day_after": 1.767
+   },
+   {
+    "City": "Gurugram",
+    "year": 2018,
+    "pollutant": "CO",
+    "ratio": 1.035,
+    "ratio_day_after": 1.586
+   },
+   {
+    "City": "Gurugram",
+    "year": 2018,
+    "pollutant": "O3",
+    "ratio": 1.175,
+    "ratio_day_after": 0.926
+   },
+   {
+    "City": "Hyderabad",
+    "year": 2018,
+    "pollutant": "PM2.5",
+    "ratio": 0.921,
+    "ratio_day_after": 1.1
+   },
+   {
+    "City": "Hyderabad",
+    "year": 2018,
+    "pollutant": "PM10",
+    "ratio": 0.81,
+    "ratio_day_after": 0.907
+   },
+   {
+    "City": "Hyderabad",
+    "year": 2018,
+    "pollutant": "NO2",
+    "ratio": 0.836,
+    "ratio_day_after": 0.783
+   },
+   {
+    "City": "Hyderabad",
+    "year": 2018,
+    "pollutant": "SO2",
+    "ratio": 0.611,
+    "ratio_day_after": 0.555
+   },
+   {
+    "City": "Hyderabad",
+    "year": 2018,
+    "pollutant": "CO",
+    "ratio": 0.903,
+    "ratio_day_after": 0.912
+   },
+   {
+    "City": "Hyderabad",
+    "year": 2018,
+    "pollutant": "O3",
+    "ratio": 1.103,
+    "ratio_day_after": 1.321
+   },
+   {
+    "City": "Jaipur",
+    "year": 2018,
+    "pollutant": "PM2.5",
+    "ratio": 1.211,
+    "ratio_day_after": 1.539
+   },
+   {
+    "City": "Jaipur",
+    "year": 2018,
+    "pollutant": "PM10",
+    "ratio": 1.2,
+    "ratio_day_after": 1.511
+   },
+   {
+    "City": "Jaipur",
+    "year": 2018,
+    "pollutant": "NO2",
+    "ratio": 0.841,
+    "ratio_day_after": 0.589
+   },
+   {
+    "City": "Jaipur",
+    "year": 2018,
+    "pollutant": "SO2",
+    "ratio": 1.335,
+    "ratio_day_after": 2.509
+   },
+   {
+    "City": "Jaipur",
+    "year": 2018,
+    "pollutant": "CO",
+    "ratio": 1.181,
+    "ratio_day_after": 1.317
+   },
+   {
+    "City": "Jaipur",
+    "year": 2018,
+    "pollutant": "O3",
+    "ratio": 0.784,
+    "ratio_day_after": 0.802
+   },
+   {
+    "City": "Jorapokhar",
+    "year": 2018,
+    "pollutant": "PM10",
+    "ratio": 1.068,
+    "ratio_day_after": 1.361
+   },
+   {
+    "City": "Jorapokhar",
+    "year": 2018,
+    "pollutant": "NO2",
+    "ratio": 1.012,
+    "ratio_day_after": 1.062
+   },
+   {
+    "City": "Jorapokhar",
+    "year": 2018,
+    "pollutant": "O3",
+    "ratio": 1.873,
+    "ratio_day_after": 3.589
+   },
+   {
+    "City": "Kolkata",
+    "year": 2018,
+    "pollutant": "PM2.5",
+    "ratio": 1.266,
+    "ratio_day_after": 2.376
+   },
+   {
+    "City": "Kolkata",
+    "year": 2018,
+    "pollutant": "PM10",
+    "ratio": 1.057,
+    "ratio_day_after": 1.877
+   },
+   {
+    "City": "Kolkata",
+    "year": 2018,
+    "pollutant": "NO2",
+    "ratio": 0.884,
+    "ratio_day_after": 1.002
+   },
+   {
+    "City": "Kolkata",
+    "year": 2018,
+    "pollutant": "SO2",
+    "ratio": 1.215,
+    "ratio_day_after": 1.566
+   },
+   {
+    "City": "Kolkata",
+    "year": 2018,
+    "pollutant": "CO",
+    "ratio": 0.833,
+    "ratio_day_after": 1.025
+   },
+   {
+    "City": "Kolkata",
+    "year": 2018,
+    "pollutant": "O3",
+    "ratio": 1.079,
+    "ratio_day_after": 1.329
+   },
+   {
+    "City": "Lucknow",
+    "year": 2018,
+    "pollutant": "PM2.5",
+    "ratio": 1.307,
+    "ratio_day_after": 2.359
+   },
+   {
+    "City": "Lucknow",
+    "year": 2018,
+    "pollutant": "NO2",
+    "ratio": 0.762,
+    "ratio_day_after": 0.826
+   },
+   {
+    "City": "Lucknow",
+    "year": 2018,
+    "pollutant": "SO2",
+    "ratio": 1.103,
+    "ratio_day_after": 1.868
+   },
+   {
+    "City": "Lucknow",
+    "year": 2018,
+    "pollutant": "CO",
+    "ratio": 0.852,
+    "ratio_day_after": 1.039
+   },
+   {
+    "City": "Lucknow",
+    "year": 2018,
+    "pollutant": "O3",
+    "ratio": 1.47,
+    "ratio_day_after": 1.242
+   },
+   {
+    "City": "Mumbai",
+    "year": 2018,
+    "pollutant": "PM2.5",
+    "ratio": 1.565,
+    "ratio_day_after": 2.592
+   },
+   {
+    "City": "Mumbai",
+    "year": 2018,
+    "pollutant": "PM10",
+    "ratio": 1.289,
+    "ratio_day_after": 2.02
+   },
+   {
+    "City": "Mumbai",
+    "year": 2018,
+    "pollutant": "NO2",
+    "ratio": 1.118,
+    "ratio_day_after": 1.639
+   },
+   {
+    "City": "Mumbai",
+    "year": 2018,
+    "pollutant": "SO2",
+    "ratio": 1.389,
+    "ratio_day_after": 1.981
+   },
+   {
+    "City": "Mumbai",
+    "year": 2018,
+    "pollutant": "CO",
+    "ratio": 1.041,
+    "ratio_day_after": 1.249
+   },
+   {
+    "City": "Mumbai",
+    "year": 2018,
+    "pollutant": "O3",
+    "ratio": 0.981,
+    "ratio_day_after": 0.972
+   },
+   {
+    "City": "Patna",
+    "year": 2018,
+    "pollutant": "PM2.5",
+    "ratio": 1.165,
+    "ratio_day_after": 1.654
+   },
+   {
+    "City": "Patna",
+    "year": 2018,
+    "pollutant": "NO2",
+    "ratio": 2.263,
+    "ratio_day_after": 0.816
+   },
+   {
+    "City": "Patna",
+    "year": 2018,
+    "pollutant": "SO2",
+    "ratio": 1.026,
+    "ratio_day_after": 1.054
+   },
+   {
+    "City": "Patna",
+    "year": 2018,
+    "pollutant": "CO",
+    "ratio": 0.844,
+    "ratio_day_after": 0.789
+   },
+   {
+    "City": "Talcher",
+    "year": 2018,
+    "pollutant": "PM2.5",
+    "ratio": 1.072,
+    "ratio_day_after": 0.856
+   },
+   {
+    "City": "Talcher",
+    "year": 2018,
+    "pollutant": "PM10",
+    "ratio": 1.18,
+    "ratio_day_after": 0.959
+   },
+   {
+    "City": "Talcher",
+    "year": 2018,
+    "pollutant": "NO2",
+    "ratio": 2.413,
+    "ratio_day_after": 3.561
+   },
+   {
+    "City": "Talcher",
+    "year": 2018,
+    "pollutant": "SO2",
+    "ratio": 1.314,
+    "ratio_day_after": 0.895
+   },
+   {
+    "City": "Talcher",
+    "year": 2018,
+    "pollutant": "CO",
+    "ratio": 1.388,
+    "ratio_day_after": 1.303
+   },
+   {
+    "City": "Talcher",
+    "year": 2018,
+    "pollutant": "O3",
+    "ratio": 1.065,
+    "ratio_day_after": 1.079
+   },
+   {
+    "City": "Thiruvananthapuram",
+    "year": 2018,
+    "pollutant": "PM2.5",
+    "ratio": 1.137,
+    "ratio_day_after": 1.235
+   },
+   {
+    "City": "Thiruvananthapuram",
+    "year": 2018,
+    "pollutant": "PM10",
+    "ratio": 1.034,
+    "ratio_day_after": 1.142
+   },
+   {
+    "City": "Thiruvananthapuram",
+    "year": 2018,
+    "pollutant": "NO2",
+    "ratio": 1.362,
+    "ratio_day_after": 2.105
+   },
+   {
+    "City": "Thiruvananthapuram",
+    "year": 2018,
+    "pollutant": "SO2",
+    "ratio": 1.218,
+    "ratio_day_after": 1.007
+   },
+   {
+    "City": "Thiruvananthapuram",
+    "year": 2018,
+    "pollutant": "CO",
+    "ratio": 1.177,
+    "ratio_day_after": 1.42
+   },
+   {
+    "City": "Thiruvananthapuram",
+    "year": 2018,
+    "pollutant": "O3",
+    "ratio": 1.272,
+    "ratio_day_after": 1.299
+   },
+   {
+    "City": "Visakhapatnam",
+    "year": 2018,
+    "pollutant": "PM2.5",
+    "ratio": 1.157,
+    "ratio_day_after": 3.454
+   },
+   {
+    "City": "Visakhapatnam",
+    "year": 2018,
+    "pollutant": "PM10",
+    "ratio": 0.877,
+    "ratio_day_after": 1.539
+   },
+   {
+    "City": "Visakhapatnam",
+    "year": 2018,
+    "pollutant": "NO2",
+    "ratio": 1.005,
+    "ratio_day_after": 1.328
+   },
+   {
+    "City": "Visakhapatnam",
+    "year": 2018,
+    "pollutant": "SO2",
+    "ratio": 1.17,
+    "ratio_day_after": 2.306
+   },
+   {
+    "City": "Visakhapatnam",
+    "year": 2018,
+    "pollutant": "CO",
+    "ratio": 0.942,
+    "ratio_day_after": 1.012
+   },
+   {
+    "City": "Visakhapatnam",
+    "year": 2018,
+    "pollutant": "O3",
+    "ratio": 0.48,
+    "ratio_day_after": 0.572
+   },
+   {
+    "City": "Ahmedabad",
+    "year": 2019,
+    "pollutant": "PM2.5",
+    "ratio": 0.664,
+    "ratio_day_after": 0.896
+   },
+   {
+    "City": "Ahmedabad",
+    "year": 2019,
+    "pollutant": "PM10",
+    "ratio": 0.696,
+    "ratio_day_after": 1.027
+   },
+   {
+    "City": "Ahmedabad",
+    "year": 2019,
+    "pollutant": "NO2",
+    "ratio": 0.558,
+    "ratio_day_after": 0.381
+   },
+   {
+    "City": "Ahmedabad",
+    "year": 2019,
+    "pollutant": "SO2",
+    "ratio": 0.833,
+    "ratio_day_after": 0.762
+   },
+   {
+    "City": "Ahmedabad",
+    "year": 2019,
+    "pollutant": "O3",
+    "ratio": 1.468,
+    "ratio_day_after": 0.913
+   },
+   {
+    "City": "Amaravati",
+    "year": 2019,
+    "pollutant": "PM2.5",
+    "ratio": 0.513,
+    "ratio_day_after": 1.133
+   },
+   {
+    "City": "Amaravati",
+    "year": 2019,
+    "pollutant": "PM10",
+    "ratio": 0.573,
+    "ratio_day_after": 0.887
+   },
+   {
+    "City": "Amaravati",
+    "year": 2019,
+    "pollutant": "NO2",
+    "ratio": 0.78,
+    "ratio_day_after": 0.666
+   },
+   {
+    "City": "Amaravati",
+    "year": 2019,
+    "pollutant": "SO2",
+    "ratio": 0.842,
+    "ratio_day_after": 1.305
+   },
+   {
+    "City": "Amaravati",
+    "year": 2019,
+    "pollutant": "CO",
+    "ratio": 0.903,
+    "ratio_day_after": 0.817
+   },
+   {
+    "City": "Amaravati",
+    "year": 2019,
+    "pollutant": "O3",
+    "ratio": 0.746,
+    "ratio_day_after": 0.834
+   },
+   {
+    "City": "Amritsar",
+    "year": 2019,
+    "pollutant": "PM2.5",
+    "ratio": 1.486,
+    "ratio_day_after": 2.922
+   },
+   {
+    "City": "Amritsar",
+    "year": 2019,
+    "pollutant": "PM10",
+    "ratio": 1.251,
+    "ratio_day_after": 1.968
+   },
+   {
+    "City": "Amritsar",
+    "year": 2019,
+    "pollutant": "NO2",
+    "ratio": 0.974,
+    "ratio_day_after": 1.65
+   },
+   {
+    "City": "Amritsar",
+    "year": 2019,
+    "pollutant": "SO2",
+    "ratio": 1.745,
+    "ratio_day_after": 3.413
+   },
+   {
+    "City": "Amritsar",
+    "year": 2019,
+    "pollutant": "CO",
+    "ratio": 1.14,
+    "ratio_day_after": 0.631
+   },
+   {
+    "City": "Amritsar",
+    "year": 2019,
+    "pollutant": "O3",
+    "ratio": 1.021,
+    "ratio_day_after": 0.92
+   },
+   {
+    "City": "Bengaluru",
+    "year": 2019,
+    "pollutant": "PM2.5",
+    "ratio": 0.665,
+    "ratio_day_after": 1.085
+   },
+   {
+    "City": "Bengaluru",
+    "year": 2019,
+    "pollutant": "PM10",
+    "ratio": 0.773,
+    "ratio_day_after": 1.041
+   },
+   {
+    "City": "Bengaluru",
+    "year": 2019,
+    "pollutant": "NO2",
+    "ratio": 0.71,
+    "ratio_day_after": 0.823
+   },
+   {
+    "City": "Bengaluru",
+    "year": 2019,
+    "pollutant": "SO2",
+    "ratio": 1.134,
+    "ratio_day_after": 1.013
+   },
+   {
+    "City": "Bengaluru",
+    "year": 2019,
+    "pollutant": "CO",
+    "ratio": 0.952,
+    "ratio_day_after": 1.095
+   },
+   {
+    "City": "Bengaluru",
+    "year": 2019,
+    "pollutant": "O3",
+    "ratio": 0.622,
+    "ratio_day_after": 0.54
+   },
+   {
+    "City": "Bhopal",
+    "year": 2019,
+    "pollutant": "PM2.5",
+    "ratio": 0.834,
+    "ratio_day_after": 1.138
+   },
+   {
+    "City": "Bhopal",
+    "year": 2019,
+    "pollutant": "PM10",
+    "ratio": 0.756,
+    "ratio_day_after": 0.689
+   },
+   {
+    "City": "Bhopal",
+    "year": 2019,
+    "pollutant": "NO2",
+    "ratio": 0.722,
+    "ratio_day_after": 0.483
+   },
+   {
+    "City": "Bhopal",
+    "year": 2019,
+    "pollutant": "SO2",
+    "ratio": 1.008,
+    "ratio_day_after": 1.128
+   },
+   {
+    "City": "Bhopal",
+    "year": 2019,
+    "pollutant": "CO",
+    "ratio": 0.886,
+    "ratio_day_after": 0.594
+   },
+   {
+    "City": "Bhopal",
+    "year": 2019,
+    "pollutant": "O3",
+    "ratio": 0.831,
+    "ratio_day_after": 0.709
+   },
+   {
+    "City": "Brajrajnagar",
+    "year": 2019,
+    "pollutant": "PM2.5",
+    "ratio": 0.699,
+    "ratio_day_after": null
+   },
+   {
+    "City": "Brajrajnagar",
+    "year": 2019,
+    "pollutant": "PM10",
+    "ratio": 0.57,
+    "ratio_day_after": null
+   },
+   {
+    "City": "Chandigarh",
+    "year": 2019,
+    "pollutant": "PM2.5",
+    "ratio": 1.465,
+    "ratio_day_after": 2.08
+   },
+   {
+    "City": "Chandigarh",
+    "year": 2019,
+    "pollutant": "PM10",
+    "ratio": 1.315,
+    "ratio_day_after": 1.706
+   },
+   {
+    "City": "Chandigarh",
+    "year": 2019,
+    "pollutant": "NO2",
+    "ratio": 1.475,
+    "ratio_day_after": 1.701
+   },
+   {
+    "City": "Chandigarh",
+    "year": 2019,
+    "pollutant": "SO2",
+    "ratio": 0.899,
+    "ratio_day_after": 0.87
+   },
+   {
+    "City": "Chandigarh",
+    "year": 2019,
+    "pollutant": "CO",
+    "ratio": 1.198,
+    "ratio_day_after": 1.046
+   },
+   {
+    "City": "Chandigarh",
+    "year": 2019,
+    "pollutant": "O3",
+    "ratio": 1.036,
+    "ratio_day_after": 0.965
+   },
+   {
+    "City": "Chennai",
+    "year": 2019,
+    "pollutant": "PM2.5",
+    "ratio": 1.206,
+    "ratio_day_after": 1.013
+   },
+   {
+    "City": "Chennai",
+    "year": 2019,
+    "pollutant": "PM10",
+    "ratio": 0.932,
+    "ratio_day_after": 0.798
+   },
+   {
+    "City": "Chennai",
+    "year": 2019,
+    "pollutant": "NO2",
+    "ratio": 1.57,
+    "ratio_day_after": 1.631
+   },
+   {
+    "City": "Chennai",
+    "year": 2019,
+    "pollutant": "SO2",
+    "ratio": 1.471,
+    "ratio_day_after": 1.914
+   },
+   {
+    "City": "Chennai",
+    "year": 2019,
+    "pollutant": "CO",
+    "ratio": 1.213,
+    "ratio_day_after": 1.737
+   },
+   {
+    "City": "Chennai",
+    "year": 2019,
+    "pollutant": "O3",
+    "ratio": 0.777,
+    "ratio_day_after": 0.691
+   },
+   {
+    "City": "Coimbatore",
+    "year": 2019,
+    "pollutant": "PM2.5",
+    "ratio": 0.607,
+    "ratio_day_after": 0.891
+   },
+   {
+    "City": "Coimbatore",
+    "year": 2019,
+    "pollutant": "PM10",
+    "ratio": 0.582,
+    "ratio_day_after": 0.743
+   },
+   {
+    "City": "Coimbatore",
+    "year": 2019,
+    "pollutant": "NO2",
+    "ratio": 0.515,
+    "ratio_day_after": 0.73
+   },
+   {
+    "City": "Coimbatore",
+    "year": 2019,
+    "pollutant": "SO2",
+    "ratio": 0.975,
+    "ratio_day_after": 0.971
+   },
+   {
+    "City": "Coimbatore",
+    "year": 2019,
+    "pollutant": "CO",
+    "ratio": 1.44,
+    "ratio_day_after": 1.52
+   },
+   {
+    "City": "Coimbatore",
+    "year": 2019,
+    "pollutant": "O3",
+    "ratio": 0.701,
+    "ratio_day_after": 0.746
+   },
+   {
+    "City": "Delhi",
+    "year": 2019,
+    "pollutant": "PM2.5",
+    "ratio": 1.124,
+    "ratio_day_after": 1.561
+   },
+   {
+    "City": "Delhi",
+    "year": 2019,
+    "pollutant": "PM10",
+    "ratio": 1.143,
+    "ratio_day_after": 1.322
+   },
+   {
+    "City": "Delhi",
+    "year": 2019,
+    "pollutant": "NO2",
+    "ratio": 1.06,
+    "ratio_day_after": 0.905
+   },
+   {
+    "City": "Delhi",
+    "year": 2019,
+    "pollutant": "SO2",
+    "ratio": 1.162,
+    "ratio_day_after": 1.403
+   },
+   {
+    "City": "Delhi",
+    "year": 2019,
+    "pollutant": "CO",
+    "ratio": 1.234,
+    "ratio_day_after": 1.037
+   },
+   {
+    "City": "Delhi",
+    "year": 2019,
+    "pollutant": "O3",
+    "ratio": 1.109,
+    "ratio_day_after": 1.041
+   },
+   {
+    "City": "Gurugram",
+    "year": 2019,
+    "pollutant": "PM2.5",
+    "ratio": 1.038,
+    "ratio_day_after": 1.502
+   },
+   {
+    "City": "Gurugram",
+    "year": 2019,
+    "pollutant": "PM10",
+    "ratio": 0.96,
+    "ratio_day_after": 1.227
+   },
+   {
+    "City": "Gurugram",
+    "year": 2019,
+    "pollutant": "NO2",
+    "ratio": 1.055,
+    "ratio_day_after": 0.848
+   },
+   {
+    "City": "Gurugram",
+    "year": 2019,
+    "pollutant": "SO2",
+    "ratio": 3.192,
+    "ratio_day_after": 6.708
+   },
+   {
+    "City": "Gurugram",
+    "year": 2019,
+    "pollutant": "CO",
+    "ratio": 0.775,
+    "ratio_day_after": 0.833
+   },
+   {
+    "City": "Gurugram",
+    "year": 2019,
+    "pollutant": "O3",
+    "ratio": 1.154,
+    "ratio_day_after": 1.226
+   },
+   {
+    "City": "Guwahati",
+    "year": 2019,
+    "pollutant": "PM2.5",
+    "ratio": 1.479,
+    "ratio_day_after": 4.117
+   },
+   {
+    "City": "Guwahati",
+    "year": 2019,
+    "pollutant": "PM10",
+    "ratio": 1.042,
+    "ratio_day_after": 2.652
+   },
+   {
+    "City": "Guwahati",
+    "year": 2019,
+    "pollutant": "NO2",
+    "ratio": 0.701,
+    "ratio_day_after": 0.723
+   },
+   {
+    "City": "Guwahati",
+    "year": 2019,
+    "pollutant": "SO2",
+    "ratio": 0.807,
+    "ratio_day_after": 0.801
+   },
+   {
+    "City": "Guwahati",
+    "year": 2019,
+    "pollutant": "CO",
+    "ratio": 0.799,
+    "ratio_day_after": 1.074
+   },
+   {
+    "City": "Guwahati",
+    "year": 2019,
+    "pollutant": "O3",
+    "ratio": 0.977,
+    "ratio_day_after": 0.984
+   },
+   {
+    "City": "Hyderabad",
+    "year": 2019,
+    "pollutant": "PM2.5",
+    "ratio": 0.75,
+    "ratio_day_after": 1.334
+   },
+   {
+    "City": "Hyderabad",
+    "year": 2019,
+    "pollutant": "PM10",
+    "ratio": 0.68,
+    "ratio_day_after": 1.032
+   },
+   {
+    "City": "Hyderabad",
+    "year": 2019,
+    "pollutant": "NO2",
+    "ratio": 0.848,
+    "ratio_day_after": 0.902
+   },
+   {
+    "City": "Hyderabad",
+    "year": 2019,
+    "pollutant": "SO2",
+    "ratio": 0.792,
+    "ratio_day_after": 0.943
+   },
+   {
+    "City": "Hyderabad",
+    "year": 2019,
+    "pollutant": "CO",
+    "ratio": 0.981,
+    "ratio_day_after": 0.967
+   },
+   {
+    "City": "Hyderabad",
+    "year": 2019,
+    "pollutant": "O3",
+    "ratio": 0.704,
+    "ratio_day_after": 0.86
+   },
+   {
+    "City": "Jaipur",
+    "year": 2019,
+    "pollutant": "PM2.5",
+    "ratio": 1.542,
+    "ratio_day_after": 3.304
+   },
+   {
+    "City": "Jaipur",
+    "year": 2019,
+    "pollutant": "PM10",
+    "ratio": 1.329,
+    "ratio_day_after": 2.274
+   },
+   {
+    "City": "Jaipur",
+    "year": 2019,
+    "pollutant": "NO2",
+    "ratio": 1.195,
+    "ratio_day_after": 1.236
+   },
+   {
+    "City": "Jaipur",
+    "year": 2019,
+    "pollutant": "SO2",
+    "ratio": 1.186,
+    "ratio_day_after": 1.782
+   },
+   {
+    "City": "Jaipur",
+    "year": 2019,
+    "pollutant": "CO",
+    "ratio": 1.033,
+    "ratio_day_after": 1.195
+   },
+   {
+    "City": "Jaipur",
+    "year": 2019,
+    "pollutant": "O3",
+    "ratio": 0.926,
+    "ratio_day_after": 0.805
+   },
+   {
+    "City": "Jorapokhar",
+    "year": 2019,
+    "pollutant": "PM2.5",
+    "ratio": 0.677,
+    "ratio_day_after": 0.854
+   },
+   {
+    "City": "Jorapokhar",
+    "year": 2019,
+    "pollutant": "PM10",
+    "ratio": 0.998,
+    "ratio_day_after": 0.944
+   },
+   {
+    "City": "Jorapokhar",
+    "year": 2019,
+    "pollutant": "NO2",
+    "ratio": 0.992,
+    "ratio_day_after": 1.011
+   },
+   {
+    "City": "Jorapokhar",
+    "year": 2019,
+    "pollutant": "SO2",
+    "ratio": 0.87,
+    "ratio_day_after": 1.125
+   },
+   {
+    "City": "Jorapokhar",
+    "year": 2019,
+    "pollutant": "O3",
+    "ratio": 0.789,
+    "ratio_day_after": 0.429
+   },
+   {
+    "City": "Kolkata",
+    "year": 2019,
+    "pollutant": "PM2.5",
+    "ratio": 1.127,
+    "ratio_day_after": 1.91
+   },
+   {
+    "City": "Kolkata",
+    "year": 2019,
+    "pollutant": "PM10",
+    "ratio": 0.935,
+    "ratio_day_after": 1.428
+   },
+   {
+    "City": "Kolkata",
+    "year": 2019,
+    "pollutant": "NO2",
+    "ratio": 0.771,
+    "ratio_day_after": 0.802
+   },
+   {
+    "City": "Kolkata",
+    "year": 2019,
+    "pollutant": "SO2",
+    "ratio": 1.023,
+    "ratio_day_after": 1.481
+   },
+   {
+    "City": "Kolkata",
+    "year": 2019,
+    "pollutant": "CO",
+    "ratio": 0.685,
+    "ratio_day_after": 0.6
+   },
+   {
+    "City": "Kolkata",
+    "year": 2019,
+    "pollutant": "O3",
+    "ratio": 0.726,
+    "ratio_day_after": 0.857
+   },
+   {
+    "City": "Lucknow",
+    "year": 2019,
+    "pollutant": "PM2.5",
+    "ratio": 0.876,
+    "ratio_day_after": 1.347
+   },
+   {
+    "City": "Lucknow",
+    "year": 2019,
+    "pollutant": "NO2",
+    "ratio": 1.2,
+    "ratio_day_after": 1.353
+   },
+   {
+    "City": "Lucknow",
+    "year": 2019,
+    "pollutant": "SO2",
+    "ratio": 1.009,
+    "ratio_day_after": 1.403
+   },
+   {
+    "City": "Lucknow",
+    "year": 2019,
+    "pollutant": "CO",
+    "ratio": 0.96,
+    "ratio_day_after": 1.124
+   },
+   {
+    "City": "Lucknow",
+    "year": 2019,
+    "pollutant": "O3",
+    "ratio": 0.784,
+    "ratio_day_after": 0.819
+   },
+   {
+    "City": "Mumbai",
+    "year": 2019,
+    "pollutant": "PM2.5",
+    "ratio": 1.028,
+    "ratio_day_after": 1.448
+   },
+   {
+    "City": "Mumbai",
+    "year": 2019,
+    "pollutant": "PM10",
+    "ratio": 0.937,
+    "ratio_day_after": 1.127
+   },
+   {
+    "City": "Mumbai",
+    "year": 2019,
+    "pollutant": "NO2",
+    "ratio": 0.713,
+    "ratio_day_after": 0.58
+   },
+   {
+    "City": "Mumbai",
+    "year": 2019,
+    "pollutant": "SO2",
+    "ratio": 0.92,
+    "ratio_day_after": 0.79
+   },
+   {
+    "City": "Mumbai",
+    "year": 2019,
+    "pollutant": "CO",
+    "ratio": 0.878,
+    "ratio_day_after": 0.697
+   },
+   {
+    "City": "Mumbai",
+    "year": 2019,
+    "pollutant": "O3",
+    "ratio": 0.614,
+    "ratio_day_after": 0.696
+   },
+   {
+    "City": "Patna",
+    "year": 2019,
+    "pollutant": "PM2.5",
+    "ratio": 0.993,
+    "ratio_day_after": 1.79
+   },
+   {
+    "City": "Patna",
+    "year": 2019,
+    "pollutant": "NO2",
+    "ratio": 0.461,
+    "ratio_day_after": 0.667
+   },
+   {
+    "City": "Patna",
+    "year": 2019,
+    "pollutant": "SO2",
+    "ratio": 0.964,
+    "ratio_day_after": 1.008
+   },
+   {
+    "City": "Patna",
+    "year": 2019,
+    "pollutant": "CO",
+    "ratio": 0.733,
+    "ratio_day_after": 0.795
+   },
+   {
+    "City": "Patna",
+    "year": 2019,
+    "pollutant": "O3",
+    "ratio": 1.032,
+    "ratio_day_after": 1.119
+   },
+   {
+    "City": "Talcher",
+    "year": 2019,
+    "pollutant": "PM2.5",
+    "ratio": 0.662,
+    "ratio_day_after": 0.804
+   },
+   {
+    "City": "Talcher",
+    "year": 2019,
+    "pollutant": "PM10",
+    "ratio": 0.541,
+    "ratio_day_after": 0.699
+   },
+   {
+    "City": "Talcher",
+    "year": 2019,
+    "pollutant": "NO2",
+    "ratio": 0.886,
+    "ratio_day_after": 0.821
+   },
+   {
+    "City": "Talcher",
+    "year": 2019,
+    "pollutant": "SO2",
+    "ratio": 0.915,
+    "ratio_day_after": 0.933
+   },
+   {
+    "City": "Talcher",
+    "year": 2019,
+    "pollutant": "CO",
+    "ratio": 0.84,
+    "ratio_day_after": 0.788
+   },
+   {
+    "City": "Talcher",
+    "year": 2019,
+    "pollutant": "O3",
+    "ratio": 0.945,
+    "ratio_day_after": 0.903
+   },
+   {
+    "City": "Thiruvananthapuram",
+    "year": 2019,
+    "pollutant": "PM2.5",
+    "ratio": 1.422,
+    "ratio_day_after": 0.862
+   },
+   {
+    "City": "Thiruvananthapuram",
+    "year": 2019,
+    "pollutant": "PM10",
+    "ratio": 1.019,
+    "ratio_day_after": 1.11
+   },
+   {
+    "City": "Thiruvananthapuram",
+    "year": 2019,
+    "pollutant": "NO2",
+    "ratio": 0.75,
+    "ratio_day_after": 0.837
+   },
+   {
+    "City": "Thiruvananthapuram",
+    "year": 2019,
+    "pollutant": "SO2",
+    "ratio": 0.29,
+    "ratio_day_after": 0.32
+   },
+   {
+    "City": "Thiruvananthapuram",
+    "year": 2019,
+    "pollutant": "CO",
+    "ratio": 0.968,
+    "ratio_day_after": 1.132
+   },
+   {
+    "City": "Thiruvananthapuram",
+    "year": 2019,
+    "pollutant": "O3",
+    "ratio": 0.918,
+    "ratio_day_after": 0.892
+   },
+   {
+    "City": "Visakhapatnam",
+    "year": 2019,
+    "pollutant": "PM2.5",
+    "ratio": 0.923,
+    "ratio_day_after": 0.824
+   },
+   {
+    "City": "Visakhapatnam",
+    "year": 2019,
+    "pollutant": "PM10",
+    "ratio": 0.805,
+    "ratio_day_after": 0.59
+   },
+   {
+    "City": "Visakhapatnam",
+    "year": 2019,
+    "pollutant": "NO2",
+    "ratio": 0.908,
+    "ratio_day_after": 0.566
+   },
+   {
+    "City": "Visakhapatnam",
+    "year": 2019,
+    "pollutant": "SO2",
+    "ratio": 1.007,
+    "ratio_day_after": 0.943
+   },
+   {
+    "City": "Visakhapatnam",
+    "year": 2019,
+    "pollutant": "CO",
+    "ratio": 1.104,
+    "ratio_day_after": 0.687
+   },
+   {
+    "City": "Visakhapatnam",
+    "year": 2019,
+    "pollutant": "O3",
+    "ratio": 0.792,
+    "ratio_day_after": 0.741
+   }
+  ],
+  "curve": [
+   {
+    "pollutant": "CO",
+    "offset": -17,
+    "median_relative": 0.785
+   },
+   {
+    "pollutant": "CO",
+    "offset": -16,
+    "median_relative": 0.862
+   },
+   {
+    "pollutant": "CO",
+    "offset": -15,
+    "median_relative": 0.865
+   },
+   {
+    "pollutant": "CO",
+    "offset": -14,
+    "median_relative": 0.864
+   },
+   {
+    "pollutant": "CO",
+    "offset": -13,
+    "median_relative": 0.932
+   },
+   {
+    "pollutant": "CO",
+    "offset": -12,
+    "median_relative": 0.981
+   },
+   {
+    "pollutant": "CO",
+    "offset": -11,
+    "median_relative": 0.95
+   },
+   {
+    "pollutant": "CO",
+    "offset": -10,
+    "median_relative": 0.912
+   },
+   {
+    "pollutant": "CO",
+    "offset": -9,
+    "median_relative": 0.9
+   },
+   {
+    "pollutant": "CO",
+    "offset": -8,
+    "median_relative": 0.846
+   },
+   {
+    "pollutant": "CO",
+    "offset": -7,
+    "median_relative": 0.937
+   },
+   {
+    "pollutant": "CO",
+    "offset": -6,
+    "median_relative": 0.933
+   },
+   {
+    "pollutant": "CO",
+    "offset": -5,
+    "median_relative": 0.937
+   },
+   {
+    "pollutant": "CO",
+    "offset": -4,
+    "median_relative": 0.911
+   },
+   {
+    "pollutant": "CO",
+    "offset": -3,
+    "median_relative": 0.909
+   },
+   {
+    "pollutant": "CO",
+    "offset": -2,
+    "median_relative": 0.877
+   },
+   {
+    "pollutant": "CO",
+    "offset": -1,
+    "median_relative": 0.93
+   },
+   {
+    "pollutant": "CO",
+    "offset": 0,
+    "median_relative": 0.94
+   },
+   {
+    "pollutant": "CO",
+    "offset": 1,
+    "median_relative": 0.938
+   },
+   {
+    "pollutant": "CO",
+    "offset": 2,
+    "median_relative": 0.974
+   },
+   {
+    "pollutant": "CO",
+    "offset": 3,
+    "median_relative": 0.98
+   },
+   {
+    "pollutant": "CO",
+    "offset": 4,
+    "median_relative": 1.039
+   },
+   {
+    "pollutant": "CO",
+    "offset": 5,
+    "median_relative": 1.053
+   },
+   {
+    "pollutant": "CO",
+    "offset": 6,
+    "median_relative": 1.0
+   },
+   {
+    "pollutant": "CO",
+    "offset": 7,
+    "median_relative": 1.024
+   },
+   {
+    "pollutant": "CO",
+    "offset": 8,
+    "median_relative": 1.011
+   },
+   {
+    "pollutant": "CO",
+    "offset": 9,
+    "median_relative": 1.035
+   },
+   {
+    "pollutant": "CO",
+    "offset": 10,
+    "median_relative": 0.997
+   },
+   {
+    "pollutant": "CO",
+    "offset": 11,
+    "median_relative": 1.004
+   },
+   {
+    "pollutant": "CO",
+    "offset": 12,
+    "median_relative": 1.001
+   },
+   {
+    "pollutant": "CO",
+    "offset": 13,
+    "median_relative": 0.994
+   },
+   {
+    "pollutant": "CO",
+    "offset": 14,
+    "median_relative": 0.995
+   },
+   {
+    "pollutant": "CO",
+    "offset": 15,
+    "median_relative": 1.049
+   },
+   {
+    "pollutant": "CO",
+    "offset": 16,
+    "median_relative": 1.049
+   },
+   {
+    "pollutant": "CO",
+    "offset": 17,
+    "median_relative": 1.081
+   },
+   {
+    "pollutant": "NO2",
+    "offset": -17,
+    "median_relative": 0.94
+   },
+   {
+    "pollutant": "NO2",
+    "offset": -16,
+    "median_relative": 0.958
+   },
+   {
+    "pollutant": "NO2",
+    "offset": -15,
+    "median_relative": 0.978
+   },
+   {
+    "pollutant": "NO2",
+    "offset": -14,
+    "median_relative": 0.942
+   },
+   {
+    "pollutant": "NO2",
+    "offset": -13,
+    "median_relative": 0.971
+   },
+   {
+    "pollutant": "NO2",
+    "offset": -12,
+    "median_relative": 0.953
+   },
+   {
+    "pollutant": "NO2",
+    "offset": -11,
+    "median_relative": 1.008
+   },
+   {
+    "pollutant": "NO2",
+    "offset": -10,
+    "median_relative": 0.921
+   },
+   {
+    "pollutant": "NO2",
+    "offset": -9,
+    "median_relative": 0.926
+   },
+   {
+    "pollutant": "NO2",
+    "offset": -8,
+    "median_relative": 0.959
+   },
+   {
+    "pollutant": "NO2",
+    "offset": -7,
+    "median_relative": 0.897
+   },
+   {
+    "pollutant": "NO2",
+    "offset": -6,
+    "median_relative": 0.902
+   },
+   {
+    "pollutant": "NO2",
+    "offset": -5,
+    "median_relative": 0.955
+   },
+   {
+    "pollutant": "NO2",
+    "offset": -4,
+    "median_relative": 1.021
+   },
+   {
+    "pollutant": "NO2",
+    "offset": -3,
+    "median_relative": 0.945
+   },
+   {
+    "pollutant": "NO2",
+    "offset": -2,
+    "median_relative": 0.954
+   },
+   {
+    "pollutant": "NO2",
+    "offset": -1,
+    "median_relative": 0.936
+   },
+   {
+    "pollutant": "NO2",
+    "offset": 0,
+    "median_relative": 0.887
+   },
+   {
+    "pollutant": "NO2",
+    "offset": 1,
+    "median_relative": 0.885
+   },
+   {
+    "pollutant": "NO2",
+    "offset": 2,
+    "median_relative": 0.921
+   },
+   {
+    "pollutant": "NO2",
+    "offset": 3,
+    "median_relative": 0.968
+   },
+   {
+    "pollutant": "NO2",
+    "offset": 4,
+    "median_relative": 1.036
+   },
+   {
+    "pollutant": "NO2",
+    "offset": 5,
+    "median_relative": 1.064
+   },
+   {
+    "pollutant": "NO2",
+    "offset": 6,
+    "median_relative": 0.961
+   },
+   {
+    "pollutant": "NO2",
+    "offset": 7,
+    "median_relative": 0.914
+   },
+   {
+    "pollutant": "NO2",
+    "offset": 8,
+    "median_relative": 0.959
+   },
+   {
+    "pollutant": "NO2",
+    "offset": 9,
+    "median_relative": 1.022
+   },
+   {
+    "pollutant": "NO2",
+    "offset": 10,
+    "median_relative": 0.981
+   },
+   {
+    "pollutant": "NO2",
+    "offset": 11,
+    "median_relative": 0.966
+   },
+   {
+    "pollutant": "NO2",
+    "offset": 12,
+    "median_relative": 0.974
+   },
+   {
+    "pollutant": "NO2",
+    "offset": 13,
+    "median_relative": 0.95
+   },
+   {
+    "pollutant": "NO2",
+    "offset": 14,
+    "median_relative": 0.945
+   },
+   {
+    "pollutant": "NO2",
+    "offset": 15,
+    "median_relative": 1.003
+   },
+   {
+    "pollutant": "NO2",
+    "offset": 16,
+    "median_relative": 1.025
+   },
+   {
+    "pollutant": "NO2",
+    "offset": 17,
+    "median_relative": 1.027
+   },
+   {
+    "pollutant": "O3",
+    "offset": -17,
+    "median_relative": 0.983
+   },
+   {
+    "pollutant": "O3",
+    "offset": -16,
+    "median_relative": 0.997
+   },
+   {
+    "pollutant": "O3",
+    "offset": -15,
+    "median_relative": 0.974
+   },
+   {
+    "pollutant": "O3",
+    "offset": -14,
+    "median_relative": 0.976
+   },
+   {
+    "pollutant": "O3",
+    "offset": -13,
+    "median_relative": 0.993
+   },
+   {
+    "pollutant": "O3",
+    "offset": -12,
+    "median_relative": 0.971
+   },
+   {
+    "pollutant": "O3",
+    "offset": -11,
+    "median_relative": 0.958
+   },
+   {
+    "pollutant": "O3",
+    "offset": -10,
+    "median_relative": 0.911
+   },
+   {
+    "pollutant": "O3",
+    "offset": -9,
+    "median_relative": 0.914
+   },
+   {
+    "pollutant": "O3",
+    "offset": -8,
+    "median_relative": 0.878
+   },
+   {
+    "pollutant": "O3",
+    "offset": -7,
+    "median_relative": 0.985
+   },
+   {
+    "pollutant": "O3",
+    "offset": -6,
+    "median_relative": 0.883
+   },
+   {
+    "pollutant": "O3",
+    "offset": -5,
+    "median_relative": 0.867
+   },
+   {
+    "pollutant": "O3",
+    "offset": -4,
+    "median_relative": 0.892
+   },
+   {
+    "pollutant": "O3",
+    "offset": -3,
+    "median_relative": 0.97
+   },
+   {
+    "pollutant": "O3",
+    "offset": -2,
+    "median_relative": 0.96
+   },
+   {
+    "pollutant": "O3",
+    "offset": -1,
+    "median_relative": 0.977
+   },
+   {
+    "pollutant": "O3",
+    "offset": 0,
+    "median_relative": 0.979
+   },
+   {
+    "pollutant": "O3",
+    "offset": 1,
+    "median_relative": 0.915
+   },
+   {
+    "pollutant": "O3",
+    "offset": 2,
+    "median_relative": 0.924
+   },
+   {
+    "pollutant": "O3",
+    "offset": 3,
+    "median_relative": 0.962
+   },
+   {
+    "pollutant": "O3",
+    "offset": 4,
+    "median_relative": 0.988
+   },
+   {
+    "pollutant": "O3",
+    "offset": 5,
+    "median_relative": 1.007
+   },
+   {
+    "pollutant": "O3",
+    "offset": 6,
+    "median_relative": 0.931
+   },
+   {
+    "pollutant": "O3",
+    "offset": 7,
+    "median_relative": 1.013
+   },
+   {
+    "pollutant": "O3",
+    "offset": 8,
+    "median_relative": 1.013
+   },
+   {
+    "pollutant": "O3",
+    "offset": 9,
+    "median_relative": 1.055
+   },
+   {
+    "pollutant": "O3",
+    "offset": 10,
+    "median_relative": 1.095
+   },
+   {
+    "pollutant": "O3",
+    "offset": 11,
+    "median_relative": 1.049
+   },
+   {
+    "pollutant": "O3",
+    "offset": 12,
+    "median_relative": 1.025
+   },
+   {
+    "pollutant": "O3",
+    "offset": 13,
+    "median_relative": 0.977
+   },
+   {
+    "pollutant": "O3",
+    "offset": 14,
+    "median_relative": 1.03
+   },
+   {
+    "pollutant": "O3",
+    "offset": 15,
+    "median_relative": 1.039
+   },
+   {
+    "pollutant": "O3",
+    "offset": 16,
+    "median_relative": 1.013
+   },
+   {
+    "pollutant": "O3",
+    "offset": 17,
+    "median_relative": 1.05
+   },
+   {
+    "pollutant": "PM10",
+    "offset": -17,
+    "median_relative": 0.781
+   },
+   {
+    "pollutant": "PM10",
+    "offset": -16,
+    "median_relative": 0.808
+   },
+   {
+    "pollutant": "PM10",
+    "offset": -15,
+    "median_relative": 0.88
+   },
+   {
+    "pollutant": "PM10",
+    "offset": -14,
+    "median_relative": 0.858
+   },
+   {
+    "pollutant": "PM10",
+    "offset": -13,
+    "median_relative": 0.85
+   },
+   {
+    "pollutant": "PM10",
+    "offset": -12,
+    "median_relative": 0.9
+   },
+   {
+    "pollutant": "PM10",
+    "offset": -11,
+    "median_relative": 0.948
+   },
+   {
+    "pollutant": "PM10",
+    "offset": -10,
+    "median_relative": 0.96
+   },
+   {
+    "pollutant": "PM10",
+    "offset": -9,
+    "median_relative": 0.824
+   },
+   {
+    "pollutant": "PM10",
+    "offset": -8,
+    "median_relative": 0.835
+   },
+   {
+    "pollutant": "PM10",
+    "offset": -7,
+    "median_relative": 0.815
+   },
+   {
+    "pollutant": "PM10",
+    "offset": -6,
+    "median_relative": 0.828
+   },
+   {
+    "pollutant": "PM10",
+    "offset": -5,
+    "median_relative": 0.776
+   },
+   {
+    "pollutant": "PM10",
+    "offset": -4,
+    "median_relative": 0.774
+   },
+   {
+    "pollutant": "PM10",
+    "offset": -3,
+    "median_relative": 0.861
+   },
+   {
+    "pollutant": "PM10",
+    "offset": -2,
+    "median_relative": 0.892
+   },
+   {
+    "pollutant": "PM10",
+    "offset": -1,
+    "median_relative": 0.914
+   },
+   {
+    "pollutant": "PM10",
+    "offset": 0,
+    "median_relative": 1.051
+   },
+   {
+    "pollutant": "PM10",
+    "offset": 1,
+    "median_relative": 1.152
+   },
+   {
+    "pollutant": "PM10",
+    "offset": 2,
+    "median_relative": 1.135
+   },
+   {
+    "pollutant": "PM10",
+    "offset": 3,
+    "median_relative": 1.023
+   },
+   {
+    "pollutant": "PM10",
+    "offset": 4,
+    "median_relative": 1.06
+   },
+   {
+    "pollutant": "PM10",
+    "offset": 5,
+    "median_relative": 1.095
+   },
+   {
+    "pollutant": "PM10",
+    "offset": 6,
+    "median_relative": 1.18
+   },
+   {
+    "pollutant": "PM10",
+    "offset": 7,
+    "median_relative": 1.128
+   },
+   {
+    "pollutant": "PM10",
+    "offset": 8,
+    "median_relative": 1.187
+   },
+   {
+    "pollutant": "PM10",
+    "offset": 9,
+    "median_relative": 1.103
+   },
+   {
+    "pollutant": "PM10",
+    "offset": 10,
+    "median_relative": 1.126
+   },
+   {
+    "pollutant": "PM10",
+    "offset": 11,
+    "median_relative": 1.057
+   },
+   {
+    "pollutant": "PM10",
+    "offset": 12,
+    "median_relative": 0.99
+   },
+   {
+    "pollutant": "PM10",
+    "offset": 13,
+    "median_relative": 0.963
+   },
+   {
+    "pollutant": "PM10",
+    "offset": 14,
+    "median_relative": 1.002
+   },
+   {
+    "pollutant": "PM10",
+    "offset": 15,
+    "median_relative": 1.104
+   },
+   {
+    "pollutant": "PM10",
+    "offset": 16,
+    "median_relative": 1.139
+   },
+   {
+    "pollutant": "PM10",
+    "offset": 17,
+    "median_relative": 1.117
+   },
+   {
+    "pollutant": "PM2.5",
+    "offset": -17,
+    "median_relative": 0.693
+   },
+   {
+    "pollutant": "PM2.5",
+    "offset": -16,
+    "median_relative": 0.728
+   },
+   {
+    "pollutant": "PM2.5",
+    "offset": -15,
+    "median_relative": 0.749
+   },
+   {
+    "pollutant": "PM2.5",
+    "offset": -14,
+    "median_relative": 0.796
+   },
+   {
+    "pollutant": "PM2.5",
+    "offset": -13,
+    "median_relative": 0.891
+   },
+   {
+    "pollutant": "PM2.5",
+    "offset": -12,
+    "median_relative": 0.924
+   },
+   {
+    "pollutant": "PM2.5",
+    "offset": -11,
+    "median_relative": 0.919
+   },
+   {
+    "pollutant": "PM2.5",
+    "offset": -10,
+    "median_relative": 0.842
+   },
+   {
+    "pollutant": "PM2.5",
+    "offset": -9,
+    "median_relative": 0.777
+   },
+   {
+    "pollutant": "PM2.5",
+    "offset": -8,
+    "median_relative": 0.75
+   },
+   {
+    "pollutant": "PM2.5",
+    "offset": -7,
+    "median_relative": 0.736
+   },
+   {
+    "pollutant": "PM2.5",
+    "offset": -6,
+    "median_relative": 0.806
+   },
+   {
+    "pollutant": "PM2.5",
+    "offset": -5,
+    "median_relative": 0.831
+   },
+   {
+    "pollutant": "PM2.5",
+    "offset": -4,
+    "median_relative": 0.861
+   },
+   {
+    "pollutant": "PM2.5",
+    "offset": -3,
+    "median_relative": 0.786
+   },
+   {
+    "pollutant": "PM2.5",
+    "offset": -2,
+    "median_relative": 0.793
+   },
+   {
+    "pollutant": "PM2.5",
+    "offset": -1,
+    "median_relative": 0.96
+   },
+   {
+    "pollutant": "PM2.5",
+    "offset": 0,
+    "median_relative": 1.093
+   },
+   {
+    "pollutant": "PM2.5",
+    "offset": 1,
+    "median_relative": 1.475
+   },
+   {
+    "pollutant": "PM2.5",
+    "offset": 2,
+    "median_relative": 1.136
+   },
+   {
+    "pollutant": "PM2.5",
+    "offset": 3,
+    "median_relative": 1.104
+   },
+   {
+    "pollutant": "PM2.5",
+    "offset": 4,
+    "median_relative": 1.146
+   },
+   {
+    "pollutant": "PM2.5",
+    "offset": 5,
+    "median_relative": 1.137
+   },
+   {
+    "pollutant": "PM2.5",
+    "offset": 6,
+    "median_relative": 1.215
+   },
+   {
+    "pollutant": "PM2.5",
+    "offset": 7,
+    "median_relative": 1.257
+   },
+   {
+    "pollutant": "PM2.5",
+    "offset": 8,
+    "median_relative": 1.14
+   },
+   {
+    "pollutant": "PM2.5",
+    "offset": 9,
+    "median_relative": 1.156
+   },
+   {
+    "pollutant": "PM2.5",
+    "offset": 10,
+    "median_relative": 1.179
+   },
+   {
+    "pollutant": "PM2.5",
+    "offset": 11,
+    "median_relative": 1.095
+   },
+   {
+    "pollutant": "PM2.5",
+    "offset": 12,
+    "median_relative": 1.111
+   },
+   {
+    "pollutant": "PM2.5",
+    "offset": 13,
+    "median_relative": 1.023
+   },
+   {
+    "pollutant": "PM2.5",
+    "offset": 14,
+    "median_relative": 1.004
+   },
+   {
+    "pollutant": "PM2.5",
+    "offset": 15,
+    "median_relative": 1.074
+   },
+   {
+    "pollutant": "PM2.5",
+    "offset": 16,
+    "median_relative": 1.121
+   },
+   {
+    "pollutant": "PM2.5",
+    "offset": 17,
+    "median_relative": 1.142
+   },
+   {
+    "pollutant": "SO2",
+    "offset": -17,
+    "median_relative": 0.784
+   },
+   {
+    "pollutant": "SO2",
+    "offset": -16,
+    "median_relative": 0.876
+   },
+   {
+    "pollutant": "SO2",
+    "offset": -15,
+    "median_relative": 0.919
+   },
+   {
+    "pollutant": "SO2",
+    "offset": -14,
+    "median_relative": 0.902
+   },
+   {
+    "pollutant": "SO2",
+    "offset": -13,
+    "median_relative": 0.939
+   },
+   {
+    "pollutant": "SO2",
+    "offset": -12,
+    "median_relative": 0.914
+   },
+   {
+    "pollutant": "SO2",
+    "offset": -11,
+    "median_relative": 1.021
+   },
+   {
+    "pollutant": "SO2",
+    "offset": -10,
+    "median_relative": 0.972
+   },
+   {
+    "pollutant": "SO2",
+    "offset": -9,
+    "median_relative": 0.937
+   },
+   {
+    "pollutant": "SO2",
+    "offset": -8,
+    "median_relative": 0.94
+   },
+   {
+    "pollutant": "SO2",
+    "offset": -7,
+    "median_relative": 0.906
+   },
+   {
+    "pollutant": "SO2",
+    "offset": -6,
+    "median_relative": 0.924
+   },
+   {
+    "pollutant": "SO2",
+    "offset": -5,
+    "median_relative": 0.915
+   },
+   {
+    "pollutant": "SO2",
+    "offset": -4,
+    "median_relative": 0.958
+   },
+   {
+    "pollutant": "SO2",
+    "offset": -3,
+    "median_relative": 0.925
+   },
+   {
+    "pollutant": "SO2",
+    "offset": -2,
+    "median_relative": 0.958
+   },
+   {
+    "pollutant": "SO2",
+    "offset": -1,
+    "median_relative": 0.981
+   },
+   {
+    "pollutant": "SO2",
+    "offset": 0,
+    "median_relative": 1.094
+   },
+   {
+    "pollutant": "SO2",
+    "offset": 1,
+    "median_relative": 1.19
+   },
+   {
+    "pollutant": "SO2",
+    "offset": 2,
+    "median_relative": 1.107
+   },
+   {
+    "pollutant": "SO2",
+    "offset": 3,
+    "median_relative": 1.012
+   },
+   {
+    "pollutant": "SO2",
+    "offset": 4,
+    "median_relative": 1.045
+   },
+   {
+    "pollutant": "SO2",
+    "offset": 5,
+    "median_relative": 1.098
+   },
+   {
+    "pollutant": "SO2",
+    "offset": 6,
+    "median_relative": 1.036
+   },
+   {
+    "pollutant": "SO2",
+    "offset": 7,
+    "median_relative": 1.012
+   },
+   {
+    "pollutant": "SO2",
+    "offset": 8,
+    "median_relative": 1.045
+   },
+   {
+    "pollutant": "SO2",
+    "offset": 9,
+    "median_relative": 1.052
+   },
+   {
+    "pollutant": "SO2",
+    "offset": 10,
+    "median_relative": 1.045
+   },
+   {
+    "pollutant": "SO2",
+    "offset": 11,
+    "median_relative": 0.996
+   },
+   {
+    "pollutant": "SO2",
+    "offset": 12,
+    "median_relative": 1.051
+   },
+   {
+    "pollutant": "SO2",
+    "offset": 13,
+    "median_relative": 0.928
+   },
+   {
+    "pollutant": "SO2",
+    "offset": 14,
+    "median_relative": 0.929
+   },
+   {
+    "pollutant": "SO2",
+    "offset": 15,
+    "median_relative": 1.013
+   },
+   {
+    "pollutant": "SO2",
+    "offset": 16,
+    "median_relative": 0.973
+   },
+   {
+    "pollutant": "SO2",
+    "offset": 17,
+    "median_relative": 1.034
+   }
+  ],
+  "placebo": [
+   {
+    "pollutant": "PM2.5",
+    "median_ratio": 0.862,
+    "q25": 0.7,
+    "q75": 1.033,
+    "n_city_years": 56,
+    "pct_higher_in_diwali_week": 35.714,
+    "median_ratio_day_after": 0.871,
+    "pct_higher_day_after": 35.714,
+    "placebo_offset_days": -35
+   },
+   {
+    "pollutant": "PM10",
+    "median_ratio": 0.959,
+    "q25": 0.83,
+    "q75": 1.166,
+    "n_city_years": 39,
+    "pct_higher_in_diwali_week": 38.462,
+    "median_ratio_day_after": 0.923,
+    "pct_higher_day_after": 38.462,
+    "placebo_offset_days": -35
+   },
+   {
+    "pollutant": "NO2",
+    "median_ratio": 0.967,
+    "q25": 0.871,
+    "q75": 1.152,
+    "n_city_years": 61,
+    "pct_higher_in_diwali_week": 44.262,
+    "median_ratio_day_after": 0.994,
+    "pct_higher_day_after": 47.541,
+    "placebo_offset_days": -35
+   },
+   {
+    "pollutant": "SO2",
+    "median_ratio": 1.006,
+    "q25": 0.911,
+    "q75": 1.108,
+    "n_city_years": 61,
+    "pct_higher_in_diwali_week": 55.738,
+    "median_ratio_day_after": 0.989,
+    "pct_higher_day_after": 45.902,
+    "placebo_offset_days": -35
+   },
+   {
+    "pollutant": "CO",
+    "median_ratio": 0.985,
+    "q25": 0.912,
+    "q75": 1.09,
+    "n_city_years": 55,
+    "pct_higher_in_diwali_week": 41.818,
+    "median_ratio_day_after": 0.954,
+    "pct_higher_day_after": 40.0,
+    "placebo_offset_days": -35
+   },
+   {
+    "pollutant": "O3",
+    "median_ratio": 0.968,
+    "q25": 0.828,
+    "q75": 1.085,
+    "n_city_years": 60,
+    "pct_higher_in_diwali_week": 38.333,
+    "median_ratio_day_after": 0.986,
+    "pct_higher_day_after": 50.0,
+    "placebo_offset_days": -35
+   },
+   {
+    "pollutant": "PM2.5",
+    "median_ratio": 0.872,
+    "q25": 0.668,
+    "q75": 1.037,
+    "n_city_years": 59,
+    "pct_higher_in_diwali_week": 30.508,
+    "median_ratio_day_after": 0.807,
+    "pct_higher_day_after": 40.351,
+    "placebo_offset_days": -28
+   },
+   {
+    "pollutant": "PM10",
+    "median_ratio": 0.878,
+    "q25": 0.69,
+    "q75": 1.056,
+    "n_city_years": 42,
+    "pct_higher_in_diwali_week": 33.333,
+    "median_ratio_day_after": 0.865,
+    "pct_higher_day_after": 33.333,
+    "placebo_offset_days": -28
+   },
+   {
+    "pollutant": "NO2",
+    "median_ratio": 0.935,
+    "q25": 0.79,
+    "q75": 1.045,
+    "n_city_years": 60,
+    "pct_higher_in_diwali_week": 35.0,
+    "median_ratio_day_after": 0.914,
+    "pct_higher_day_after": 36.667,
+    "placebo_offset_days": -28
+   },
+   {
+    "pollutant": "SO2",
+    "median_ratio": 0.985,
+    "q25": 0.863,
+    "q75": 1.082,
+    "n_city_years": 61,
+    "pct_higher_in_diwali_week": 44.262,
+    "median_ratio_day_after": 0.95,
+    "pct_higher_day_after": 39.344,
+    "placebo_offset_days": -28
+   },
+   {
+    "pollutant": "CO",
+    "median_ratio": 1.003,
+    "q25": 0.808,
+    "q75": 1.085,
+    "n_city_years": 55,
+    "pct_higher_in_diwali_week": 50.909,
+    "median_ratio_day_after": 0.919,
+    "pct_higher_day_after": 38.182,
+    "placebo_offset_days": -28
+   },
+   {
+    "pollutant": "O3",
+    "median_ratio": 0.931,
+    "q25": 0.788,
+    "q75": 1.049,
+    "n_city_years": 60,
+    "pct_higher_in_diwali_week": 31.667,
+    "median_ratio_day_after": 0.899,
+    "pct_higher_day_after": 36.667,
+    "placebo_offset_days": -28
+   },
+   {
+    "pollutant": "PM2.5",
+    "median_ratio": 1.054,
+    "q25": 0.88,
+    "q75": 1.21,
+    "n_city_years": 62,
+    "pct_higher_in_diwali_week": 61.29,
+    "median_ratio_day_after": 1.091,
+    "pct_higher_day_after": 61.29,
+    "placebo_offset_days": 28
+   },
+   {
+    "pollutant": "PM10",
+    "median_ratio": 1.024,
+    "q25": 0.906,
+    "q75": 1.132,
+    "n_city_years": 45,
+    "pct_higher_in_diwali_week": 55.556,
+    "median_ratio_day_after": 1.002,
+    "pct_higher_day_after": 51.111,
+    "placebo_offset_days": 28
+   },
+   {
+    "pollutant": "NO2",
+    "median_ratio": 1.028,
+    "q25": 0.914,
+    "q75": 1.148,
+    "n_city_years": 62,
+    "pct_higher_in_diwali_week": 53.226,
+    "median_ratio_day_after": 0.996,
+    "pct_higher_day_after": 48.387,
+    "placebo_offset_days": 28
+   },
+   {
+    "pollutant": "SO2",
+    "median_ratio": 1.028,
+    "q25": 0.909,
+    "q75": 1.17,
+    "n_city_years": 61,
+    "pct_higher_in_diwali_week": 55.738,
+    "median_ratio_day_after": 1.01,
+    "pct_higher_day_after": 50.82,
+    "placebo_offset_days": 28
+   },
+   {
+    "pollutant": "CO",
+    "median_ratio": 1.041,
+    "q25": 0.878,
+    "q75": 1.143,
+    "n_city_years": 55,
+    "pct_higher_in_diwali_week": 60.0,
+    "median_ratio_day_after": 0.989,
+    "pct_higher_day_after": 45.455,
+    "placebo_offset_days": 28
+   },
+   {
+    "pollutant": "O3",
+    "median_ratio": 0.987,
+    "q25": 0.839,
+    "q75": 1.128,
+    "n_city_years": 62,
+    "pct_higher_in_diwali_week": 40.323,
+    "median_ratio_day_after": 0.98,
+    "pct_higher_day_after": 45.161,
+    "placebo_offset_days": 28
+   },
+   {
+    "pollutant": "PM2.5",
+    "median_ratio": 0.92,
+    "q25": 0.786,
+    "q75": 1.123,
+    "n_city_years": 64,
+    "pct_higher_in_diwali_week": 40.625,
+    "median_ratio_day_after": 0.841,
+    "pct_higher_day_after": 34.921,
+    "placebo_offset_days": 35
+   },
+   {
+    "pollutant": "PM10",
+    "median_ratio": 0.962,
+    "q25": 0.831,
+    "q75": 1.061,
+    "n_city_years": 46,
+    "pct_higher_in_diwali_week": 41.304,
+    "median_ratio_day_after": 0.919,
+    "pct_higher_day_after": 40.0,
+    "placebo_offset_days": 35
+   },
+   {
+    "pollutant": "NO2",
+    "median_ratio": 0.947,
+    "q25": 0.849,
+    "q75": 1.046,
+    "n_city_years": 65,
+    "pct_higher_in_diwali_week": 33.846,
+    "median_ratio_day_after": 0.912,
+    "pct_higher_day_after": 32.308,
+    "placebo_offset_days": 35
+   },
+   {
+    "pollutant": "SO2",
+    "median_ratio": 0.953,
+    "q25": 0.859,
+    "q75": 1.105,
+    "n_city_years": 62,
+    "pct_higher_in_diwali_week": 41.935,
+    "median_ratio_day_after": 0.951,
+    "pct_higher_day_after": 48.387,
+    "placebo_offset_days": 35
+   },
+   {
+    "pollutant": "CO",
+    "median_ratio": 0.972,
+    "q25": 0.828,
+    "q75": 1.041,
+    "n_city_years": 56,
+    "pct_higher_in_diwali_week": 39.286,
+    "median_ratio_day_after": 0.945,
+    "pct_higher_day_after": 41.071,
+    "placebo_offset_days": 35
+   },
+   {
+    "pollutant": "O3",
+    "median_ratio": 0.954,
+    "q25": 0.841,
+    "q75": 1.082,
+    "n_city_years": 64,
+    "pct_higher_in_diwali_week": 37.5,
+    "median_ratio_day_after": 0.962,
+    "pct_higher_day_after": 40.625,
+    "placebo_offset_days": 35
+   }
+  ]
+ }
+}

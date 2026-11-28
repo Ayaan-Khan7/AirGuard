@@ -1,0 +1,146 @@
+{
+ "meta": {
+  "title": "AQI category share by month",
+  "description": "% of valid city-days in each CPCB category.",
+  "method": "All city-days pooled: cities with more data weigh more.",
+  "units": {
+   "PM2.5": "µg/m³",
+   "PM10": "µg/m³",
+   "NO": "µg/m³",
+   "NO2": "µg/m³",
+   "NOx": "µg/m³",
+   "NH3": "µg/m³",
+   "CO": "mg/m³",
+   "SO2": "µg/m³",
+   "O3": "µg/m³",
+   "Benzene": "µg/m³",
+   "Toluene": "µg/m³",
+   "Xylene": "µg/m³",
+   "AQI": "index (0–500)"
+  },
+  "source": "Kaggle 'Air Quality Data in India (2015–2020)' (CPCB data), cleaned; AQI recomputed with the CPCB method from cleaned hourly data.",
+  "generated": "2026-11-28"
+ },
+ "data": [
+  {
+   "month": 1,
+   "Good": 1.0,
+   "Satisfactory": 17.8,
+   "Moderate": 38.7,
+   "Poor": 11.8,
+   "Very Poor": 23.9,
+   "Severe": 6.9,
+   "n_days": 2096
+  },
+  {
+   "month": 2,
+   "Good": 1.0,
+   "Satisfactory": 25.4,
+   "Moderate": 40.7,
+   "Poor": 12.9,
+   "Very Poor": 18.7,
+   "Severe": 1.3,
+   "n_days": 2026
+  },
+  {
+   "month": 3,
+   "Good": 3.8,
+   "Satisfactory": 34.9,
+   "Moderate": 41.8,
+   "Poor": 11.9,
+   "Very Poor": 7.4,
+   "Severe": 0.2,
+   "n_days": 2256
+  },
+  {
+   "month": 4,
+   "Good": 9.8,
+   "Satisfactory": 38.7,
+   "Moderate": 36.0,
+   "Poor": 9.9,
+   "Very Poor": 5.3,
+   "Severe": 0.3,
+   "n_days": 2199
+  },
+  {
+   "month": 5,
+   "Good": 10.1,
+   "Satisfactory": 38.2,
+   "Moderate": 39.0,
+   "Poor": 8.1,
+   "Very Poor": 4.3,
+   "Severe": 0.4,
+   "n_days": 2357
+  },
+  {
+   "month": 6,
+   "Good": 18.7,
+   "Satisfactory": 41.0,
+   "Moderate": 32.6,
+   "Poor": 4.3,
+   "Very Poor": 2.3,
+   "Severe": 1.1,
+   "n_days": 2250
+  },
+  {
+   "month": 7,
+   "Good": 20.1,
+   "Satisfactory": 50.7,
+   "Moderate": 25.8,
+   "Poor": 2.1,
+   "Very Poor": 1.2,
+   "Severe": 0.1,
+   "n_days": 1729
+  },
+  {
+   "month": 8,
+   "Good": 18.1,
+   "Satisfactory": 53.5,
+   "Moderate": 26.2,
+   "Poor": 1.5,
+   "Very Poor": 0.7,
+   "Severe": 0.1,
+   "n_days": 1705
+  },
+  {
+   "month": 9,
+   "Good": 16.1,
+   "Satisfactory": 51.9,
+   "Moderate": 28.0,
+   "Poor": 3.4,
+   "Very Poor": 0.6,
+   "Severe": 0.0,
+   "n_days": 1702
+  },
+  {
+   "month": 10,
+   "Good": 4.3,
+   "Satisfactory": 28.6,
+   "Moderate": 36.2,
+   "Poor": 13.3,
+   "Very Poor": 16.1,
+   "Severe": 1.4,
+   "n_days": 1802
+  },
+  {
+   "month": 11,
+   "Good": 2.3,
+   "Satisfactory": 20.9,
+   "Moderate": 32.2,
+   "Poor": 12.2,
+   "Very Poor": 23.2,
+   "Severe": 9.2,
+   "n_days": 1888
+  },
+  {
+   "month": 12,
+   "Good": 0.8,
+   "Satisfactory": 18.0,
+   "Moderate": 38.2,
+   "Poor": 13.1,
+   "Very Poor": 22.1,
+   "Severe": 7.8,
+   "n_days": 1951
+  }
+ ]
+}

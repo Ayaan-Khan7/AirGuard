@@ -1,0 +1,58 @@
+step,column,n_values,reason
+negative,PM2.5,0,Concentrations cannot be negative.
+negative,PM10,0,Concentrations cannot be negative.
+negative,NO,0,Concentrations cannot be negative.
+negative,NO2,0,Concentrations cannot be negative.
+negative,NOx,0,Concentrations cannot be negative.
+negative,NH3,0,Concentrations cannot be negative.
+negative,CO,0,Concentrations cannot be negative.
+negative,SO2,0,Concentrations cannot be negative.
+negative,O3,0,Concentrations cannot be negative.
+negative,Benzene,0,Concentrations cannot be negative.
+negative,Toluene,0,Concentrations cannot be negative.
+negative,Xylene,0,Concentrations cannot be negative.
+zero,PM2.5,0,A city-wide daily mean of exactly 0 is below any real background level.
+zero,PM10,0,A city-wide daily mean of exactly 0 is below any real background level.
+zero,NO,0,A city-wide daily mean of exactly 0 is below any real background level.
+zero,NO2,0,A city-wide daily mean of exactly 0 is below any real background level.
+zero,NOx,740,A city-wide daily mean of exactly 0 is below any real background level.
+zero,NH3,0,A city-wide daily mean of exactly 0 is below any real background level.
+zero,CO,2328,A city-wide daily mean of exactly 0 is below any real background level.
+zero,SO2,0,A city-wide daily mean of exactly 0 is below any real background level.
+zero,O3,0,A city-wide daily mean of exactly 0 is below any real background level.
+co_copy_of_no,CO,1317,CO identical to NO (column copy) in: Ahmedabad.
+instrument_ceiling,PM2.5,0,Value at monitor full-scale (999.99); true value unknown.
+instrument_ceiling,PM10,1,Value at monitor full-scale (999.99); true value unknown.
+flatline,PM2.5,30,Same exact non-zero value for >= 4 consecutive days (stuck sensor).
+flatline,PM10,0,Same exact non-zero value for >= 4 consecutive days (stuck sensor).
+flatline,NO,20,Same exact non-zero value for >= 4 consecutive days (stuck sensor).
+flatline,NO2,35,Same exact non-zero value for >= 4 consecutive days (stuck sensor).
+flatline,NOx,193,Same exact non-zero value for >= 4 consecutive days (stuck sensor).
+flatline,NH3,46,Same exact non-zero value for >= 4 consecutive days (stuck sensor).
+flatline,CO,86,Same exact non-zero value for >= 4 consecutive days (stuck sensor).
+flatline,SO2,0,Same exact non-zero value for >= 4 consecutive days (stuck sensor).
+flatline,O3,65,Same exact non-zero value for >= 4 consecutive days (stuck sensor).
+flatline,Benzene,582,Same exact non-zero value for >= 4 consecutive days (stuck sensor).
+flatline,Toluene,323,Same exact non-zero value for >= 4 consecutive days (stuck sensor).
+flatline,Xylene,457,Same exact non-zero value for >= 4 consecutive days (stuck sensor).
+flag_spike,PM2.5,15,> 10x median of ±3 days. Kept: may be a real event.
+flag_spike,PM10,7,> 10x median of ±3 days. Kept: may be a real event.
+flag_spike,NO2,7,> 10x median of ±3 days. Kept: may be a real event.
+flag_spike,SO2,3,> 10x median of ±3 days. Kept: may be a real event.
+flag_spike,CO,10,> 10x median of ±3 days. Kept: may be a real event.
+flag_spike,O3,7,> 10x median of ±3 days. Kept: may be a real event.
+flag_spike,NH3,5,> 10x median of ±3 days. Kept: may be a real event.
+flag_pm25_gt_pm10,"PM2.5,PM10",256,PM2.5 > PM10. Kept: city averages mix different stations.
+flag_aqi_above_500,AQI_dataset,543,Dataset AQI above the 0–500 CPCB scale.
+interpolate,PM2.5,279,"Linear interpolation within city, gaps <= 3 days."
+interpolate,PM10,269,"Linear interpolation within city, gaps <= 3 days."
+interpolate,NO,305,"Linear interpolation within city, gaps <= 3 days."
+interpolate,NO2,309,"Linear interpolation within city, gaps <= 3 days."
+interpolate,NOx,240,"Linear interpolation within city, gaps <= 3 days."
+interpolate,NH3,254,"Linear interpolation within city, gaps <= 3 days."
+interpolate,CO,393,"Linear interpolation within city, gaps <= 3 days."
+interpolate,SO2,355,"Linear interpolation within city, gaps <= 3 days."
+interpolate,O3,342,"Linear interpolation within city, gaps <= 3 days."
+interpolate,Benzene,345,"Linear interpolation within city, gaps <= 3 days."
+interpolate,Toluene,345,"Linear interpolation within city, gaps <= 3 days."
+interpolate,Xylene,245,"Linear interpolation within city, gaps <= 3 days."

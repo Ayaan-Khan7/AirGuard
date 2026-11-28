@@ -1,0 +1,17 @@
+# Makes analysis/src installable, so `import aqi` works from the notebooks,
+# the tests and (later) the FastAPI backend without sys.path tricks.
+#   uv pip install -e analysis      (editable: code changes apply immediately)
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aqi-insight-analysis"
+version = "0.4.0"
+description = "CPCB National AQI calculation and data cleaning for AQI Insight"
+requires-python = ">=3.11"
+dependencies = ["pandas>=2.2"]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+py-modules = ["aqi", "cleaning", "audit", "daily_aqi", "eda", "hidden_risk"]

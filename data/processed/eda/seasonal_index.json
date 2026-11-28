@@ -1,0 +1,158 @@
+{
+ "meta": {
+  "title": "Seasonal pattern (all cities)",
+  "description": "Monthly median relative to each city's own typical level (1.0 = typical), median across cities.",
+  "method": "Unitless ratio.",
+  "units": {
+   "PM2.5": "µg/m³",
+   "PM10": "µg/m³",
+   "NO": "µg/m³",
+   "NO2": "µg/m³",
+   "NOx": "µg/m³",
+   "NH3": "µg/m³",
+   "CO": "mg/m³",
+   "SO2": "µg/m³",
+   "O3": "µg/m³",
+   "Benzene": "µg/m³",
+   "Toluene": "µg/m³",
+   "Xylene": "µg/m³",
+   "AQI": "index (0–500)"
+  },
+  "source": "Kaggle 'Air Quality Data in India (2015–2020)' (CPCB data), cleaned; AQI recomputed with the CPCB method from cleaned hourly data.",
+  "generated": "2026-11-28"
+ },
+ "data": [
+  {
+   "month": 1,
+   "PM2.5": 1.712,
+   "PM10": 1.385,
+   "NO2": 1.37,
+   "SO2": 1.047,
+   "CO": 1.163,
+   "O3": 1.008,
+   "AQI": 1.651,
+   "n_cities": 25
+  },
+  {
+   "month": 2,
+   "PM2.5": 1.57,
+   "PM10": 1.364,
+   "NO2": 1.221,
+   "SO2": 1.088,
+   "CO": 1.043,
+   "O3": 1.111,
+   "AQI": 1.333,
+   "n_cities": 25
+  },
+  {
+   "month": 3,
+   "PM2.5": 1.151,
+   "PM10": 1.219,
+   "NO2": 1.05,
+   "SO2": 1.025,
+   "CO": 1.013,
+   "O3": 1.211,
+   "AQI": 1.048,
+   "n_cities": 26
+  },
+  {
+   "month": 4,
+   "PM2.5": 0.97,
+   "PM10": 0.97,
+   "NO2": 0.959,
+   "SO2": 1.01,
+   "CO": 0.936,
+   "O3": 1.16,
+   "AQI": 0.954,
+   "n_cities": 26
+  },
+  {
+   "month": 5,
+   "PM2.5": 0.872,
+   "PM10": 0.93,
+   "NO2": 0.983,
+   "SO2": 0.98,
+   "CO": 0.917,
+   "O3": 1.169,
+   "AQI": 0.882,
+   "n_cities": 26
+  },
+  {
+   "month": 6,
+   "PM2.5": 0.624,
+   "PM10": 0.699,
+   "NO2": 0.815,
+   "SO2": 0.922,
+   "CO": 0.828,
+   "O3": 0.881,
+   "AQI": 0.772,
+   "n_cities": 26
+  },
+  {
+   "month": 7,
+   "PM2.5": 0.547,
+   "PM10": 0.551,
+   "NO2": 0.71,
+   "SO2": 0.852,
+   "CO": 0.797,
+   "O3": 0.734,
+   "AQI": 0.726,
+   "n_cities": 26
+  },
+  {
+   "month": 8,
+   "PM2.5": 0.551,
+   "PM10": 0.606,
+   "NO2": 0.738,
+   "SO2": 0.865,
+   "CO": 0.964,
+   "O3": 0.672,
+   "AQI": 0.652,
+   "n_cities": 21
+  },
+  {
+   "month": 9,
+   "PM2.5": 0.648,
+   "PM10": 0.649,
+   "NO2": 0.941,
+   "SO2": 0.903,
+   "CO": 0.96,
+   "O3": 0.694,
+   "AQI": 0.71,
+   "n_cities": 23
+  },
+  {
+   "month": 10,
+   "PM2.5": 1.237,
+   "PM10": 1.03,
+   "NO2": 1.118,
+   "SO2": 0.994,
+   "CO": 1.078,
+   "O3": 1.001,
+   "AQI": 1.108,
+   "n_cities": 23
+  },
+  {
+   "month": 11,
+   "PM2.5": 1.715,
+   "PM10": 1.528,
+   "NO2": 1.275,
+   "SO2": 1.17,
+   "CO": 1.203,
+   "O3": 1.073,
+   "AQI": 1.429,
+   "n_cities": 23
+  },
+  {
+   "month": 12,
+   "PM2.5": 1.913,
+   "PM10": 1.406,
+   "NO2": 1.315,
+   "SO2": 1.139,
+   "CO": 1.209,
+   "O3": 1.001,
+   "AQI": 1.578,
+   "n_cities": 23
+  }
+ ]
+}
