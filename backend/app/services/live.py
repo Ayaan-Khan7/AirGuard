@@ -1,16 +1,18 @@
 """
 Live readings: WAQI first, OpenAQ as fallback (order set by LIVE_PROVIDERS),
-cached for LIVE_CACHE_SECONDS.
+cached for LIVE_CACHE_SECONDS. Also WAQI's own daily forecast for the coming days.
 
 Both providers return the LATEST readings, not the 24-h / 8-h averages CPCB
 uses, so the AQI computed from them is indicative only. Every response says so.
 """
 import logging
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from urllib.parse import quote
 
 import httpx
+
+import aqi
 
 from app.config import Settings
 from app.services.cache import TTLCache
@@ -33,6 +35,10 @@ class ProviderError(Exception):
 
 class NoProvidersConfigured(Exception):
     """No provider has an API key set."""
+
+
+class ForecastUnavailable(Exception):
+    """WAQI is switched off, failed, or has no forecast for this city."""
 
 
 class AllProvidersFailed(Exception):
@@ -67,6 +73,8 @@ class LiveService:
         self.settings = settings
         self.client = client
         self.cache = TTLCache(settings.live_cache_seconds)
+        # Raw WAQI feed per city: one WAQI call serves both /live and the forecast.
+        self.feed_cache = TTLCache(settings.live_cache_seconds)
         self.locations_cache = TTLCache(24 * 3600)     # OpenAQ station list changes rarely
 
     def enabled_providers(self) -> list[str]:
@@ -104,14 +112,22 @@ class LiveService:
                 raise ProviderError(f"data is {age.total_seconds() / 3600:.1f} h old")
 
     # ------------------------------------------------------------------ WAQI --
-    async def _waqi(self, city: str) -> LiveReading:
+    async def _waqi_feed(self, city: str) -> dict:
+        """WAQI's feed for a city (current readings + daily forecast), cached."""
+        cached = self.feed_cache.get(city)
+        if cached is not None:
+            return cached
         r = await self.client.get(WAQI_URL.format(city=quote(city.lower())),
                                   params={"token": self.settings.waqi_token})
         r.raise_for_status()
         body = r.json()
         if body.get("status") != "ok":
             raise ProviderError(f"WAQI status {body.get('status')!r}: {body.get('data')!r}")
-        data = body["data"]
+        self.feed_cache.set(city, body["data"])
+        return body["data"]
+
+    async def _waqi(self, city: str) -> LiveReading:
+        data = await self._waqi_feed(city)
         conc = {}
         for key, (unit, _) in EPA_BREAKPOINTS.items():
             v = data.get("iaqi", {}).get(key, {}).get("v")
@@ -132,6 +148,34 @@ class LiveService:
                      "Gases are converted from ppb/ppm at 25 °C, 1 atm."],
             provider_aqi={"value": data.get("aqi"), "scale": "US EPA", "dominant": data.get("dominentpol")},
         )
+
+    # ------------------------------------------------------- WAQI forecast --
+    async def forecast(self, city: str) -> tuple[dict, float]:
+        """WAQI's daily forecast from today on, turned into estimated CPCB AQI values.
+        Returns (forecast, seconds_until_cache_expires)."""
+        if not self.settings.waqi_token:
+            raise ForecastUnavailable("Forecasts need WAQI, which is not configured on this server (no WAQI_TOKEN).")
+        try:
+            data = await self._waqi_feed(city)
+        except (ProviderError, httpx.HTTPError, KeyError, TypeError, ValueError) as e:
+            log.warning("waqi forecast failed", extra={"city": city, "error": str(e)})
+            raise ForecastUnavailable(f"WAQI did not respond: {e}") from e
+        issued = _parse_time(data.get("time", {}).get("iso"))
+        days = forecast_days(data.get("forecast", {}).get("daily", {}),
+                             today=issued.date() if issued else datetime.now(timezone.utc).date())
+        if not days:
+            raise ForecastUnavailable(f"WAQI has no forecast for {city}.")
+        return {
+            "city": city, "provider": "waqi",
+            "station": data.get("city", {}).get("name", "unknown"),
+            "issued_at": issued,
+            "days": days,
+            "caveats": [
+                "WAQI's own forecast (PM2.5, PM10 and ozone only), not this project's model.",
+                "WAQI forecasts US EPA index values; they are converted back to concentrations and then to "
+                "the CPCB scale, so the AQI is an estimate.",
+            ],
+        }, self.feed_cache.remaining(city)
 
     # ---------------------------------------------------------------- OpenAQ --
     async def _openaq_locations(self, city: str) -> list[dict]:
@@ -193,3 +237,59 @@ class LiveService:
             concentration_source=f"Measured concentrations from OpenAQ, averaged over {len(stations)} station(s).",
             caveats=[COMMON_CAVEAT],
         )
+
+
+# WAQI forecast keys -> CPCB names (UV index is not an AQI pollutant).
+FORECAST_POLLUTANTS = {"pm25": "PM2.5", "pm10": "PM10", "o3": "O3"}
+MAX_FORECAST_DAYS = 6
+
+
+def _cpcb_conc(key: str, epa_index: float | None) -> float | None:
+    """A WAQI (US EPA) index value -> concentration in CPCB units."""
+    if epa_index is None:
+        return None
+    c = epa_index_to_concentration(key, float(epa_index))
+    return None if c is None else to_cpcb_units(key, c, EPA_BREAKPOINTS[key][0])
+
+
+def _estimated_aqi(conc: dict[str, float]) -> tuple[int, str] | None:
+    """Highest CPCB sub-index and its pollutant. Not an official AQI: CPCB needs 3+ pollutants,
+    and a forecast has at most PM2.5, PM10 and O3."""
+    subs = {p: aqi.sub_index(p, c) for p, c in conc.items() if c is not None}
+    subs = {p: v for p, v in subs.items() if v is not None}
+    if not subs or not any(p in subs for p in aqi.PM):     # needs a particle value to mean anything
+        return None
+    best = max(subs, key=lambda p: (aqi.round_half_up(subs[p]), -aqi.POLLUTANTS.index(p)))
+    return aqi.round_half_up(subs[best]), best
+
+
+def forecast_days(daily: dict, today: date) -> list[dict]:
+    """Group WAQI's per-pollutant daily lists by day, from `today` on.
+    Each day: estimated CPCB AQI from the daily averages, plus a low-high range from WAQI's min/max."""
+    by_day: dict[date, dict[str, dict]] = {}
+    for key, name in FORECAST_POLLUTANTS.items():
+        for item in daily.get(key) or []:
+            try:
+                d = date.fromisoformat(item["day"])
+            except (KeyError, TypeError, ValueError):
+                continue
+            if d >= today:
+                by_day.setdefault(d, {})[name] = item
+    days = []
+    for d in sorted(by_day)[:MAX_FORECAST_DAYS]:
+        items = by_day[d]
+        inverse = {v: k for k, v in FORECAST_POLLUTANTS.items()}
+        avg = {p: _cpcb_conc(inverse[p], it.get("avg")) for p, it in items.items()}
+        low = {p: _cpcb_conc(inverse[p], it.get("min")) for p, it in items.items()}
+        high = {p: _cpcb_conc(inverse[p], it.get("max")) for p, it in items.items()}
+        main = _estimated_aqi(avg)
+        if main is None:
+            continue
+        lo, hi = _estimated_aqi(low), _estimated_aqi(high)
+        days.append({
+            "date": d,
+            "aqi": main[0], "category": aqi.category(main[0]), "dominant": main[1],
+            "aqi_low": lo[0] if lo else None, "aqi_high": hi[0] if hi else None,
+            "concentrations": {p: round(c, 2) for p, c in avg.items() if c is not None},
+        })
+    return days

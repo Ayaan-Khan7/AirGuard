@@ -324,7 +324,7 @@
      "aqi"
     ],
     "summary": "CPCB AQI from pollutant concentrations",
-    "description": "Send AVERAGED concentrations: 24-h means, except CO and O3 (highest 8-h mean).\nUnits: \u00b5g/m\u00b3, CO in mg/m\u00b3. Fewer than 3 pollutants, or no PM2.5/PM10, is not an\nerror: the response says `valid: false` with the reason, as CPCB's own\ncalculator does.",
+    "description": "Send AVERAGED concentrations: 24-h means, except CO and O3 (highest 8-h mean).\nUnits: µg/m³, CO in mg/m³. Fewer than 3 pollutants, or no PM2.5/PM10, is not an\nerror: the response says `valid: false` with the reason, as CPCB's own\ncalculator does.",
     "operationId": "calculate_api_v1_aqi_calculate_post",
     "requestBody": {
      "content": {
@@ -406,6 +406,51 @@
        "application/json": {
         "schema": {
          "$ref": "#/components/schemas/ForecastResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/live/{city}/forecast": {
+   "get": {
+    "tags": [
+     "aqi"
+    ],
+    "summary": "WAQI's daily forecast for the coming days, as estimated CPCB AQI",
+    "description": "Real-time outlook from WAQI (PM2.5, PM10, O3), from today on. Shares WAQI's\ncached feed with /live, so it adds no extra WAQI call within the cache window.",
+    "operationId": "live_forecast_api_v1_live__city__forecast_get",
+    "parameters": [
+     {
+      "name": "city",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "City name, case-insensitive, e.g. 'delhi'",
+       "title": "City"
+      },
+      "description": "City name, case-insensitive, e.g. 'delhi'"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LiveForecastResponse"
         }
        }
       }
@@ -1104,6 +1149,128 @@
     ],
     "title": "HiddenRiskStats"
    },
+   "LiveForecastDay": {
+    "properties": {
+     "date": {
+      "type": "string",
+      "format": "date",
+      "title": "Date"
+     },
+     "aqi": {
+      "type": "integer",
+      "title": "Aqi",
+      "description": "Estimated CPCB AQI from the day's forecast averages"
+     },
+     "category": {
+      "type": "string",
+      "title": "Category"
+     },
+     "dominant": {
+      "type": "string",
+      "title": "Dominant"
+     },
+     "aqi_low": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Aqi Low",
+      "description": "Estimate from WAQI's daily minimum values"
+     },
+     "aqi_high": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Aqi High",
+      "description": "Estimate from WAQI's daily maximum values"
+     },
+     "concentrations": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "type": "object",
+      "title": "Concentrations",
+      "description": "Forecast daily averages, CPCB units"
+     }
+    },
+    "type": "object",
+    "required": [
+     "date",
+     "aqi",
+     "category",
+     "dominant",
+     "aqi_low",
+     "aqi_high",
+     "concentrations"
+    ],
+    "title": "LiveForecastDay"
+   },
+   "LiveForecastResponse": {
+    "properties": {
+     "city": {
+      "type": "string",
+      "title": "City"
+     },
+     "provider": {
+      "type": "string",
+      "title": "Provider"
+     },
+     "station": {
+      "type": "string",
+      "title": "Station"
+     },
+     "issued_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Issued At"
+     },
+     "cache_expires_in_seconds": {
+      "type": "integer",
+      "title": "Cache Expires In Seconds"
+     },
+     "days": {
+      "items": {
+       "$ref": "#/components/schemas/LiveForecastDay"
+      },
+      "type": "array",
+      "title": "Days"
+     },
+     "caveats": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Caveats"
+     }
+    },
+    "type": "object",
+    "required": [
+     "city",
+     "provider",
+     "station",
+     "issued_at",
+     "cache_expires_in_seconds",
+     "days",
+     "caveats"
+    ],
+    "title": "LiveForecastResponse"
+   },
    "LiveResponse": {
     "properties": {
      "city": {
@@ -1337,7 +1504,7 @@
        }
       ],
       "title": "Pm2.5",
-      "description": "24-h mean, \u00b5g/m\u00b3"
+      "description": "24-h mean, µg/m³"
      },
      "PM10": {
       "anyOf": [
@@ -1351,7 +1518,7 @@
        }
       ],
       "title": "Pm10",
-      "description": "24-h mean, \u00b5g/m\u00b3"
+      "description": "24-h mean, µg/m³"
      },
      "NO2": {
       "anyOf": [
@@ -1365,7 +1532,7 @@
        }
       ],
       "title": "No2",
-      "description": "24-h mean, \u00b5g/m\u00b3"
+      "description": "24-h mean, µg/m³"
      },
      "SO2": {
       "anyOf": [
@@ -1379,7 +1546,7 @@
        }
       ],
       "title": "So2",
-      "description": "24-h mean, \u00b5g/m\u00b3"
+      "description": "24-h mean, µg/m³"
      },
      "CO": {
       "anyOf": [
@@ -1393,7 +1560,7 @@
        }
       ],
       "title": "Co",
-      "description": "highest 8-h mean, mg/m\u00b3"
+      "description": "highest 8-h mean, mg/m³"
      },
      "O3": {
       "anyOf": [
@@ -1407,7 +1574,7 @@
        }
       ],
       "title": "O3",
-      "description": "highest 8-h mean, \u00b5g/m\u00b3"
+      "description": "highest 8-h mean, µg/m³"
      },
      "NH3": {
       "anyOf": [
@@ -1421,7 +1588,7 @@
        }
       ],
       "title": "Nh3",
-      "description": "24-h mean, \u00b5g/m\u00b3"
+      "description": "24-h mean, µg/m³"
      },
      "Pb": {
       "anyOf": [
@@ -1435,7 +1602,7 @@
        }
       ],
       "title": "Pb",
-      "description": "24-h mean, \u00b5g/m\u00b3"
+      "description": "24-h mean, µg/m³"
      }
     },
     "additionalProperties": false,

@@ -5,10 +5,10 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 
 from app.deps import city_name, live_rate_limit
 from app.schemas.aqi import AQIResult, PollutantInput
-from app.schemas.insights import ForecastResponse, LiveResponse
+from app.schemas.insights import ForecastResponse, LiveForecastResponse, LiveResponse
 from app.services.assess import assess
 from app.services.forecast import NotEnoughHistory
-from app.services.live import AllProvidersFailed, NoProvidersConfigured
+from app.services.live import AllProvidersFailed, ForecastUnavailable, NoProvidersConfigured
 
 router = APIRouter(tags=["aqi"])
 
@@ -40,6 +40,18 @@ def forecast(
         return service.forecast(city, origin)
     except NotEnoughHistory as e:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(e))
+
+
+@router.get("/live/{city}/forecast", response_model=LiveForecastResponse, dependencies=[Depends(live_rate_limit)],
+            summary="WAQI's daily forecast for the coming days, as estimated CPCB AQI")
+async def live_forecast(request: Request, city: str = Depends(city_name)):
+    """Real-time outlook from WAQI (PM2.5, PM10, O3), from today on. Shares WAQI's
+    cached feed with /live, so it adds no extra WAQI call within the cache window."""
+    try:
+        forecast, expires_in = await request.app.state.live.forecast(city)
+    except ForecastUnavailable as e:
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(e))
+    return forecast | {"cache_expires_in_seconds": int(expires_in)}
 
 
 @router.get("/live/{city}", response_model=LiveResponse, dependencies=[Depends(live_rate_limit)],

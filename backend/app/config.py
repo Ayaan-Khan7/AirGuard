@@ -33,7 +33,7 @@ class Settings(BaseSettings):
     http_timeout_seconds: float = Field(10, gt=0)
 
     # Rate limit for /live: N requests per window per client.
-    live_rate_limit_requests: int = Field(10, gt=0)
+    live_rate_limit_requests: int = Field(30, gt=0)
     live_rate_limit_window_seconds: int = Field(60, gt=0)
     # Only trust X-Forwarded-For when running behind a known proxy (e.g. Render).
     trust_proxy_headers: bool = False

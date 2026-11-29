@@ -183,6 +183,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/live/{city}/forecast": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * WAQI's daily forecast for the coming days, as estimated CPCB AQI
+         * @description Real-time outlook from WAQI (PM2.5, PM10, O3), from today on. Shares WAQI's
+         *     cached feed with /live, so it adds no extra WAQI call within the cache window.
+         */
+        get: operations["live_forecast_api_v1_live__city__forecast_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/live/{city}": {
         parameters: {
             query?: never;
@@ -442,6 +463,57 @@ export interface components {
             pct_of_ok_days: number | null;
             /** Small Sample */
             small_sample: boolean;
+        };
+        /** LiveForecastDay */
+        LiveForecastDay: {
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /**
+             * Aqi
+             * @description Estimated CPCB AQI from the day's forecast averages
+             */
+            aqi: number;
+            /** Category */
+            category: string;
+            /** Dominant */
+            dominant: string;
+            /**
+             * Aqi Low
+             * @description Estimate from WAQI's daily minimum values
+             */
+            aqi_low: number | null;
+            /**
+             * Aqi High
+             * @description Estimate from WAQI's daily maximum values
+             */
+            aqi_high: number | null;
+            /**
+             * Concentrations
+             * @description Forecast daily averages, CPCB units
+             */
+            concentrations: {
+                [key: string]: number;
+            };
+        };
+        /** LiveForecastResponse */
+        LiveForecastResponse: {
+            /** City */
+            city: string;
+            /** Provider */
+            provider: string;
+            /** Station */
+            station: string;
+            /** Issued At */
+            issued_at: string | null;
+            /** Cache Expires In Seconds */
+            cache_expires_in_seconds: number;
+            /** Days */
+            days: components["schemas"]["LiveForecastDay"][];
+            /** Caveats */
+            caveats: string[];
         };
         /** LiveResponse */
         LiveResponse: {
@@ -907,6 +979,38 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ForecastResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    live_forecast_api_v1_live__city__forecast_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description City name, case-insensitive, e.g. 'delhi' */
+                city: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LiveForecastResponse"];
                 };
             };
             /** @description Validation Error */

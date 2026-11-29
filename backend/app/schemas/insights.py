@@ -3,7 +3,7 @@ from datetime import date, datetime
 from enum import Enum
 from typing import Any
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app.schemas.aqi import AQIResult
 from app.schemas.cities import HiddenRiskStats
@@ -102,6 +102,26 @@ class LiveResponse(BaseModel):
     concentration_source: str
     provider_aqi: dict[str, Any] | None
     cpcb: AQIResult
+    caveats: list[str]
+
+
+class LiveForecastDay(BaseModel):
+    date: date
+    aqi: int = Field(description="Estimated CPCB AQI from the day's forecast averages")
+    category: str
+    dominant: str
+    aqi_low: int | None = Field(description="Estimate from WAQI's daily minimum values")
+    aqi_high: int | None = Field(description="Estimate from WAQI's daily maximum values")
+    concentrations: dict[str, float] = Field(description="Forecast daily averages, CPCB units")
+
+
+class LiveForecastResponse(BaseModel):
+    city: str
+    provider: str
+    station: str
+    issued_at: datetime | None
+    cache_expires_in_seconds: int
+    days: list[LiveForecastDay]
     caveats: list[str]
 
 
