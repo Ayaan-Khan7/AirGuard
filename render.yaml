@@ -20,9 +20,10 @@ services:
         sync: false
       - key: OPENAQ_API_KEY
         sync: false
-      # OpenAQ first: it reports measured concentrations; WAQI values are converted from US AQI.
+      # WAQI first (it also provides the forecast); OpenAQ is the backup when WAQI
+      # fails or its station data is too old.
       - key: LIVE_PROVIDERS
-        value: openaq,waqi
+        value: waqi,openaq
       # Behind Render's proxy, the visitor's IP arrives in X-Forwarded-For.
       - key: TRUST_PROXY_HEADERS
         value: "true"

@@ -43,7 +43,9 @@ City names are case-insensitive. Errors: 404 unknown city, 422 invalid input,
   24-h means (8-h for CO/O3).
 * **WAQI gives US EPA index values, not concentrations.** The API converts them back with the
   US EPA table (40 CFR 58 App. G) before applying the CPCB method, so the result is an estimate.
-  OpenAQ gives real concentrations. Change priority with `LIVE_PROVIDERS=openaq,waqi`.
-* **Forecasts use the historical dataset** (ends 2020-07-01), not today's data.
+  OpenAQ gives real concentrations. The deployed order is `LIVE_PROVIDERS=waqi,openaq`: WAQI first,
+  OpenAQ as the backup.
+* **`/forecast/{city}` uses the historical dataset** (ends 2020-07-01), not today's data. The live
+  outlook for the coming days is `/live/{city}/forecast`, from WAQI only.
   Persistence is the main forecast because the model did not beat it (Part 5).
 * Cache and rate limit live **in memory, per process**: fine for one Render instance.
