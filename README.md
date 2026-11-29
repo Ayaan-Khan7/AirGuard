@@ -3,10 +3,12 @@
 India's Air Quality Index reports only the **single worst pollutant**. On days when
 several pollutants are high together, the headline category can understate the real
 exposure. This project measures how often that happens in 5½ years of CPCB data
-(26 cities), and ships a web app with live city AQI, a next-day forecast and an AQI calculator.
+(26 cities), and ships a web app with a city explorer, hidden-risk analysis, a next-day forecast and an AQI calculator.
 
-**Live demo:** _not deployed yet_ (see [DEPLOY.md](DEPLOY.md)) · **API docs:** `<backend-url>/docs`
+**Live app:** [air-gaurd-hazel.vercel.app](https://air-gaurd-hazel.vercel.app) · **API docs:** [aqi-insight-api.onrender.com/docs](https://aqi-insight-api.onrender.com/docs)
 (locally: http://127.0.0.1:8000/docs)
+
+> The backend runs on Render's free plan and sleeps after 15 minutes idle, so the first visit can take about a minute to load data.
 
 ## Key findings
 
@@ -51,7 +53,6 @@ flowchart LR
     end
     P --> API
     J --> API
-    W["WAQI / OpenAQ<br/>live readings"] -->|cached 30 min| API
     subgraph Vercel
         UI["React + TypeScript<br/>React Query, Recharts"]
     end
@@ -62,7 +63,7 @@ flowchart LR
 ```
 
 The backend **never recomputes analysis results**. It loads the analysis outputs once at startup and
-reuses the same `aqi.py` for the calculator and live readings, so the app and the report can't disagree.
+reuses the same `aqi.py` for the calculator, so the app and the report can't disagree.
 
 ## How it works
 
@@ -96,14 +97,14 @@ python analysis/src/cleaning.py; python analysis/src/daily_aqi.py
 python analysis/src/eda.py; python analysis/src/hidden_risk.py; python analysis/src/models.py
 
 # 3. Backend (processed data and model are committed, so step 2 is optional)
-cd backend; copy .env.example .env      # add API keys for live data (optional)
+cd backend; copy .env.example .env
 uvicorn app.main:app --reload           # http://127.0.0.1:8000/docs
 
 # 4. Frontend (second terminal)
 cd frontend; npm install; copy .env.example .env.local
 npm run dev                             # http://localhost:5173
 
-# Tests: 183 analysis + 33 backend + 22 frontend
+# Tests: 183 analysis + 33 backend + 21 frontend
 python -m pytest analysis/tests -q; cd backend; python -m pytest -q; cd ..\frontend; npm test
 ```
 Deployment (Docker on Render, Vercel, CI): [DEPLOY.md](DEPLOY.md).
@@ -117,7 +118,7 @@ Deployment (Docker on Render, Vercel, CI): [DEPLOY.md](DEPLOY.md).
 | `GET /api/v1/hidden-risk` · `/hidden-risk/matrix` | hidden-risk statistics, city × season matrix |
 | `GET /api/v1/events/lockdown` · `/events/diwali` | event analyses |
 | `GET /api/v1/forecast/{city}` | next-day forecast (persistence + model + SHAP drivers) |
-| `GET /api/v1/live/{city}` | current reading, CPCB AQI recomputed (cached, rate-limited) |
+| `GET /api/v1/live/{city}` | current reading via WAQI/OpenAQ (needs API keys; off in the deployed app and not used by the web app) |
 | `POST /api/v1/aqi/calculate` | AQI, category, sub-indices and hidden-risk flag for given concentrations |
 
 Full interactive docs: `/docs` (Swagger UI) on the running backend.
@@ -141,20 +142,17 @@ For hourly data, use `aqi.daily_inputs_from_hourly(...)` first.
   flagged is 17.1% (ignoring CO) to 40.0% (counting PM2.5 and PM10 separately); thresholds 70–101 give
   5.4–51.4%. The *pattern* (which cities, seasons, pairs) is stable; the exact level isn't.
 * **CO is the least reliable sensor** (zeros, a copied column), and it's involved in 59.5% of hidden-risk days.
-* **Historical data ends 2020-07-01.** Forecasts are for dates in the dataset; live readings aren't stored,
-  so there's no live forecast.
+* **Historical data ends 2020-07-01.** Forecasts are for dates in the dataset, not for today.
 * **No weather data.** The lockdown and Diwali comparisons are associations, not causal effects, and the
   forecast has no weather inputs.
-* **City averages, not personal exposure.** Live values are provisional: the latest readings, not CPCB's
-  24-hour averages. WAQI values are converted back from the US EPA scale.
+* **City averages, not personal exposure.** Values average a city's monitoring stations; personal exposure can differ a lot.
 * **Free hosting:** the backend sleeps after 15 minutes idle, and the first request can take about a minute.
 
 ## Future work
 
 * Add weather forecasts (wind, rain, mixing height) as features, the most likely way to beat persistence.
-* Store live readings daily, to forecast from today's data instead of 2020.
+* Add current readings (e.g. WAQI or OpenAQ) and store them daily, to forecast from today's data instead of 2020.
 * Extend the data past 2020 with station-level data from CPCB's CCR portal.
-* Show WAQI's per-station attributions, and add one endpoint for all cities (fewer requests).
 * Shared cache and rate limiter (e.g. Redis) if the backend ever runs on more than one instance.
 
 ## Credits
@@ -163,8 +161,6 @@ For hourly data, use `aqi.daily_inputs_from_hourly(...)` first.
   by rohanrao on Kaggle, compiled from CPCB data, CC0-1.0.
 * **Method:** Central Pollution Control Board, *National Air Quality Index* (CUPS/82/2014-15) and the
   CPCB AQI calculator. Category colours and health statements are from CPCB.
-* **Live data:** [World Air Quality Index Project](https://waqi.info) and the original monitoring agencies;
-  [OpenAQ](https://openaq.org).
 * **Libraries:** pandas, scikit-learn, XGBoost, SHAP, FastAPI, Pydantic, React, TanStack Query, Recharts, Tailwind CSS, Vite.
 
 ## Repository layout
