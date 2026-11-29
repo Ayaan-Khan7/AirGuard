@@ -46,4 +46,17 @@ describe('Live', () => {
     renderLive()
     await waitFor(() => expect(screen.getAllByText(/not switched on/).length).toBe(6))
   })
+
+  it('says the station data is out of date when every provider only had old readings', async () => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {
+      const stale = String(url).includes('Bengaluru')
+      return stale
+        ? new Response(JSON.stringify({ detail: { message: 'All live data providers failed.', errors: ['waqi: data is 77.3 h old'] } }), { status: 502 })
+        : new Response(JSON.stringify({ detail: { message: 'All live data providers failed.', errors: ['waqi: timeout'] } }), { status: 502 })
+    })
+    renderLive()
+    // 502 is retried once (about 1 s later), so allow longer than the default 1 s.
+    await waitFor(() => expect(screen.getByText(/last reported about 3 days ago/)).toBeTruthy(), { timeout: 4000 })
+    expect(screen.getAllByText(/did not respond/).length).toBe(5)   // other failures keep the generic text
+  })
 })
