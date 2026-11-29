@@ -3,7 +3,12 @@ import { Link } from 'react-router'
 import { useHealth, useHiddenRisk } from '../api/hooks'
 import { CATEGORIES } from '../lib/aqi'
 
-const FEATURES: { to: string; title: string; text: string; icon: ReactNode }[] = [
+const FEATURES: { to: string; title: string; text: string; icon: ReactNode; wide?: boolean }[] = [
+  {
+    to: '/live', title: 'Live AQI', wide: true,
+    text: 'Current readings for six major cities, with the AQI recomputed by the official CPCB method.',
+    icon: <path d="M3 12h4l3-8 4 16 3-8h4" />,
+  },
   {
     to: '/explore', title: 'City Explorer',
     text: 'Five years of daily AQI and pollutant history for 26 cities, and which pollutant usually sets the index.',
@@ -44,11 +49,11 @@ export function Home() {
         <Stats />
         <section className="mt-16">
           <h2 className="text-2xl font-extrabold text-ink-900 sm:text-3xl">Explore the data</h2>
-          <p className="mt-2 max-w-2xl text-slate-600">Six ways into five years of India's air quality records.</p>
+          <p className="mt-2 max-w-2xl text-slate-600">Live readings, plus six ways into five years of India's air quality records.</p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((f) => (
               <Link key={f.to} to={f.to}
-                className="group relative rounded-2xl border border-slate-200/80 bg-white p-6 shadow-[0_1px_2px_rgb(15_23_42/0.04)] transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-[0_12px_32px_-12px_rgb(13_102_97/0.25)]">
+                className={`group relative rounded-2xl border border-slate-200/80 bg-white p-6 shadow-[0_1px_2px_rgb(15_23_42/0.04)] transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-[0_12px_32px_-12px_rgb(13_102_97/0.25)] ${f.wide ? 'sm:col-span-2 lg:col-span-3' : ''}`}>
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700 ring-1 ring-brand-100 transition group-hover:bg-brand-700 group-hover:text-white">
                   <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>{f.icon}</svg>
                 </span>

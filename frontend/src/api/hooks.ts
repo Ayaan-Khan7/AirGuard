@@ -47,4 +47,15 @@ export const useDiwali = () => useQuery({ queryKey: ['diwali'], queryFn: api.diw
 export const useForecast = (city: string, date?: string) =>
   useQuery({ queryKey: ['forecast', city, date], queryFn: () => api.forecast(city, date), enabled: Boolean(city) })
 
+/** Live data: the backend caches for 15-30 min, so we don't ask more often than 15 min. */
+export const useLive = (city: string) =>
+  useQuery({
+    queryKey: ['live', city],
+    queryFn: () => api.live(city),
+    staleTime: 15 * 60 * 1000,
+    refetchInterval: 15 * 60 * 1000,
+    // 429 (rate limit) and 503 (not configured) must not be retried automatically.
+    retry: (failures, error) => failures < 1 && !(error instanceof ApiError && [404, 429, 503].includes(error.status)),
+  })
+
 export const useCalculate = () => useMutation({ mutationFn: api.calculate })

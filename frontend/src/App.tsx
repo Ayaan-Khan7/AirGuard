@@ -13,6 +13,7 @@ const HiddenRisk = lazy(() => import('./pages/HiddenRisk').then((m) => ({ defaul
 const Events = lazy(() => import('./pages/Events').then((m) => ({ default: m.Events })))
 const Forecast = lazy(() => import('./pages/Forecast').then((m) => ({ default: m.Forecast })))
 const Calculator = lazy(() => import('./pages/Calculator').then((m) => ({ default: m.Calculator })))
+const Live = lazy(() => import('./pages/Live').then((m) => ({ default: m.Live })))
 const About = lazy(() => import('./pages/About').then((m) => ({ default: m.About })))
 
 export default function App() {
@@ -24,6 +25,7 @@ export default function App() {
         <Routes>
             <Route element={<Layout />}>
               <Route index element={<Home />} />
+              <Route path="live" element={<Live />} />
               <Route path="explore" element={<CityExplorer />} />
               <Route path="hidden-risk" element={<HiddenRisk />} />
               <Route path="events" element={<Events />} />

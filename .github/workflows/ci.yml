@@ -23,7 +23,12 @@ jobs:
           cache-dependency-path: backend/requirements*.txt
       - name: Install dependencies
         run: pip install -r backend/requirements-dev.txt ./analysis
-      - name: Run tests
+      # The analysis tests cover the CPCB AQI maths, cleaning, hidden risk and
+      # forecast features that the backend serves. The backend's requirements
+      # already include everything they need.
+      - name: Run analysis tests
+        run: python -m pytest analysis/tests -q
+      - name: Run backend tests
         working-directory: backend
         run: python -m pytest -q
 

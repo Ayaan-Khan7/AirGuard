@@ -3,7 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { Loading, WakeUpBanner } from './ui'
 
 const LINKS = [
-  ['/', 'Overview'], ['/explore', 'City Explorer'], ['/hidden-risk', 'Hidden Risk'], ['/events', 'Events'],
+  ['/', 'Overview'], ['/live', 'Live AQI'], ['/explore', 'City Explorer'], ['/hidden-risk', 'Hidden Risk'], ['/events', 'Events'],
   ['/forecast', 'Forecast'], ['/calculator', 'Calculator'], ['/about', 'About'],
 ] as const
 
@@ -61,7 +61,7 @@ export function Layout() {
             <span className="font-display font-semibold text-white">AQI Insight</span>
           </div>
           <p className="max-w-xl md:text-right">
-            Historical data: CPCB via Kaggle (2015–2020). AQI computed with the CPCB National AQI method. Not medical advice.
+            Historical data: CPCB via Kaggle (2015–2020). Live data: WAQI (waqi.info) and OpenAQ. AQI computed with the CPCB National AQI method. Not medical advice.
           </p>
         </div>
       </footer>

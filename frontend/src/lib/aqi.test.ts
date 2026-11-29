@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { CATEGORIES, categoryOf, cityLabel } from './aqi'
+import { CATEGORIES, categoryOf, cityLabel, timeAgo } from './aqi'
 
 describe('categoryOf', () => {
   it.each([
@@ -26,5 +26,12 @@ describe('helpers', () => {
   it('shows Bangalore next to Bengaluru', () => {
     expect(cityLabel('Bengaluru')).toBe('Bengaluru (Bangalore)')
     expect(cityLabel('Delhi')).toBe('Delhi')
+  })
+
+  it('formats relative times', () => {
+    const now = Date.parse('2026-01-01T12:00:00Z')
+    expect(timeAgo('2026-01-01T11:30:00Z', now)).toBe('30 min ago')
+    expect(timeAgo('2026-01-01T09:00:00Z', now)).toBe('3 h ago')
+    expect(timeAgo(null, now)).toBe('unknown')
   })
 })

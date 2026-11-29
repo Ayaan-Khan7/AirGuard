@@ -40,6 +40,7 @@ export function About() {
             <li>The AQI was recomputed with the CPCB method from cleaned <strong>hourly</strong> data, so CO and O₃ use real 8-hour averages.</li>
             <li><strong>Hidden-risk day:</strong> category Satisfactory or Moderate, but 2+ pollutant groups at ≥ 80% of their standard (PM2.5 and PM10 counted once).</li>
             <li>Forecasts were tested with time-based validation against the rule "tomorrow = today", which no model beat.</li>
+            <li>Live AQI is recomputed from the latest readings of WAQI (US EPA values converted back to concentrations) or OpenAQ.</li>
           </ul>
         </Card>
 
@@ -49,6 +50,7 @@ export function About() {
             <li>The hidden-risk threshold (80%) and any composite score weights are assumptions; results are reported as ranges.</li>
             <li>City values average monitoring stations; personal exposure can differ a lot.</li>
             <li>Historical data ends in July 2020 and includes the COVID-19 lockdown.</li>
+            <li>Live values are provisional: latest readings, not official 24-hour averages.</li>
             <li>Event comparisons (lockdown, Diwali) do not control for weather.</li>
           </ul>
         </Card>
@@ -57,6 +59,8 @@ export function About() {
           <ul className="list-disc space-y-1 pl-5 text-slate-700">
             <li>Historical data: "Air Quality Data in India (2015–2020)" on Kaggle (CC0), compiled from the Central Pollution Control Board (CPCB).</li>
             <li>AQI method, breakpoints and health statements: CPCB National Air Quality Index report (2014) and CPCB AQI calculator.</li>
+            <li>Live data: World Air Quality Index Project (waqi.info) and its originating monitoring agencies; OpenAQ (openaq.org).</li>
+            <li>US EPA AQI breakpoints for converting WAQI values: 40 CFR Part 58, Appendix G.</li>
           </ul>
           {health.data && (
             <p className="mt-3 text-sm text-slate-500">

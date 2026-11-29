@@ -11,6 +11,7 @@ that happens, using 5½ years of CPCB data from 26 Indian cities.
 
 ## What's in the app
 
+* **Live AQI:** current readings for six major cities, with the AQI recomputed by the CPCB method.
 * **City Explorer:** daily AQI and pollutant history for each city (2015–2020).
 * **Hidden Risk:** how often "Satisfactory" or "Moderate" days had 2+ pollutants near their limits.
 * **Events:** what happened to the air during the 2020 COVID-19 lockdown and on Diwali.
@@ -65,7 +66,8 @@ Deployment steps: [DEPLOY.md](DEPLOY.md).
 ## Limitations
 
 * Not a health model and not medical advice.
-* The data ends in July 2020, so forecasts are for past dates, not today.
+* The historical data ends in July 2020, so forecasts are for past dates, not today.
+* Live AQI is provisional: it uses the latest readings, not official 24-hour (8-hour for CO and O₃) averages.
 * The 80% "near the limit" threshold is a choice; the exact percentages change with it.
 * No weather data, so the lockdown and Diwali results are associations, not proof.
 
@@ -73,4 +75,5 @@ Deployment steps: [DEPLOY.md](DEPLOY.md).
 
 * **Data:** [Air Quality Data in India (2015–2020)](https://www.kaggle.com/datasets/rohanrao/air-quality-data-in-india)
   on Kaggle (CC0), compiled from Central Pollution Control Board (CPCB) data.
+* **Live data:** [World Air Quality Index Project](https://waqi.info) and [OpenAQ](https://openaq.org).
 * **AQI method, colours and health statements:** CPCB National Air Quality Index report.

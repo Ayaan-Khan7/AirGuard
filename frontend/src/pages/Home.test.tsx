@@ -24,7 +24,7 @@ describe('Home', () => {
       new Response(JSON.stringify(String(url).endsWith('/health') ? health : hiddenRisk), { status: 200 }))
     renderHome()
     expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/hides the risk/)
-    for (const name of ['City Explorer', 'Hidden Risk', 'Natural Experiments', 'Next-day Forecast', 'AQI Calculator']) {
+    for (const name of ['Live AQI', 'City Explorer', 'Hidden Risk', 'Natural Experiments', 'Next-day Forecast', 'AQI Calculator']) {
       expect(screen.getByRole('heading', { name })).toBeTruthy()
     }
     await waitFor(() => expect(screen.getByText('26')).toBeTruthy())
