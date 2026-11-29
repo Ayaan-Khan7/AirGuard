@@ -33,7 +33,7 @@ export function Calculator() {
 
   return (
     <>
-      <PageHeader title="AQI calculator"
+      <PageHeader eyebrow="Tool" title="AQI calculator"
         intro="Enter averaged concentrations to get the CPCB AQI. Leave a pollutant empty if you don't have it. A valid AQI needs at least 3 pollutants, including PM2.5 or PM10." />
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
@@ -50,7 +50,7 @@ export function Calculator() {
                     <input id={id} type="number" inputMode="decimal" min={0} step="any" value={values[f] ?? ''}
                       onChange={(e) => setValues({ ...values, [f]: e.target.value })}
                       aria-invalid={Boolean(fieldErrors[f])} aria-describedby={`${id}-hint`}
-                      className={`mt-1 w-full rounded-md border px-3 py-2 text-base ${fieldErrors[f] ? 'border-red-500' : 'border-slate-300'}`} />
+                      className={`mt-1.5 w-full ${fieldErrors[f] ? '!border-red-500' : ''}`} />
                     <p id={`${id}-hint`} className={`mt-0.5 text-xs ${fieldErrors[f] ? 'text-red-700' : 'text-slate-500'}`}>
                       {fieldErrors[f] ?? info.averaging}
                     </p>
@@ -60,15 +60,15 @@ export function Calculator() {
             </div>
             <div className="mt-5 flex flex-wrap gap-2">
               <button type="submit" disabled={calc.isPending}
-                className="rounded-md bg-sky-700 px-4 py-2 font-medium text-white hover:bg-sky-800 disabled:opacity-60">
+                className="rounded-full bg-brand-700 px-5 py-2.5 font-semibold text-white shadow-sm transition hover:bg-brand-800 disabled:opacity-60">
                 {calc.isPending ? 'Calculating…' : 'Calculate AQI'}
               </button>
               <button type="button" onClick={() => { setValues(EXAMPLE); calc.reset() }}
-                className="rounded-md border border-slate-300 px-4 py-2 font-medium text-slate-700 hover:bg-slate-50">
+                className="rounded-full border border-slate-200 bg-white px-5 py-2.5 font-semibold text-slate-700 transition hover:bg-slate-50">
                 Fill CPCB example
               </button>
               <button type="button" onClick={() => { setValues({}); calc.reset() }}
-                className="rounded-md px-4 py-2 font-medium text-slate-600 hover:bg-slate-50">Clear</button>
+                className="rounded-full px-5 py-2.5 font-semibold text-slate-500 transition hover:bg-slate-100">Clear</button>
             </div>
           </form>
         </Card>
@@ -97,13 +97,13 @@ function Result({ result }: { result: NonNullable<ReturnType<typeof useCalculate
   return (
     <Card>
       <div className="flex flex-wrap items-end gap-3">
-        <span className="text-6xl font-bold tabular-nums">{result.aqi}</span>
+        <span className="font-display text-6xl font-extrabold tabular-nums">{result.aqi}</span>
         <span className="pb-2"><CategoryBadge category={result.category} /></span>
       </div>
       <p className="mt-2 text-slate-700">Set by <strong>{POLLUTANT_INFO[result.dominant ?? '']?.label ?? result.dominant}</strong>, the highest sub-index.</p>
       <p className="mt-1 text-sm text-slate-600">{cat.advice}.</p>
       {result.hidden_risk.flag ? (
-        <p className="mt-4 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950">
+        <p className="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950">
           <strong>⚠ Hidden risk:</strong> {result.hidden_risk.groups_near_limit.join(' and ')} are both at 80% or more of
           their national standard. The AQI number only shows the worst one.
         </p>

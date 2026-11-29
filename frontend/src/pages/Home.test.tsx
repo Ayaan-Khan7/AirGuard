@@ -13,37 +13,29 @@ function renderHome() {
   )
 }
 
-const live = (city: string) => ({
-  city, provider: 'openaq', stations: [`${city} station`], measured_at: new Date(Date.now() - 20 * 60_000).toISOString(),
-  fetched_at: new Date().toISOString(), cached: false, cache_expires_in_seconds: 1800,
-  concentrations: { 'PM2.5': 85 }, concentration_source: 'test', provider_aqi: null, caveats: [],
-  cpcb: { aqi: 183, category: 'Moderate', dominant: 'PM2.5', valid: true, reason: null, sub_indices: [],
-    hidden_risk: { flag: true, n_groups_near_limit: 2, n_groups_above_limit: 1, groups_near_limit: ['PM', 'O3'], definition: '' } },
-})
+const health = { status: 'ok', version: '1.0.0', cities: 26, data_rows: 29531, data_last_date: '2020-07-01', model: {} }
+const hiddenRisk = { stats: { pct_of_ok_days: 23.4, n_ok_days: 1000, n_hidden: 234 }, top_combinations: [] }
 
 afterEach(() => { cleanup(); vi.restoreAllMocks() })
 
 describe('Home', () => {
-  it('shows Bengaluru first, the provisional note, AQI with a text label and last-updated time', async () => {
-    vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {
-      const city = decodeURIComponent(String(url).split('/live/')[1])
-      return new Response(JSON.stringify(live(city)), { status: 200 })
-    })
+  it('shows the headline, links to every section and key figures from the API', async () => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) =>
+      new Response(JSON.stringify(String(url).endsWith('/health') ? health : hiddenRisk), { status: 200 }))
     renderHome()
-    const headings = screen.getAllByRole('heading', { level: 2 })
-    expect(headings[0].textContent).toBe('Bengaluru (Bangalore)')
-    expect(screen.getByText(/Live data is provisional/)).toBeTruthy()
-    await waitFor(() => expect(screen.getAllByText('183').length).toBe(6))
-    expect(screen.getAllByText('Moderate').length).toBe(6)        // category as text, not only colour
-    expect(screen.getAllByText(/20 min ago/).length).toBe(6)
-    expect(screen.getAllByText(/Hidden risk/).length).toBe(6)
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/hides the risk/)
+    for (const name of ['City Explorer', 'Hidden Risk', 'Natural Experiments', 'Next-day Forecast', 'AQI Calculator']) {
+      expect(screen.getByRole('heading', { name })).toBeTruthy()
+    }
+    await waitFor(() => expect(screen.getByText('26')).toBeTruthy())
+    expect(screen.getByText('29,531')).toBeTruthy()
+    expect(screen.getByText('23.4%')).toBeTruthy()
   })
 
-  it('explains a 503 instead of showing a generic error', async () => {
-    // A Response body can only be read once, so each call needs its own Response.
-    vi.spyOn(globalThis, 'fetch').mockImplementation(async () =>
-      new Response(JSON.stringify({ detail: 'Live data is not configured' }), { status: 503 }))
+  it('still renders and offers a retry when the API is down', async () => {
+    vi.spyOn(globalThis, 'fetch').mockRejectedValue(new TypeError('Failed to fetch'))
     renderHome()
-    await waitFor(() => expect(screen.getAllByText(/not switched on/).length).toBe(6))
+    expect(screen.getByRole('heading', { level: 1 })).toBeTruthy()
+    await waitFor(() => expect(screen.getByText(/could not load/)).toBeTruthy())
   })
 })

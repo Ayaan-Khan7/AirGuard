@@ -9,12 +9,12 @@ type DiwaliRow = { pollutant: string; median_ratio: number | null; median_ratio_
 type CurvePoint = { pollutant: string; offset: number; median_relative: number }
 type PlaceboRow = { pollutant: string; median_ratio_day_after: number }
 
-const LINE_COLORS: Record<string, string> = { 'PM2.5': '#257de0', PM10: '#f47230', SO2: '#c27c00', NO2: '#00896e' }
+const LINE_COLORS: Record<string, string> = { 'PM2.5': '#0d9488', PM10: '#f47230', SO2: '#c27c00', NO2: '#00896e' }
 
 export function Events() {
   return (
     <>
-      <PageHeader title="Natural experiments"
+      <PageHeader eyebrow="Case studies" title="Natural experiments"
         intro="Two moments when human activity changed sharply: what happened to the air? Comparisons are against fair baselines, but weather is not controlled, so these are associations, not proof." />
       <div className="space-y-6">
         <Lockdown />
@@ -37,14 +37,14 @@ function Lockdown() {
               <div className="h-72" role="img" aria-label="Bar chart of raw and adjusted changes during the lockdown">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={rows} margin={{ top: 10, right: 10, left: 0, bottom: 5 }}>
-                    <CartesianGrid stroke="#eceef1" vertical={false} />
+                    <CartesianGrid stroke="#eef1f4" vertical={false} />
                     <XAxis dataKey="name" tick={{ fontSize: 12 }} />
                     <YAxis unit="%" tick={{ fontSize: 11 }} label={{ value: '% change', angle: -90, position: 'insideLeft', fontSize: 11 }} />
                     <ReferenceLine y={0} stroke="#1f2328" />
                     <Tooltip formatter={(v) => `${v}%`} />
                     <Legend formatter={(v) => <LegendText>{String(v)}</LegendText>} />
                     <Bar dataKey="median_raw_change_pct" name="Raw change" fill="#9ca3af" isAnimationActive={false} />
-                    <Bar dataKey="median_adjusted_change_pct" name="Adjusted for pre-lockdown difference" fill="#257de0" isAnimationActive={false} />
+                    <Bar dataKey="median_adjusted_change_pct" name="Adjusted for pre-lockdown difference" fill="#0d9488" isAnimationActive={false} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -84,8 +84,8 @@ function Diwali() {
               <div className="h-72" role="img" aria-label="Line chart of pollution around Diwali relative to normal">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={curve} margin={{ top: 10, right: 10, left: 0, bottom: 20 }}>
-                    <CartesianGrid stroke="#eceef1" vertical={false} />
-                    <ReferenceArea x1={-3} x2={3} fill="#e0efff" fillOpacity={0.6} label={{ value: 'Diwali week', fontSize: 11, position: 'insideTop' }} />
+                    <CartesianGrid stroke="#eef1f4" vertical={false} />
+                    <ReferenceArea x1={-3} x2={3} fill="#ccfbf1" fillOpacity={0.6} label={{ value: 'Diwali week', fontSize: 11, position: 'insideTop' }} />
                     <ReferenceLine y={1} stroke="#6b7280" strokeDasharray="4 4" />
                     <XAxis dataKey="offset" type="number" domain={[-17, 17]} ticks={[-14, -7, 0, 7, 14]} tick={{ fontSize: 11 }}
                       label={{ value: 'days from Diwali (0 = Diwali)', position: 'insideBottom', offset: -12, fontSize: 11 }} />

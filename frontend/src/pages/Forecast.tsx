@@ -26,16 +26,16 @@ export function Forecast() {
 
   return (
     <>
-      <PageHeader title="Next-day forecast"
+      <PageHeader eyebrow="Prediction" title="Next-day forecast"
         intro={<>Tomorrow's AQI from today's data. <strong>Honest result:</strong> in testing, no model beat the simple
           rule "tomorrow = today", so that rule is the main forecast. The model's number is shown for comparison.</>} />
       <Card className="mb-6">
         <div className="grid gap-4 sm:grid-cols-2">
           <CitySelect value={city} onChange={setCity} />
-          <label className="flex flex-col gap-1 text-sm font-medium text-slate-700">
+          <label className="flex flex-col gap-1.5 text-sm font-medium text-slate-700">
             Forecast made on (optional)
             <input type="date" value={date} min="2015-01-07" max="2020-07-01" onChange={(e) => setDate(e.target.value)}
-              className="rounded-md border border-slate-300 px-3 py-2 text-base" />
+              />
             <span className="font-normal text-slate-500">Empty = the latest day in the dataset (data ends July 2020).</span>
           </label>
         </div>
@@ -49,7 +49,7 @@ export function Forecast() {
               <Card title={`${cityLabel(f.city)} on ${f.target_date}`} subtitle={`Forecast made at the end of ${f.origin_date}`}>
                 <p className="text-sm text-slate-600">Main forecast ({f.forecast.method})</p>
                 <div className="mt-1 flex items-end gap-3">
-                  <span className="text-5xl font-bold tabular-nums">{f.forecast.aqi}</span>
+                  <span className="font-display text-5xl font-extrabold tabular-nums">{f.forecast.aqi}</span>
                   <span className="pb-1"><CategoryBadge category={f.forecast.category} /></span>
                 </div>
                 <p className="mt-4 text-sm text-slate-600">Model ({f.model.algorithm})</p>
@@ -73,7 +73,7 @@ export function Forecast() {
                       <ReferenceLine x={0} stroke="#1f2328" />
                       <Tooltip formatter={(v) => [`${Number(v) > 0 ? '+' : ''}${v} AQI points`, 'Effect']} />
                       <Bar dataKey="shap" isAnimationActive={false}>
-                        {drivers.map((d) => <Cell key={d.feature} fill={d.shap > 0 ? '#c62828' : '#1757ac'} />)}
+                        {drivers.map((d) => <Cell key={d.feature} fill={d.shap > 0 ? '#c62828' : '#0d6661'} />)}
                       </Bar>
                     </BarChart>
                   </ResponsiveContainer>

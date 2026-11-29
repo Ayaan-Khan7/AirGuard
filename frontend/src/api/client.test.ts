@@ -28,10 +28,10 @@ describe('api client', () => {
   })
 
   it('keeps the status code for other errors', async () => {
-    reply(503, { detail: 'Live data is not configured on this server.' })
-    const err = await api.live('Delhi').catch((e) => e)
-    expect(err.status).toBe(503)
-    expect(err.message).toContain('not configured')
+    reply(404, { detail: 'City not found.' })
+    const err = await api.summary('Atlantis').catch((e) => e)
+    expect(err.status).toBe(404)
+    expect(err.message).toContain('not found')
   })
 
   it('reports network failures without crashing', async () => {

@@ -30,28 +30,28 @@ export function CityExplorer() {
 
   return (
     <>
-      <PageHeader title="City Explorer" intro="Daily history (2015–2020) of the AQI and each pollutant, and which pollutant usually sets the AQI." />
+      <PageHeader eyebrow="History" title="City Explorer" intro="Daily history (2015–2020) of the AQI and each pollutant, and which pollutant usually sets the AQI." />
       <Card className="mb-6">
         <div className="grid gap-4 sm:grid-cols-3">
           <CitySelect value={city} onChange={(c) => update({ city: c, from: undefined, to: undefined })} />
-          <label className="flex flex-col gap-1 text-sm font-medium text-slate-700">
+          <label className="flex flex-col gap-1.5 text-sm font-medium text-slate-700">
             From
             <input type="date" value={from ?? ''} min={range?.first_date} max={to ?? range?.last_date}
               onChange={(e) => update({ from: e.target.value || undefined })}
-              className="rounded-md border border-slate-300 px-3 py-2 text-base" />
+              />
           </label>
-          <label className="flex flex-col gap-1 text-sm font-medium text-slate-700">
+          <label className="flex flex-col gap-1.5 text-sm font-medium text-slate-700">
             To
             <input type="date" value={to ?? ''} min={from ?? range?.first_date} max={range?.last_date}
               onChange={(e) => update({ to: e.target.value || undefined })}
-              className="rounded-md border border-slate-300 px-3 py-2 text-base" />
+              />
           </label>
         </div>
         <fieldset className="mt-4">
           <legend className="text-sm font-medium text-slate-700">Show</legend>
           <div className="mt-2 flex flex-wrap gap-2">
             {SERIES.map((p) => (
-              <label key={p} className={`cursor-pointer rounded-full border px-3 py-1 text-sm ${selected.includes(p) ? 'border-sky-700 bg-sky-700 text-white' : 'border-slate-300 bg-white text-slate-700'}`}>
+              <label key={p} className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-sm font-medium transition ${selected.includes(p) ? 'border-ink-900 bg-ink-900 text-white' : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'}`}>
                 <input type="checkbox" className="sr-only" checked={selected.includes(p)} onChange={() => toggle(p)} />
                 {pollutantLabel(p)}
               </label>
@@ -91,12 +91,12 @@ function Series({ city, pollutants, from, to }: { city: string; pollutants: Poll
               <div className="h-56" role="img" aria-label={`Line chart of daily ${info.label} for ${city}`}>
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={q.data.points} margin={{ top: 5, right: 10, bottom: 5, left: 5 }}>
-                    <CartesianGrid stroke="#eceef1" vertical={false} />
+                    <CartesianGrid stroke="#eef1f4" vertical={false} />
                     <XAxis dataKey="date" tick={{ fontSize: 11 }} minTickGap={40} />
                     <YAxis tick={{ fontSize: 11 }} width={44}
                       label={{ value: info.unit, angle: -90, position: 'insideLeft', fontSize: 11 }} />
                     <Tooltip formatter={(v) => [`${v} ${info.unit}`, info.label]} />
-                    <Line type="monotone" dataKey="value" stroke="#257de0" strokeWidth={1.5} dot={false} connectNulls={false} isAnimationActive={false} />
+                    <Line type="monotone" dataKey="value" stroke="#0d9488" strokeWidth={1.5} dot={false} connectNulls={false} isAnimationActive={false} />
                   </LineChart>
                 </ResponsiveContainer>
               </div>
@@ -149,7 +149,7 @@ function Summary({ city }: { city: string }) {
                     <XAxis type="number" domain={[0, 100]} unit="%" tick={{ fontSize: 11 }} />
                     <YAxis type="category" dataKey="name" width={60} tick={{ fontSize: 12 }} />
                     <Tooltip formatter={(v) => [`${v}%`, 'Share of days']} />
-                    <Bar dataKey="pct" fill="#257de0" radius={[0, 4, 4, 0]} isAnimationActive={false}>
+                    <Bar dataKey="pct" fill="#0d9488" radius={[0, 4, 4, 0]} isAnimationActive={false}>
                       <LabelList dataKey="pct" position="right" formatter={(v) => `${v}%`} fontSize={11} />
                     </Bar>
                   </BarChart>

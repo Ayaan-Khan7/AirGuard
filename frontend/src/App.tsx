@@ -30,7 +30,7 @@ export default function App() {
               <Route path="forecast" element={<Forecast />} />
               <Route path="calculator" element={<Calculator />} />
               <Route path="about" element={<About />} />
-              <Route path="*" element={<Empty>Page not found. <Link className="text-sky-700 underline" to="/">Go home</Link></Empty>} />
+              <Route path="*" element={<Empty>Page not found. <Link className="text-brand-700 underline" to="/">Go home</Link></Empty>} />
             </Route>
         </Routes>
       </BrowserRouter>

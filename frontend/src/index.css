@@ -1,5 +1,59 @@
 @import "tailwindcss";
 
+/* Design tokens. Body text uses Inter; headings use Plus Jakarta Sans. */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand: a calm teal ("clean air"). */
+  --color-brand-50: #effcf9;
+  --color-brand-100: #c9f5ec;
+  --color-brand-200: #94eadb;
+  --color-brand-300: #57d7c5;
+  --color-brand-400: #29bcab;
+  --color-brand-500: #12a092;
+  --color-brand-600: #0b8077;
+  --color-brand-700: #0d6661;
+  --color-brand-800: #0f514e;
+  --color-brand-900: #114441;
+  --color-brand-950: #032827;
+
+  /* Ink: the dark surfaces and text. */
+  --color-ink-900: #0b1324;
+  --color-ink-950: #060b16;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  @apply bg-[#f5f7f8] font-sans text-slate-800;
+}
+
+h1, h2, h3 {
+  @apply font-display tracking-tight;
+}
+
+/* Form controls share one look across pages. */
+input[type="date"], input[type="number"], select {
+  @apply rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-base text-slate-900 shadow-xs transition
+    outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15;
+}
+
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-brand-500;
+}
+
+/* Subtle page entrance. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-rise { animation: rise .35s ease-out both; }
+
 /* Respect users who ask the system for less motion (spinners, transitions). */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

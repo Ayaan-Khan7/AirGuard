@@ -4,7 +4,7 @@
  */
 import type {
   AQIResult, CityList, CitySummary, EventPayload, ForecastResponse, Health, HiddenRiskMatrix,
-  HiddenRiskResponse, LiveResponse, Pollutant, PollutantInput, Season, TimeSeries,
+  HiddenRiskResponse, Pollutant, PollutantInput, Season, TimeSeries,
 } from './types'
 
 const RAW_BASE = import.meta.env.VITE_API_URL
@@ -77,7 +77,6 @@ export const api = {
   lockdown: () => request<EventPayload>('/events/lockdown'),
   diwali: () => request<EventPayload>('/events/diwali'),
   forecast: (city: string, date?: string) => request<ForecastResponse>(`/forecast/${enc(city)}${query({ date })}`),
-  live: (city: string) => request<LiveResponse>(`/live/${enc(city)}`),
   calculate: (body: PollutantInput) =>
     request<AQIResult>('/aqi/calculate', {
       method: 'POST',

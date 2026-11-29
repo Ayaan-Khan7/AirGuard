@@ -60,12 +60,3 @@ export const cityLabel = (city: string) => (city === 'Bengaluru' ? 'Bengaluru (B
 
 export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
-/** "3 h ago" style text for timestamps. */
-export function timeAgo(iso: string | null | undefined, now = Date.now()): string {
-  if (!iso) return 'unknown'
-  const minutes = Math.round((now - new Date(iso).getTime()) / 60_000)
-  if (minutes < 1) return 'just now'
-  if (minutes < 60) return `${minutes} min ago`
-  const hours = Math.round(minutes / 60)
-  return hours < 48 ? `${hours} h ago` : `${Math.round(hours / 24)} days ago`
-}

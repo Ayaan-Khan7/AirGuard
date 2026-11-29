@@ -13,7 +13,7 @@ export function CategoryBadge({ category, aqi, size = 'md' }: { category?: strin
   if (!cat) return <span className="text-sm text-slate-500">No category</span>
   return (
     <span
-      className={`inline-flex items-center rounded-full font-semibold ring-1 ring-black/10 ${size === 'sm' ? 'px-2 py-0.5 text-xs' : 'px-3 py-1 text-sm'}`}
+      className={`inline-flex items-center gap-1.5 rounded-full font-semibold ring-1 ring-black/10 ring-inset ${size === 'sm' ? 'px-2 py-0.5 text-xs' : 'px-3 py-1 text-sm'}`}
       style={{ backgroundColor: cat.bg, color: cat.text }}
     >
       {cat.name}
@@ -23,8 +23,8 @@ export function CategoryBadge({ category, aqi, size = 'md' }: { category?: strin
 
 export function Loading({ label = 'Loading…' }: { label?: string }) {
   return (
-    <div role="status" className="flex items-center gap-3 py-8 text-slate-600">
-      <span className="h-5 w-5 animate-spin rounded-full border-2 border-slate-300 border-t-sky-600" aria-hidden />
+    <div role="status" className="flex items-center gap-3 py-8 text-sm text-slate-500">
+      <span className="h-5 w-5 animate-spin rounded-full border-2 border-slate-200 border-t-brand-600" aria-hidden />
       {label}
     </div>
   )
@@ -34,11 +34,11 @@ export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () =>
   const message = error instanceof Error ? error.message : 'Something went wrong.'
   const status = error instanceof ApiError ? error.status : undefined
   return (
-    <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-4 text-red-900">
+    <div role="alert" className="rounded-2xl border border-red-200 bg-red-50/70 p-4 text-red-900">
       <p className="font-semibold">{status === 404 ? 'Not found' : 'Could not load this data'}</p>
       <p className="mt-1 text-sm">{message}</p>
       {onRetry && (
-        <button onClick={onRetry} className="mt-3 rounded-md bg-red-700 px-3 py-1.5 text-sm font-medium text-white hover:bg-red-800">
+        <button onClick={onRetry} className="mt-3 rounded-full bg-red-700 px-4 py-1.5 text-sm font-medium text-white transition hover:bg-red-800">
           Try again
         </button>
       )}
@@ -47,7 +47,7 @@ export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () =>
 }
 
 export function Empty({ children }: { children: ReactNode }) {
-  return <div className="rounded-lg border border-dashed border-slate-300 p-6 text-center text-slate-600">{children}</div>
+  return <div className="rounded-2xl border border-dashed border-slate-300 bg-white/60 p-8 text-center text-slate-600">{children}</div>
 }
 
 /** Renders loading / error / empty for a query, or the children when data is ready. */
@@ -64,22 +64,34 @@ export function QueryView<T>({ query, isEmpty, empty, loadingLabel, children }: 
   return <>{children(query.data)}</>
 }
 
-export function PageHeader({ title, intro }: { title: string; intro?: ReactNode }) {
+export function PageHeader({ title, intro, eyebrow }: { title: string; intro?: ReactNode; eyebrow?: string }) {
   return (
-    <header className="mb-6">
-      <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">{title}</h1>
-      {intro && <div className="mt-2 max-w-3xl text-slate-600">{intro}</div>}
+    <header className="mb-8">
+      {eyebrow && <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-brand-700">{eyebrow}</p>}
+      <h1 className="text-3xl font-extrabold text-ink-900 sm:text-4xl">{title}</h1>
+      {intro && <div className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg">{intro}</div>}
     </header>
   )
 }
 
 export function Card({ title, subtitle, children, className = '' }: { title?: ReactNode; subtitle?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section className={`rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 ${className}`}>
-      {title && <h2 className="text-lg font-semibold text-slate-900">{title}</h2>}
-      {subtitle && <p className="mt-0.5 text-sm text-slate-600">{subtitle}</p>}
-      <div className={title || subtitle ? 'mt-4' : ''}>{children}</div>
+    <section className={`rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_1px_2px_rgb(15_23_42/0.04),0_8px_24px_-12px_rgb(15_23_42/0.08)] sm:p-6 ${className}`}>
+      {title && <h2 className="text-lg font-bold text-ink-900">{title}</h2>}
+      {subtitle && <p className="mt-1 text-sm text-slate-500">{subtitle}</p>}
+      <div className={title || subtitle ? 'mt-5' : ''}>{children}</div>
     </section>
+  )
+}
+
+/** A small number with a label, used for headline figures. */
+export function Stat({ label, value, hint }: { label: string; value: ReactNode; hint?: ReactNode }) {
+  return (
+    <div>
+      <dt className="text-xs font-medium uppercase tracking-wider text-slate-500">{label}</dt>
+      <dd className="mt-1 font-display text-3xl font-extrabold tabular-nums text-ink-900">{value}</dd>
+      {hint && <dd className="mt-1 text-sm text-slate-500">{hint}</dd>}
+    </div>
   )
 }
 
@@ -101,8 +113,8 @@ export function WakeUpBanner() {
   }, [fetching])
   if (!fetching || !slow) return null
   return (
-    <div role="status" className="border-b border-amber-200 bg-amber-50 px-4 py-2 text-center text-sm text-amber-900">
-      <span className="mr-2 inline-block h-3 w-3 animate-spin rounded-full border-2 border-amber-300 border-t-amber-700 align-middle" aria-hidden />
+    <div role="status" className="bg-ink-900 px-4 py-2 text-center text-sm text-slate-200">
+      <span className="mr-2 inline-block h-3 w-3 animate-spin rounded-full border-2 border-slate-500 border-t-brand-300 align-middle" aria-hidden />
       Waking up the server… The free server sleeps when idle, so the first request can take up to a minute.
     </div>
   )

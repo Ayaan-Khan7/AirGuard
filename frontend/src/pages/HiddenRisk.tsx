@@ -6,8 +6,8 @@ import { cityLabel } from '../lib/aqi'
 
 /** One-hue scale (light = few hidden-risk days, dark = many). Numbers are always printed too. */
 function cellColor(pct: number | null): { bg: string; fg: string } {
-  if (pct == null) return { bg: '#f1f5f9', fg: '#64748b' }
-  const steps = ['#eef5fd', '#cce3fd', '#9dc8f7', '#6aabf1', '#338ced', '#1b64be', '#0e3d7e']
+  if (pct == null) return { bg: '#f5f7f8', fg: '#94a3b8' }
+  const steps = ['#effcf9', '#c9f5ec', '#94eadb', '#57d7c5', '#12a092', '#0d6661', '#114441']
   const i = Math.min(steps.length - 1, Math.floor(pct / 10))
   return { bg: steps[i], fg: i >= 4 ? '#ffffff' : '#0f172a' }
 }
@@ -19,7 +19,7 @@ export function HiddenRisk() {
 
   return (
     <>
-      <PageHeader title="Hidden risk" />
+      <PageHeader eyebrow="Analysis" title="Hidden risk" />
       <div className="grid gap-6 lg:grid-cols-3">
         <Card title="What is a hidden-risk day?" className="lg:col-span-2">
           <div className="space-y-3 text-slate-700">
@@ -42,7 +42,7 @@ export function HiddenRisk() {
         <QueryView query={overall}>
           {(o) => (
             <Card title="Across all cities">
-              <p className="text-5xl font-bold text-slate-900">{o.stats.pct_of_ok_days}%</p>
+              <p className="font-display text-5xl font-extrabold text-slate-900">{o.stats.pct_of_ok_days}%</p>
               <p className="mt-1 text-slate-700">of Satisfactory/Moderate days were hidden-risk days
                 ({o.stats.n_hidden.toLocaleString()} of {o.stats.n_ok_days.toLocaleString()}).</p>
               <p className="mt-3 text-sm text-slate-600">Most common pairs: {o.top_combinations.slice(0, 3)
@@ -86,7 +86,7 @@ function Heatmap({ matrix, selected, onSelect }: { matrix: HiddenRiskMatrix; sel
             <tr key={city}>
               <th scope="row" className="text-left font-normal">
                 <button onClick={() => onSelect(city)}
-                  className={`rounded px-1 text-left underline-offset-2 hover:underline ${selected === city ? 'font-semibold text-sky-800' : 'text-slate-800'}`}>
+                  className={`rounded px-1 text-left underline-offset-2 hover:underline ${selected === city ? 'font-semibold text-brand-800' : 'text-slate-800'}`}>
                   {cityLabel(city)}
                 </button>
               </th>
@@ -94,7 +94,7 @@ function Heatmap({ matrix, selected, onSelect }: { matrix: HiddenRiskMatrix; sel
                 const cell = lookup.get(`${city}|${s}`)
                 const { bg, fg } = cellColor(cell?.pct_of_ok_days ?? null)
                 return (
-                  <td key={s} className="h-9 rounded text-center tabular-nums" style={{ backgroundColor: bg, color: fg }}
+                  <td key={s} className="h-10 rounded-lg text-center font-medium tabular-nums" style={{ backgroundColor: bg, color: fg }}
                     title={cell ? `${city}, ${s}: ${cell.pct_of_ok_days ?? 'n/a'}% of ${cell.n_ok_days} days` : `${city}, ${s}: no data`}>
                     {cell?.pct_of_ok_days != null ? `${Math.round(cell.pct_of_ok_days)}%${cell.small_sample ? '*' : ''}` : '–'}
                   </td>
