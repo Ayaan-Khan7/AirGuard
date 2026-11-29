@@ -16,7 +16,6 @@ that happens, using 5½ years of CPCB data from 26 Indian cities.
   converted to the CPCB scale).
 * **Cities:** daily AQI and pollutant history for 26 cities (2015–2020), with quick year buttons.
 * **Insights:** hidden-risk days by city and season, the 2020 COVID-19 lockdown, and Diwali.
-* **Calculator:** move sliders and watch the official CPCB AQI update.
 
 The project's own next-day model is still available from the API (`/api/v1/forecast/{city}`). It needs
 the past week of daily data, which only exists up to 2020, so the app shows WAQI's live forecast instead.

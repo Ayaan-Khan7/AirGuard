@@ -59,6 +59,11 @@ describe('Home (live air quality)', () => {
     expect(screen.getByText(/Hidden risk:/)).toBeTruthy()
     expect(screen.getByText('183% of limit')).toBeTruthy()
     expect(screen.getByText(/28% of days labelled/)).toBeTruthy()
+    // Safety advice for a Moderate day, with the hidden-risk nudge.
+    expect(screen.getByText('Safety today')).toBeTruthy()
+    expect(screen.getByText('OK to go out, take it easy')).toBeTruthy()
+    expect(screen.getByText(/A well-fitted N95 helps/)).toBeTruthy()
+    expect(screen.getByText(/lean towards the more careful advice/)).toBeTruthy()
     // The dial shows 183, and so do the five other city tiles.
     await waitFor(() => expect(screen.getAllByText('183').length).toBe(6))
   })
@@ -92,6 +97,8 @@ describe('Home (live air quality)', () => {
     expect(screen.getByText('312')).toBeTruthy()
     expect(screen.getByText('Very Poor')).toBeTruthy()                 // category as text
     expect(screen.getByText('180–300 during the day')).toBeTruthy()
+    expect(screen.getByText('Limit time outdoors')).toBeTruthy()        // Poor day
+    expect(screen.getByText('Avoid going out')).toBeTruthy()            // Very Poor day
   })
 
   it('says so when no forecast is available', async () => {

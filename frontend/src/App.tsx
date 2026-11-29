@@ -10,7 +10,6 @@ import { Home } from './pages/Home'
 // and the Home page doesn't need it, so the first load stays small.
 const Cities = lazy(() => import('./pages/Cities').then((m) => ({ default: m.Cities })))
 const Insights = lazy(() => import('./pages/Insights').then((m) => ({ default: m.Insights })))
-const Calculator = lazy(() => import('./pages/Calculator').then((m) => ({ default: m.Calculator })))
 const About = lazy(() => import('./pages/About').then((m) => ({ default: m.About })))
 
 export default function App() {
@@ -24,10 +23,10 @@ export default function App() {
             <Route index element={<Home />} />
             <Route path="cities" element={<Cities />} />
             <Route path="insights" element={<Insights />} />
-            <Route path="calculator" element={<Calculator />} />
             <Route path="about" element={<About />} />
             {/* Old addresses from the previous design still work. */}
             <Route path="live" element={<Navigate to="/" replace />} />
+            <Route path="calculator" element={<Navigate to="/" replace />} />
             <Route path="explore" element={<Navigate to="/cities" replace />} />
             <Route path="hidden-risk" element={<Navigate to="/insights" replace />} />
             <Route path="events" element={<Navigate to="/insights?t=Lockdown" replace />} />

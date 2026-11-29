@@ -1,12 +1,13 @@
-import { ArrowRight, CalendarDays, Clock, CloudOff, MapPin, RefreshCw, Sparkles, TriangleExclamationPoint, Wind } from 'lucide-react'
+import { ArrowRight, CalendarDays, Clock, CloudOff, Footprints, HeartPulse, House, MapPin, RefreshCw, Shield, ShieldPlus, Sparkles, TriangleExclamationPoint, Wind } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { useHiddenRisk, useLive, useLiveForecast } from '../api/hooks'
 import type { LiveResponse } from '../api/types'
 import { Gauge } from '../components/Gauge'
 import { Button, Card, CategoryBadge, Loading, PageHeader, Pills, Skeleton } from '../components/ui'
-import { categoryOf, cityLabel, groupLabel, joinList, pollutantLabel, timeAgo } from '../lib/aqi'
+import { categoryOf, cityLabel, groupLabel, joinList, pollutantLabel, timeAgo, type Category } from '../lib/aqi'
 import { LIVE_CITIES, liveErrorText, type LiveCity } from '../lib/live'
+import { LEVEL_STYLE, SAFETY } from '../lib/safety'
 
 const STORAGE_KEY = 'airguard.city'
 
@@ -127,6 +128,7 @@ function NowCard({ city }: { city: LiveCity }) {
         </div>
       </section>
       <PollutantBars data={d} />
+      {cpcb.valid && cat && <SafetyCard category={cat} hiddenRisk={cpcb.hidden_risk.flag} />}
     </>
   )
 }
@@ -156,6 +158,49 @@ function PollutantBars({ data }: { data: LiveResponse }) {
         </ul>
       )}
       <p className="mt-5 flex items-center gap-2 text-[11px] text-subtle"><span className="h-3 w-px bg-muted/60" aria-hidden /> = national limit</p>
+    </Card>
+  )
+}
+
+/** A go-out verdict as a small coloured label. */
+function Verdict({ category, size = 'md' }: { category: Category; size?: 'sm' | 'md' }) {
+  const advice = SAFETY[category.name]
+  const style = LEVEL_STYLE[advice.level]
+  return (
+    <span className={`inline-flex items-center rounded-md border font-medium ${size === 'sm' ? 'px-1.5 py-0.5 text-[11px] leading-snug' : 'px-2.5 py-1 text-[13px] whitespace-nowrap'}`}
+      style={{ color: style.text, backgroundColor: style.bg, borderColor: style.border }}>
+      {advice.verdict}
+    </span>
+  )
+}
+
+/** What to do today: going out, masks, at home, and people who are more sensitive. */
+function SafetyCard({ category, hiddenRisk }: { category: Category; hiddenRisk: boolean }) {
+  const a = SAFETY[category.name]
+  const items = [
+    { icon: Footprints, title: 'Going out', text: a.outdoors },
+    { icon: Shield, title: 'Mask', text: a.mask },
+    { icon: House, title: 'At home', text: a.home },
+    { icon: HeartPulse, title: 'Sensitive groups', text: a.sensitive },
+  ]
+  return (
+    <Card className="xl:col-span-3" title={<span className="flex items-center gap-2"><ShieldPlus className="h-4 w-4 text-accent" aria-hidden />Safety today</span>}
+      subtitle="What to do at this air quality" actions={<Verdict category={category} />}>
+      <ul className="grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 xl:grid-cols-4">
+        {items.map(({ icon: Icon, title, text }) => (
+          <li key={title} className="flex gap-3 bg-surface p-4">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-line bg-raised text-muted"><Icon className="h-4 w-4" aria-hidden /></span>
+            <div>
+              <p className="text-[13px] font-medium text-fg">{title}</p>
+              <p className="mt-0.5 text-[13px] leading-relaxed text-muted">{text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-4 text-xs text-subtle">
+        {hiddenRisk && <span className="text-amber-200/90">Several pollutants are high at once today, so lean towards the more careful advice. </span>}
+        General guidance based on CPCB's health statements, not medical advice.
+      </p>
     </Card>
   )
 }
@@ -190,6 +235,7 @@ function ForecastStrip({ days, today }: { days: NonNullable<ReturnType<typeof us
             <p className="text-xs font-medium text-muted">{label(d.date)}</p>
             <p className="mt-1.5 font-display text-2xl font-semibold tabular-nums text-fg">{d.aqi}</p>
             <div className="mt-1.5"><CategoryBadge category={d.category} size="sm" /></div>
+            <div className="mt-2"><Verdict category={cat} size="sm" /></div>
             {/* The day's range as a small bar on a shared scale. */}
             <div className="relative mt-3 h-1 rounded-full bg-line" aria-hidden>
               <span className="absolute inset-y-0 rounded-full" style={{

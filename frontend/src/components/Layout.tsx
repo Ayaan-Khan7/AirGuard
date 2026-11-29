@@ -1,4 +1,4 @@
-import { Building, Calculator, Gauge, Info, Lightbulb, type LucideIcon } from 'lucide-react'
+import { Building, Gauge, Info, Lightbulb, type LucideIcon } from 'lucide-react'
 import { Suspense, useId } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { useHealth } from '../api/hooks'
@@ -8,7 +8,6 @@ const LINKS: { to: string; label: string; icon: LucideIcon }[] = [
   { to: '/', label: 'Now', icon: Gauge },
   { to: '/cities', label: 'Cities', icon: Building },
   { to: '/insights', label: 'Insights', icon: Lightbulb },
-  { to: '/calculator', label: 'Calculator', icon: Calculator },
 ]
 
 export function Logo({ className = 'h-8 w-8' }: { className?: string }) {
@@ -131,7 +130,7 @@ export function Layout() {
 
       {/* Phones: bottom tab bar within thumb reach. */}
       <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-[#080e1b]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-lg sm:hidden">
-        <div className="grid grid-cols-4">
+        <div className="grid grid-cols-3">
           {LINKS.map(({ to, label, icon: Icon }) => (
             <NavLink key={to} to={to} end={to === '/'}
               className={({ isActive }) => `flex flex-col items-center gap-1 py-2.5 text-[11px] font-medium transition-colors ${isActive ? 'text-accent' : 'text-subtle'}`}>

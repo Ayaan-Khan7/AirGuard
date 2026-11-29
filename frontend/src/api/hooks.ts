@@ -2,9 +2,9 @@
  * React Query hooks: one per endpoint. React Query caches each response by its
  * key, so revisiting a page or city is instant and doesn't hit the API again.
  */
-import { QueryClient, keepPreviousData, useMutation, useQueries, useQuery } from '@tanstack/react-query'
+import { QueryClient, useQueries, useQuery } from '@tanstack/react-query'
 import { ApiError, api } from './client'
-import type { Pollutant, PollutantInput, Season } from './types'
+import type { Pollutant, Season } from './types'
 
 const HOUR = 60 * 60 * 1000
 
@@ -62,17 +62,4 @@ export const useLiveForecast = (city: string) =>
     queryFn: () => api.liveForecast(city),
     staleTime: 30 * 60 * 1000,
     retry: (failures, error) => failures < 1 && !(error instanceof ApiError && [404, 429, 503].includes(error.status)),
-  })
-
-export const useCalculate = () => useMutation({ mutationFn: api.calculate })
-
-/** AQI for a set of concentrations, as a cached query: the calculator re-asks as
- * sliders move, and the previous result stays on screen while the next one loads. */
-export const useAqi = (body: PollutantInput, enabled: boolean) =>
-  useQuery({
-    queryKey: ['aqi', body],
-    queryFn: () => api.calculate(body),
-    enabled,
-    staleTime: Infinity,
-    placeholderData: keepPreviousData,
   })
