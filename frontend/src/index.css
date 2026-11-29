@@ -1,60 +1,87 @@
 @import "tailwindcss";
 
-/* Design tokens. Body text uses Inter; headings use Plus Jakarta Sans. */
+/*
+ * AirGuard design system: dark navy surfaces, emerald/teal accents.
+ * Semantic tokens (canvas, surface, raised, line, fg, muted, subtle) are used
+ * everywhere instead of raw colours, so every page stays consistent.
+ */
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Geist", "Inter", ui-sans-serif, system-ui, sans-serif;
 
-  /* Brand: a calm teal ("clean air"). */
-  --color-brand-50: #effcf9;
-  --color-brand-100: #c9f5ec;
-  --color-brand-200: #94eadb;
-  --color-brand-300: #57d7c5;
-  --color-brand-400: #29bcab;
-  --color-brand-500: #12a092;
-  --color-brand-600: #0b8077;
-  --color-brand-700: #0d6661;
-  --color-brand-800: #0f514e;
-  --color-brand-900: #114441;
-  --color-brand-950: #032827;
+  --color-canvas: #070c17;     /* page background */
+  --color-surface: #0c1424;    /* cards */
+  --color-raised: #121c30;     /* inputs, hover, nested panels */
+  --color-line: #1c2740;       /* borders and dividers */
+  --color-line-strong: #2a3754;
+  --color-fg: #e8eef7;         /* primary text */
+  --color-muted: #9aa8bf;      /* secondary text */
+  --color-subtle: #66758f;     /* tertiary text, axis labels */
 
-  /* Ink: the dark surfaces and text. */
-  --color-ink-900: #0b1324;
-  --color-ink-950: #060b16;
+  /* Accent: emerald → teal. Used for active states, primary actions and data lines. */
+  --color-accent: #34d399;
+  --color-accent-strong: #10b981;
+  --color-accent-2: #2dd4bf;
+
+  --animate-fade-up: fade-up .35s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
 }
 
 html {
+  color-scheme: dark;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
 body {
-  @apply bg-[#f5f7f8] font-sans text-slate-800;
+  @apply min-h-screen bg-canvas font-sans text-[15px] text-muted;
+  /* One faint emerald wash at the top: depth without visible "glow". */
+  background-image: radial-gradient(70rem 28rem at 60% -12rem, rgb(16 185 129 / .07), transparent 70%);
+  background-attachment: fixed;
 }
 
 h1, h2, h3 {
-  @apply font-display tracking-tight;
+  @apply font-display tracking-tight text-fg;
 }
 
-/* Form controls share one look across pages. */
-input[type="date"], input[type="number"], select {
-  @apply rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-base text-slate-900 shadow-xs transition
-    outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15;
+::selection { background: rgb(52 211 153 / .3); color: #fff; }
+
+/* Form controls: one look everywhere. */
+input[type="number"], input[type="search"], input[type="text"], select {
+  @apply h-10 rounded-lg border border-line bg-raised px-3 text-sm text-fg transition-colors outline-none
+    placeholder:text-subtle hover:border-line-strong focus:border-accent/60 focus:ring-3 focus:ring-accent/15
+    disabled:cursor-not-allowed disabled:opacity-50;
 }
+
+/* Range sliders: slim track, clear thumb. */
+input[type="range"] {
+  @apply h-1.5 w-full cursor-pointer appearance-none rounded-full bg-line;
+  accent-color: var(--color-accent);
+}
+input[type="range"]::-webkit-slider-thumb {
+  @apply h-4 w-4 appearance-none rounded-full border-2 border-canvas bg-accent shadow-[0_0_0_1px_var(--color-accent)] transition-transform;
+}
+input[type="range"]:active::-webkit-slider-thumb { @apply scale-125; }
+input[type="range"]::-moz-range-thumb {
+  @apply h-4 w-4 rounded-full border-2 border-canvas bg-accent;
+}
+input[type="range"]:disabled { @apply cursor-not-allowed opacity-35; }
 
 :focus-visible {
-  @apply outline-2 outline-offset-2 outline-brand-500;
+  @apply outline-2 outline-offset-2 outline-accent;
 }
 
-/* Subtle page entrance. */
-@keyframes rise {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: none; }
-}
-.animate-rise { animation: rise .35s ease-out both; }
+/* Thin, quiet scrollbars. */
+* { scrollbar-width: thin; scrollbar-color: var(--color-line-strong) transparent; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
 
-/* Respect users who ask the system for less motion (spinners, transitions). */
+/* Respect users who ask the system for less motion. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

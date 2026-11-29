@@ -2,9 +2,9 @@
  * React Query hooks: one per endpoint. React Query caches each response by its
  * key, so revisiting a page or city is instant and doesn't hit the API again.
  */
-import { QueryClient, useMutation, useQueries, useQuery } from '@tanstack/react-query'
+import { QueryClient, keepPreviousData, useMutation, useQueries, useQuery } from '@tanstack/react-query'
 import { ApiError, api } from './client'
-import type { Pollutant, Season } from './types'
+import type { Pollutant, PollutantInput, Season } from './types'
 
 const HOUR = 60 * 60 * 1000
 
@@ -44,9 +44,6 @@ export const useHiddenRiskMatrix = () => useQuery({ queryKey: ['hidden-risk-matr
 export const useLockdown = () => useQuery({ queryKey: ['lockdown'], queryFn: api.lockdown })
 export const useDiwali = () => useQuery({ queryKey: ['diwali'], queryFn: api.diwali })
 
-export const useForecast = (city: string, date?: string) =>
-  useQuery({ queryKey: ['forecast', city, date], queryFn: () => api.forecast(city, date), enabled: Boolean(city) })
-
 /** Live data: the backend caches for 15-30 min, so we don't ask more often than 15 min. */
 export const useLive = (city: string) =>
   useQuery({
@@ -58,4 +55,24 @@ export const useLive = (city: string) =>
     retry: (failures, error) => failures < 1 && !(error instanceof ApiError && [404, 429, 503].includes(error.status)),
   })
 
+/** WAQI's forecast for the coming days. It changes a few times a day at most. */
+export const useLiveForecast = (city: string) =>
+  useQuery({
+    queryKey: ['live-forecast', city],
+    queryFn: () => api.liveForecast(city),
+    staleTime: 30 * 60 * 1000,
+    retry: (failures, error) => failures < 1 && !(error instanceof ApiError && [404, 429, 503].includes(error.status)),
+  })
+
 export const useCalculate = () => useMutation({ mutationFn: api.calculate })
+
+/** AQI for a set of concentrations, as a cached query: the calculator re-asks as
+ * sliders move, and the previous result stays on screen while the next one loads. */
+export const useAqi = (body: PollutantInput, enabled: boolean) =>
+  useQuery({
+    queryKey: ['aqi', body],
+    queryFn: () => api.calculate(body),
+    enabled,
+    staleTime: Infinity,
+    placeholderData: keepPreviousData,
+  })

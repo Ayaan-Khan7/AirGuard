@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { cleanup, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Home } from './Home'
 
 function renderHome() {
@@ -13,29 +13,90 @@ function renderHome() {
   )
 }
 
-const health = { status: 'ok', version: '1.0.0', cities: 26, data_rows: 29531, data_last_date: '2020-07-01', model: {} }
-const hiddenRisk = { stats: { pct_of_ok_days: 23.4, n_ok_days: 1000, n_hidden: 234 }, top_combinations: [] }
+const live = (city: string) => ({
+  city, provider: 'openaq', stations: [`${city} station`], measured_at: new Date(Date.now() - 20 * 60_000).toISOString(),
+  fetched_at: new Date().toISOString(), cached: false, cache_expires_in_seconds: 1800,
+  concentrations: { 'PM2.5': 85 }, concentration_source: 'test', provider_aqi: null, caveats: [],
+  cpcb: { aqi: 183, category: 'Moderate', dominant: 'PM2.5', valid: true, reason: null,
+    sub_indices: [{ pollutant: 'PM2.5', concentration: 85, unit: 'µg/m³', averaging_hours: 24, sub_index: 182.9, sub_index_rounded: 183 }],
+    hidden_risk: { flag: true, n_groups_near_limit: 2, n_groups_above_limit: 1, groups_near_limit: ['PM', 'O3'], definition: '' } },
+})
+const hiddenRisk = { stats: { pct_of_ok_days: 28.1, n_ok_days: 1000, n_hidden: 281 }, top_combinations: [] }
 
+const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status })
+
+const today = new Date().toISOString().slice(0, 10)
+const tomorrow = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10)
+const forecast = {
+  city: 'Delhi', provider: 'waqi', station: 'Delhi station', issued_at: `${today}T10:00:00+05:30`, cache_expires_in_seconds: 1800, caveats: [],
+  days: [
+    { date: today, aqi: 241, category: 'Poor', dominant: 'PM2.5', aqi_low: 180, aqi_high: 300, concentrations: {} },
+    { date: tomorrow, aqi: 312, category: 'Very Poor', dominant: 'PM2.5', aqi_low: null, aqi_high: null, concentrations: {} },
+  ],
+}
+
+/** Routes the app's requests to canned answers. `liveReply` decides each /live/{city} call. */
+function mockApi(liveReply: (city: string) => Response, forecastReply: () => Response = () => json(forecast)) {
+  return vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {
+    const u = String(url)
+    if (u.endsWith('/forecast')) return forecastReply()
+    if (u.includes('/live/')) return liveReply(decodeURIComponent(u.split('/live/')[1]))
+    return json(hiddenRisk)
+  })
+}
+
+beforeEach(() => localStorage.clear())
 afterEach(() => { cleanup(); vi.restoreAllMocks() })
 
-describe('Home', () => {
-  it('shows the headline, links to every section and key figures from the API', async () => {
-    vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) =>
-      new Response(JSON.stringify(String(url).endsWith('/health') ? health : hiddenRisk), { status: 200 }))
+describe('Home (live air quality)', () => {
+  it('shows the chosen city with AQI, a text category, plain advice, last-updated time and hidden risk', async () => {
+    mockApi((city) => json(live(city)))
     renderHome()
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/hides the risk/)
-    for (const name of ['Live AQI', 'City Explorer', 'Hidden Risk', 'Natural Experiments', 'Next-day Forecast', 'AQI Calculator']) {
-      expect(screen.getByRole('heading', { name })).toBeTruthy()
-    }
-    await waitFor(() => expect(screen.getByText('26')).toBeTruthy())
-    expect(screen.getByText('29,531')).toBeTruthy()
-    expect(screen.getByText('23.4%')).toBeTruthy()
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/Delhi/)
+    await waitFor(() => expect(screen.getByLabelText('AQI 183, Moderate')).toBeTruthy())
+    expect(screen.getByText(/limit long outdoor activity/)).toBeTruthy()      // plain-language tip
+    expect(screen.getByText(/Updated 20 min ago/)).toBeTruthy()
+    expect(screen.getByText(/Hidden risk:/)).toBeTruthy()
+    expect(screen.getByText('183% of limit')).toBeTruthy()
+    expect(screen.getByText(/28% of days labelled/)).toBeTruthy()
+    // The dial shows 183, and so do the five other city tiles.
+    await waitFor(() => expect(screen.getAllByText('183').length).toBe(6))
   })
 
-  it('still renders and offers a retry when the API is down', async () => {
-    vi.spyOn(globalThis, 'fetch').mockRejectedValue(new TypeError('Failed to fetch'))
+  it('switches city from the pills and remembers the choice', async () => {
+    mockApi(() => json(live('x')))
     renderHome()
-    expect(screen.getByRole('heading', { level: 1 })).toBeTruthy()
-    await waitFor(() => expect(screen.getByText(/could not load/)).toBeTruthy())
+    fireEvent.click(screen.getByRole('radio', { name: 'Mumbai' }))
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/Mumbai/)
+    expect(localStorage.getItem('airguard.city')).toBe('Mumbai')
+  })
+
+  it('explains a 503 instead of showing a generic error', async () => {
+    mockApi(() => json({ detail: 'Live data is not configured' }, 503))
+    renderHome()
+    await waitFor(() => expect(screen.getByText(/not switched on/)).toBeTruthy())
+  })
+
+  it('says when a station is out of date', async () => {
+    mockApi(() => json({ detail: { message: 'All live data providers failed.', errors: ['waqi: data is 77.3 h old'] } }, 502))
+    renderHome()
+    // 502 is retried once (about 1 s later), so allow longer than the default 1 s.
+    await waitFor(() => expect(screen.getByText(/last reported about 3 days ago/)).toBeTruthy(), { timeout: 4000 })
+  })
+
+  it('shows the coming days from the forecast', async () => {
+    mockApi((city) => json(live(city)))
+    renderHome()
+    await waitFor(() => expect(screen.getByText('Tomorrow')).toBeTruthy())
+    expect(screen.getByText('Today')).toBeTruthy()
+    expect(screen.getByText('312')).toBeTruthy()
+    expect(screen.getByText('Very Poor')).toBeTruthy()                 // category as text
+    expect(screen.getByText('180–300 during the day')).toBeTruthy()
+  })
+
+  it('says so when no forecast is available', async () => {
+    mockApi((city) => json(live(city)), () => json({ detail: 'WAQI has no forecast for Delhi.' }, 503))
+    renderHome()
+    await waitFor(() => expect(screen.getByText(/forecast for Delhi isn't available/)).toBeTruthy())
   })
 })

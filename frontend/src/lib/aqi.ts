@@ -11,22 +11,32 @@ export interface Category {
   max: number
   bg: string
   text: string
+  /** A very light wash of the category colour, for large backgrounds. */
+  tint: string
+  /** Short, plain-language summary of what to do (our wording, not CPCB's). */
+  tip: string
   advice: string
 }
 
 // `advice` = CPCB's official health statements, verbatim, from the National AQI
 // report (CUPS/82/2014-15), Table 3.12 "Health Statements for AQI Categories".
 export const CATEGORIES: Category[] = [
-  { name: 'Good', min: 0, max: 50, bg: '#009865', text: '#FFFFFF', advice: 'Minimal Impact' },
+  { name: 'Good', min: 0, max: 50, bg: '#009865', text: '#FFFFFF', tint: '#e6f7ef', tip: 'Great day to be outside.',
+    advice: 'Minimal Impact' },
   { name: 'Satisfactory', min: 51, max: 100, bg: '#A3C853', text: '#000000',
+    tint: '#f1f8e4', tip: 'Fine for most people. Sensitive people can take it a bit easy.',
     advice: 'May cause minor breathing discomfort to sensitive people' },
   { name: 'Moderate', min: 101, max: 200, bg: '#FFF301', text: '#000000',
+    tint: '#fffbd6', tip: 'People with asthma, heart problems, children and older adults should limit long outdoor activity.',
     advice: 'May cause breathing discomfort to the people with lung disease such as asthma and discomfort to people with heart disease, children and older adults' },
   { name: 'Poor', min: 201, max: 300, bg: '#F7A20A', text: '#000000',
+    tint: '#fff0d9', tip: 'Cut down on long or heavy outdoor activity.',
     advice: 'May cause breathing discomfort to people on prolonged exposure and discomfort to people with heart disease with short exposure' },
   { name: 'Very Poor', min: 301, max: 400, bg: '#E93F33', text: '#FFFFFF',
+    tint: '#fde4e2', tip: 'Avoid outdoor exercise. Keep windows closed when traffic is heavy.',
     advice: 'May cause respiratory illness to the people on prolonged exposure. Effect may be more pronounced in people with lung and heart diseases' },
   { name: 'Severe', min: 401, max: 500, bg: '#7E0023', text: '#FFFFFF',
+    tint: '#f6dde3', tip: 'Stay indoors as much as possible.',
     advice: 'May cause respiratory effects even on healthy people and serious health impacts on people with lung/heart diseases. The health impacts may be experienced even during light physical activity' },
 ]
 
@@ -69,4 +79,12 @@ export function timeAgo(iso: string | null | undefined, now = Date.now()): strin
   if (minutes < 60) return `${minutes} min ago`
   const hours = Math.round(minutes / 60)
   return hours < 48 ? `${hours} h ago` : `${Math.round(hours / 24)} days ago`
+}
+
+/** Hidden-risk pollutant groups ("PM", "NO2", ...) as readable names; PM2.5 and PM10 count as one group. */
+export const groupLabel = (g: string) => (g === 'PM' ? 'particles (PM)' : pollutantLabel(g))
+
+/** ["a", "b", "c"] -> "a, b and c" */
+export function joinList(items: string[]): string {
+  return items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`
 }
