@@ -36,3 +36,5 @@ def setup_logging(level: str = "INFO") -> None:
     root = logging.getLogger()
     root.handlers[:] = [handler]
     root.setLevel(level.upper())
+    # httpx logs every request URL at INFO, and WAQI's token is part of the URL.
+    logging.getLogger("httpx").setLevel(logging.WARNING)

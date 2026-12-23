@@ -5,7 +5,7 @@ import { useHiddenRisk, useLive, useLiveForecast } from '../api/hooks'
 import type { LiveResponse } from '../api/types'
 import { Gauge } from '../components/Gauge'
 import { Button, Card, CategoryBadge, Loading, PageHeader, Pills, Skeleton } from '../components/ui'
-import { categoryOf, cityLabel, groupLabel, joinList, pollutantLabel, timeAgo, type Category } from '../lib/aqi'
+import { categoryOf, cityLabel, groupLabel, joinList, percentOfLimit, pollutantLabel, timeAgo, todayInIndia, type Category } from '../lib/aqi'
 import { LIVE_CITIES, liveErrorText, type LiveCity } from '../lib/live'
 import { LEVEL_STYLE, SAFETY } from '../lib/safety'
 
@@ -133,7 +133,7 @@ function NowCard({ city }: { city: LiveCity }) {
   )
 }
 
-/** Each pollutant as a bar; the tick in the middle is its national safe limit (sub-index 100). */
+/** Each pollutant as a bar (its CPCB sub-index); the tick in the middle is its national safe limit (sub-index 100). */
 function PollutantBars({ data }: { data: LiveResponse }) {
   const subs = [...data.cpcb.sub_indices].sort((a, b) => b.sub_index - a.sub_index)
   return (
@@ -142,11 +142,12 @@ function PollutantBars({ data }: { data: LiveResponse }) {
         <ul className="grid gap-x-10 gap-y-4 sm:grid-cols-2 xl:grid-cols-1">
           {subs.map((s) => {
             const c = categoryOf(s.sub_index_rounded)
+            const pct = percentOfLimit(s.pollutant, s.concentration)
             return (
               <li key={s.pollutant}>
                 <div className="flex items-baseline justify-between text-[13px]">
                   <span className="font-medium text-fg">{pollutantLabel(s.pollutant)}</span>
-                  <span className={`tabular-nums ${s.sub_index >= 100 ? 'text-fg' : 'text-subtle'}`}>{Math.round(s.sub_index)}% of limit</span>
+                  <span className={`tabular-nums ${s.sub_index >= 100 ? 'text-fg' : 'text-subtle'}`}>{pct != null ? `${pct}% of limit` : `index ${s.sub_index_rounded}`}</span>
                 </div>
                 <div className="relative mt-2 h-1.5 rounded-full bg-raised">
                   <div className="h-full rounded-full transition-[width] duration-500" style={{ width: `${Math.min(100, s.sub_index / 2)}%`, backgroundColor: c.bg }} />
@@ -213,7 +214,7 @@ function ComingDays({ city }: { city: LiveCity }) {
       actions={<p className="hidden text-xs text-subtle sm:block">Forecast by WAQI · estimated on the CPCB scale</p>}>
       {f.isPending ? <Loading label="Loading the forecast…" />
         : f.error || !f.data?.days.length ? <p className="text-sm text-subtle">The forecast for {cityLabel(city)} isn't available right now.</p>
-          : <ForecastStrip days={f.data.days} today={f.data.issued_at?.slice(0, 10) ?? f.data.days[0].date} />}
+          : <ForecastStrip days={f.data.days} today={todayInIndia()} />}
     </Card>
   )
 }

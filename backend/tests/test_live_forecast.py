@@ -1,11 +1,11 @@
 """/live/{city}/forecast: WAQI's daily forecast turned into estimated CPCB AQI."""
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timedelta
 
 import httpx
 import pytest
 
 import aqi
-from app.services.live import forecast_days
+from app.services.live import IST, forecast_days
 from app.services.units import epa_index_to_concentration
 from tests.conftest import waqi_ok
 
@@ -13,7 +13,7 @@ API = "/api/v1"
 
 
 def day(offset: int) -> str:
-    return (datetime.now(timezone.utc).date() + timedelta(days=offset)).isoformat()
+    return (datetime.now(IST).date() + timedelta(days=offset)).isoformat()
 
 
 def waqi_with_forecast():
@@ -52,6 +52,14 @@ def test_forecast_shares_the_cached_waqi_feed_with_live(client, network):
     client.get(f"{API}/live/Delhi")
     client.get(f"{API}/live/Delhi/forecast")
     assert len([u for u in network.calls if "waqi" in u]) == 1
+
+
+def test_old_forecast_does_not_show_past_days(client, network):
+    body = waqi_with_forecast()
+    body["data"]["time"]["iso"] = (datetime.now(IST) - timedelta(days=3)).isoformat()
+    body["data"]["forecast"]["daily"]["pm25"] += [{"day": day(-3), "avg": 90, "min": 80, "max": 99}]
+    network.waqi = lambda req: httpx.Response(200, json=body)
+    assert client.get(f"{API}/live/Delhi/forecast").json()["days"][0]["date"] == day(0)
 
 
 def test_forecast_without_waqi_token_is_503(make_client):

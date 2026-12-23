@@ -20,9 +20,13 @@ def city_name(request: Request, city: str = Path(description="City name, case-in
 
 
 def client_key(request: Request) -> str:
-    """Who is calling, for rate limiting. X-Forwarded-For can be faked by any
-    client, so it is only used when TRUST_PROXY_HEADERS=true (behind Render's proxy)."""
+    """Who is calling, for rate limiting. Proxy headers are only used when
+    TRUST_PROXY_HEADERS=true. Render sits behind Cloudflare, which sets CF-Connecting-IP
+    itself. X-Forwarded-For is only a fallback: a client can fake its first entry."""
     if request.app.state.settings.trust_proxy_headers:
+        client_ip = request.headers.get("cf-connecting-ip")
+        if client_ip:
+            return client_ip.strip()
         forwarded = request.headers.get("x-forwarded-for")
         if forwarded:
             return forwarded.split(",")[0].strip()

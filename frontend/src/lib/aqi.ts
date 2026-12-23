@@ -63,6 +63,21 @@ export const POLLUTANT_INFO: Record<string, { label: string; unit: string; avera
   Pb: { label: 'Lead (Pb)', unit: 'µg/m³', averaging: '24-hour mean' },
 }
 
+/** National limit (INAQS) per pollutant: the concentration where the CPCB sub-index is 100. */
+const LIMITS: Record<string, number> = { 'PM2.5': 60, PM10: 100, NO2: 80, SO2: 80, CO: 2, O3: 100, NH3: 400, Pb: 1 }
+
+/**
+ * A concentration as a percentage of its national limit. The sub-index can't be used
+ * for this: it only matches the percentage up to 100, not above it.
+ */
+export function percentOfLimit(pollutant: string, concentration: number): number | null {
+  const limit = LIMITS[pollutant]
+  return limit ? Math.round((100 * concentration) / limit) : null
+}
+
+/** Today's date in India as YYYY-MM-DD: the forecast days are Indian calendar days. */
+export const todayInIndia = (now = new Date()) => now.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' })
+
 export const pollutantLabel = (p: string) => POLLUTANT_INFO[p]?.label ?? p
 
 /** "Bengaluru" is the dataset's name; many users search for "Bangalore". */

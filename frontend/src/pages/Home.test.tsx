@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { todayInIndia } from '../lib/aqi'
 import { Home } from './Home'
 
 function renderHome() {
@@ -25,10 +26,10 @@ const hiddenRisk = { stats: { pct_of_ok_days: 28.1, n_ok_days: 1000, n_hidden: 2
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status })
 
-const today = new Date().toISOString().slice(0, 10)
-const tomorrow = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10)
+const today = todayInIndia()
+const tomorrow = todayInIndia(new Date(Date.now() + 86_400_000))
 const forecast = {
-  city: 'Delhi', provider: 'waqi', station: 'Delhi station', issued_at: `${today}T10:00:00+05:30`, cache_expires_in_seconds: 1800, caveats: [],
+  city: 'Delhi', provider: 'waqi', station: 'Delhi station', issued_at: new Date(Date.now() - 3 * 86_400_000).toISOString(), cache_expires_in_seconds: 1800, caveats: [],
   days: [
     { date: today, aqi: 241, category: 'Poor', dominant: 'PM2.5', aqi_low: 180, aqi_high: 300, concentrations: {} },
     { date: tomorrow, aqi: 312, category: 'Very Poor', dominant: 'PM2.5', aqi_low: null, aqi_high: null, concentrations: {} },
@@ -57,7 +58,7 @@ describe('Home (live air quality)', () => {
     expect(screen.getByText(/limit long outdoor activity/)).toBeTruthy()      // plain-language tip
     expect(screen.getByText(/Updated 20 min ago/)).toBeTruthy()
     expect(screen.getByText(/Hidden risk:/)).toBeTruthy()
-    expect(screen.getByText('183% of limit')).toBeTruthy()
+    expect(screen.getByText('142% of limit')).toBeTruthy()
     expect(screen.getByText(/28% of days labelled/)).toBeTruthy()
     // Safety advice for a Moderate day, with the hidden-risk nudge.
     expect(screen.getByText('Safety today')).toBeTruthy()

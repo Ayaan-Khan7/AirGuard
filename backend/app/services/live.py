@@ -5,7 +5,9 @@ cached for LIVE_CACHE_SECONDS. Also WAQI's own daily forecast for the coming day
 Both providers return the LATEST readings, not the 24-h / 8-h averages CPCB
 uses, so the AQI computed from them is indicative only. Every response says so.
 """
+import asyncio
 import logging
+from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from urllib.parse import quote
@@ -24,6 +26,8 @@ WAQI_URL = "https://api.waqi.info/feed/{city}/"
 OPENAQ_URL = "https://api.openaq.org/v3"
 OPENAQ_MAX_STATIONS = 5          # latest-reading calls per city refresh (rate limit: 60/min)
 OPENAQ_MAX_PAGES = 5
+FAILURE_CACHE_SECONDS = 60       # after a failure, wait this long before asking the provider again
+IST = timezone(timedelta(hours=5, minutes=30))   # every city in the dataset is in India
 
 COMMON_CAVEAT = ("Computed from the latest readings, not the 24-hour (8-hour for CO and O3) "
                  "averages the official CPCB AQI uses. Indicative only.")
@@ -59,6 +63,20 @@ class LiveReading:
     fetched_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
 
 
+def _safe_message(e: Exception) -> str:
+    """What went wrong, safe for logs and API responses. httpx error texts contain
+    the request URL, and WAQI's token is part of that URL, so never use them."""
+    if isinstance(e, ProviderError):
+        return str(e)
+    if isinstance(e, httpx.HTTPStatusError):
+        return f"HTTP {e.response.status_code}"
+    if isinstance(e, httpx.TimeoutException):
+        return "timed out"
+    if isinstance(e, httpx.HTTPError):
+        return "connection failed"
+    return "unexpected response"
+
+
 def _parse_time(value: str | None) -> datetime | None:
     if not value:
         return None
@@ -76,6 +94,9 @@ class LiveService:
         # Raw WAQI feed per city: one WAQI call serves both /live and the forecast.
         self.feed_cache = TTLCache(settings.live_cache_seconds)
         self.locations_cache = TTLCache(24 * 3600)     # OpenAQ station list changes rarely
+        self.failure_cache = TTLCache(FAILURE_CACHE_SECONDS)
+        # One lock per item being fetched, so simultaneous requests share one provider call.
+        self._locks: defaultdict[tuple[str, str], asyncio.Lock] = defaultdict(asyncio.Lock)
 
     def enabled_providers(self) -> list[str]:
         """Providers that have a key, in priority order (never the keys themselves)."""
@@ -84,24 +105,41 @@ class LiveService:
 
     async def get(self, city: str) -> tuple[LiveReading, bool, float]:
         """Returns (reading, served_from_cache, seconds_until_cache_expires)."""
+        async with self._locks["live", city]:
+            return await self._get(city)
+
+    async def _get(self, city: str) -> tuple[LiveReading, bool, float]:
         cached = self.cache.get(city)
         if cached is not None:
             return cached, True, self.cache.remaining(city)
         providers = self.enabled_providers()
         if not providers:
             raise NoProvidersConfigured()
+        recent_errors = self.failure_cache.get(("live", city))
+        if recent_errors is not None:
+            raise AllProvidersFailed(recent_errors)
         errors = []
+        partial = None          # first reading with too few pollutants for an AQI
         for name in providers:
             try:
                 reading = await (self._waqi(city) if name == "waqi" else self._openaq(city))
                 self._check_fresh(reading)
-                self.cache.set(city, reading)
-                log.info("live fetched", extra={"city": city, "provider": name})
-                return reading, False, self.cache.remaining(city)
+                if aqi.compute_aqi(reading.concentrations).valid:
+                    return self._store(city, reading)
+                partial = partial or reading
             except (ProviderError, httpx.HTTPError, KeyError, TypeError, ValueError) as e:
-                log.warning("live provider failed", extra={"city": city, "provider": name, "error": str(e)})
-                errors.append(f"{name}: {e}")
+                log.warning("live provider failed", extra={"city": city, "provider": name,
+                                                        "error": _safe_message(e)})
+                errors.append(f"{name}: {_safe_message(e)}")
+        if partial is not None:
+            return self._store(city, partial)
+        self.failure_cache.set(("live", city), errors)
         raise AllProvidersFailed(errors)
+
+    def _store(self, city: str, reading: LiveReading) -> tuple[LiveReading, bool, float]:
+        self.cache.set(city, reading)
+        log.info("live fetched", extra={"city": city, "provider": reading.provider})
+        return reading, False, self.cache.remaining(city)
 
     def _check_fresh(self, reading: LiveReading) -> None:
         if not reading.concentrations:
@@ -113,17 +151,30 @@ class LiveService:
 
     # ------------------------------------------------------------------ WAQI --
     async def _waqi_feed(self, city: str) -> dict:
-        """WAQI's feed for a city (current readings + daily forecast), cached."""
-        cached = self.feed_cache.get(city)
-        if cached is not None:
-            return cached
+        """WAQI's feed for a city (current readings + daily forecast), cached.
+        A failure is remembered briefly too, so an outage doesn't use up the WAQI quota."""
+        async with self._locks["waqi", city]:
+            cached = self.feed_cache.get(city)
+            if cached is not None:
+                return cached
+            recent_error = self.failure_cache.get(("waqi", city))
+            if recent_error is not None:
+                raise ProviderError(recent_error)
+            try:
+                data = await self._fetch_waqi_feed(city)
+            except (ProviderError, httpx.HTTPError, KeyError, TypeError, ValueError) as e:
+                self.failure_cache.set(("waqi", city), _safe_message(e))
+                raise
+            self.feed_cache.set(city, data)
+            return data
+
+    async def _fetch_waqi_feed(self, city: str) -> dict:
         r = await self.client.get(WAQI_URL.format(city=quote(city.lower())),
                                   params={"token": self.settings.waqi_token})
         r.raise_for_status()
         body = r.json()
         if body.get("status") != "ok":
             raise ProviderError(f"WAQI status {body.get('status')!r}: {body.get('data')!r}")
-        self.feed_cache.set(city, body["data"])
         return body["data"]
 
     async def _waqi(self, city: str) -> LiveReading:
@@ -158,11 +209,11 @@ class LiveService:
         try:
             data = await self._waqi_feed(city)
         except (ProviderError, httpx.HTTPError, KeyError, TypeError, ValueError) as e:
-            log.warning("waqi forecast failed", extra={"city": city, "error": str(e)})
-            raise ForecastUnavailable(f"WAQI did not respond: {e}") from e
+            log.warning("waqi forecast failed", extra={"city": city, "error": _safe_message(e)})
+            raise ForecastUnavailable(f"WAQI did not respond: {_safe_message(e)}") from e
         issued = _parse_time(data.get("time", {}).get("iso"))
         days = forecast_days(data.get("forecast", {}).get("daily", {}),
-                             today=issued.date() if issued else datetime.now(timezone.utc).date())
+                             today=datetime.now(IST).date())   # not the issue date: that can be days old
         if not days:
             raise ForecastUnavailable(f"WAQI has no forecast for {city}.")
         return {
@@ -181,18 +232,19 @@ class LiveService:
     async def _openaq_locations(self, city: str) -> list[dict]:
         """Indian monitoring stations whose name or locality contains the city name.
         Fetched from OpenAQ's own station list (cached 24 h), so we don't hard-code coordinates."""
-        all_locations = self.locations_cache.get("IN")
-        if all_locations is None:
-            all_locations = []
-            for page in range(1, OPENAQ_MAX_PAGES + 1):
-                r = await self.client.get(f"{OPENAQ_URL}/locations", headers=self._openaq_headers(),
-                                          params={"iso": "IN", "limit": 1000, "page": page})
-                r.raise_for_status()
-                results = r.json().get("results", [])
-                all_locations += results
-                if len(results) < 1000:
-                    break
-            self.locations_cache.set("IN", all_locations)
+        async with self._locks["openaq", "IN"]:
+            all_locations = self.locations_cache.get("IN")
+            if all_locations is None:
+                all_locations = []
+                for page in range(1, OPENAQ_MAX_PAGES + 1):
+                    r = await self.client.get(f"{OPENAQ_URL}/locations", headers=self._openaq_headers(),
+                                              params={"iso": "IN", "limit": 1000, "page": page})
+                    r.raise_for_status()
+                    results = r.json().get("results", [])
+                    all_locations += results
+                    if len(results) < 1000:
+                        break
+                self.locations_cache.set("IN", all_locations)
         needle = city.lower()
         matches = [loc for loc in all_locations
                    if needle in (loc.get("name") or "").lower() or needle in (loc.get("locality") or "").lower()]

@@ -35,8 +35,9 @@ CPCB_NAME = {"pm25": "PM2.5", "pm10": "PM10", "no2": "NO2", "so2": "SO2", "co": 
 
 
 def epa_index_to_concentration(pollutant: str, index: float) -> float | None:
-    """Run the EPA formula backwards. None if the pollutant is unknown, the index
-    is negative, or it is above what the table defines for that pollutant."""
+    """Run the EPA formula backwards. None if the pollutant is unknown or the index
+    is negative. An index above the table gives the table's highest concentration:
+    dropping it would hide the pollutant exactly when pollution is worst."""
     if pollutant not in EPA_BREAKPOINTS or index is None or index < 0:
         return None
     _, rows = EPA_BREAKPOINTS[pollutant]
@@ -46,7 +47,7 @@ def epa_index_to_concentration(pollutant: str, index: float) -> float | None:
         if index < i_hi + 1:          # strict: 51 belongs to the 51-100 band
             index_in_band = min(index, i_hi)
             return c_lo + (index_in_band - i_lo) * (c_hi - c_lo) / (i_hi - i_lo)
-    return None
+    return rows[-1][3]
 
 
 def to_cpcb_units(pollutant: str, value: float, unit: str) -> float | None:

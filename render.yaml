@@ -24,7 +24,7 @@ services:
       # fails or its station data is too old.
       - key: LIVE_PROVIDERS
         value: waqi,openaq
-      # Behind Render's proxy, the visitor's IP arrives in X-Forwarded-For.
+      # Behind Render's proxy, the visitor's IP arrives in CF-Connecting-IP.
       - key: TRUST_PROXY_HEADERS
         value: "true"
       - key: LOG_LEVEL
