@@ -38,6 +38,7 @@ export function About() {
           <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed marker:text-subtle text-muted">
             <li>Historical data was audited and cleaned (impossible values such as copied sensor columns and stuck sensors removed; short gaps filled).</li>
             <li>The AQI was recomputed with the CPCB method from cleaned <strong className="font-medium text-fg">hourly</strong> data, so CO and O₃ use real 8-hour averages.</li>
+            <li><strong className="font-medium text-fg">Pollutant alert:</strong> shown when the AQI is Moderate or better but any pollutant is over its national limit, with a gentler notice from 80% of it. The safety steps are our own general guidance.</li>
             <li><strong className="font-medium text-fg">Hidden-risk day:</strong> category Satisfactory or Moderate, but 2+ pollutant groups at ≥ 80% of their standard (PM2.5 and PM10 counted once).</li>
             <li>Forecasts were tested with time-based validation against the rule "tomorrow = today", which no model beat.</li>
             <li>Live AQI comes from CPCB's own station data (data.gov.in): each station's 24-hour AQI, averaged over the city. If that is unavailable, it is recomputed from the latest readings of WAQI (US EPA index values converted back to concentrations with the tables WAQI uses) or OpenAQ.</li>
