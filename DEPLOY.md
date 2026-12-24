@@ -132,8 +132,7 @@ Replace the names with yours.
 | `/api/v1/hidden-risk/matrix` | seasons × cities cells |
 | `/api/v1/live/Bengaluru` | 200 with keys; 503 "not configured" without |
 
-**Frontend** (`https://aqi-insight.vercel.app`): `/`, `/explore` (open directly + refresh), `/hidden-risk`,
-`/events`, `/forecast`, `/calculator` (press "Fill CPCB example" → **183, Moderate**), `/about`.
+**Frontend** (`https://aqi-insight.vercel.app`): `/`, `/cities` (open directly + refresh), `/insights`, `/about`.
 
 **CORS** (should print NO `access-control-allow-origin` line for a foreign site):
 ```powershell

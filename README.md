@@ -13,7 +13,8 @@ that happens, using 5½ years of CPCB data from 26 Indian cities.
 
 * **Now:** live air quality for six major cities: an AQI dial, plain-language advice, each pollutant
   against its safe limit, a hidden-risk warning, and a forecast for the coming days (from WAQI,
-  converted to the CPCB scale).
+  converted to the CPCB scale). A city shows a live AQI only while its station is reporting: readings
+  over 6 hours old are rejected, and at least 3 pollutants are needed.
 * **Cities:** daily AQI and pollutant history for 26 cities (2015–2020), with quick year buttons.
 * **Insights:** hidden-risk days by city and season, the 2020 COVID-19 lockdown, and Diwali.
 
@@ -27,7 +28,8 @@ the past week of daily data, which only exists up to 2020, so the app shows WAQI
 2. **The extra pollutant is usually CO or ozone**, rarely NO₂ or SO₂.
 3. **Hidden risk changes city rankings.** By AQI, Bengaluru is the cleanest of 13 cities (2019);
    by hidden-risk days, it's 3rd.
-4. **No model beat the simple rule "tomorrow = today"**, so the app uses that rule as its main forecast.
+4. **No model beat the simple rule "tomorrow = today"**, so the API's own forecast uses that rule.
+   The app shows WAQI's live forecast instead.
 5. **The COVID-19 lockdown effect is smaller than it looks.** PM2.5 fell 45%, but 2020 was already
    cleaner before the lockdown; adjusting for that halves the drop to 24%.
 
@@ -38,8 +40,8 @@ More detail: [findings summary](analysis/reports/findings_summary.md).
 | Hidden risk by city and season | City Explorer |
 |---|---|
 | ![Hidden-risk heatmap](docs/screenshots/hidden-risk.png) | ![City Explorer, Delhi](docs/screenshots/explorer.png) |
-| **Lockdown and Diwali** | **Next-day forecast** |
-| ![Events page](docs/screenshots/events.png) | ![Forecast page](docs/screenshots/forecast.png) |
+| **COVID-19 lockdown** | **Live air quality and forecast** |
+| ![Lockdown page](docs/screenshots/events.png) | ![Now page, Delhi](docs/screenshots/now.png) |
 
 ## How it's built
 
@@ -68,7 +70,8 @@ Deployment steps: [DEPLOY.md](DEPLOY.md).
 ## Limitations
 
 * Not a health model and not medical advice.
-* The historical data ends in July 2020, so forecasts are for past dates, not today.
+* The historical data ends in July 2020, so the project's own model can only forecast past dates.
+  The coming-days forecast in the app is WAQI's, and it can differ a lot from the live reading.
 * Live AQI is provisional: it uses the latest readings, not official 24-hour (8-hour for CO and O₃) averages.
 * The 80% "near the limit" threshold is a choice; the exact percentages change with it.
 * No weather data, so the lockdown and Diwali results are associations, not proof.
