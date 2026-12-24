@@ -90,7 +90,7 @@ function Chart({ city, measure, year }: { city: string; measure: Measure; year: 
               labelFormatter={(d) => new Date(String(d)).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
               formatter={(v) => [isAqi ? `${v} · ${categoryOf(Number(v)).name}` : `${v} ${info.unit}`, label]} />
             <Area type="monotone" dataKey="value" stroke={CHART.accent} strokeWidth={year === 'All' ? 1.2 : 1.6}
-              fill="url(#area-fill)" dot={false} activeDot={{ r: 4, fill: CHART.accent, stroke: '#070c17', strokeWidth: 2 }} isAnimationActive={false} />
+              fill="url(#area-fill)" dot={false} activeDot={{ r: 4, fill: CHART.accent, stroke: '#000000', strokeWidth: 2 }} isAnimationActive={false} />
           </AreaChart>
         </ResponsiveContainer>
       </div>
@@ -162,7 +162,7 @@ function StatCard({ label, hint, icon, children }: { label: string; hint?: strin
   return (
     <Card>
       <p className="flex items-center gap-2 text-[13px] text-subtle">
-        {icon && <span className="text-accent [&>svg]:h-4 [&>svg]:w-4" aria-hidden>{icon}</span>}{label}
+        {icon && <span className="text-fg [&>svg]:h-4 [&>svg]:w-4" aria-hidden>{icon}</span>}{label}
       </p>
       <div className="mt-3">{children}</div>
       {hint && <p className="mt-1.5 text-xs text-subtle">{hint}</p>}

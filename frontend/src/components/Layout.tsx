@@ -1,19 +1,20 @@
-import { Building, Gauge, Info, Lightbulb, type LucideIcon } from 'lucide-react'
-import { Suspense, useId } from 'react'
+import { Menu, X } from 'lucide-react'
+import { Suspense, useEffect, useId, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { useHealth } from '../api/hooks'
-import { Loading, WakeUpBanner } from './ui'
 import { providerName } from '../lib/live'
+import { Loading, WakeUpBanner } from './ui'
 
-const LINKS: { to: string; label: string; icon: LucideIcon }[] = [
-  { to: '/', label: 'Now', icon: Gauge },
-  { to: '/cities', label: 'Cities', icon: Building },
-  { to: '/insights', label: 'Insights', icon: Lightbulb },
+const LINKS = [
+  { to: '/', label: 'Now' },
+  { to: '/cities', label: 'Cities' },
+  { to: '/insights', label: 'Insights' },
+  { to: '/about', label: 'About' },
 ]
 
 export function Logo({ className = 'h-8 w-8' }: { className?: string }) {
-  // Each logo needs its own gradient id: the sidebar copy is hidden on phones, and a
-  // gradient inside a hidden element would leave the visible logo blank.
+  // Each logo needs its own gradient id: two logos sharing one id would
+  // break if the first were hidden.
   const id = useId()
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden>
@@ -38,14 +39,14 @@ const Brand = () => (
 )
 
 /** "Live data on / off", from the API's health check. */
-function Status() {
+function Status({ short = false }: { short?: boolean }) {
   const health = useHealth()
   const providers = health.data?.live_providers_enabled ?? []
   const state = health.isPending ? 'checking' : health.error ? 'offline' : providers.length ? 'live' : 'history'
   const dot = { checking: 'bg-subtle', offline: 'bg-rose-400', live: 'bg-accent', history: 'bg-amber-400' }[state]
   const text = {
     checking: 'Connecting…', offline: 'API unreachable',
-    live: `Live data · ${providers.map(providerName).join(', ')}`, history: 'History only',
+    live: short ? 'Live data' : `Live data · ${providers.map(providerName).join(', ')}`, history: 'History only',
   }[state]
   return (
     <div className="flex items-center gap-2 text-xs text-muted">
@@ -60,86 +61,64 @@ function Status() {
 
 export function Layout() {
   const { pathname } = useLocation()
-  return (
-    <div className="min-h-screen lg:pl-60">
-      {/* Desktop: fixed sidebar. */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col border-r border-line bg-[#080e1b]/95 px-3 py-5 lg:flex">
-        <div className="px-2.5"><Brand /></div>
-        <nav aria-label="Main" className="mt-8 flex flex-col gap-0.5">
-          <p className="mb-2 px-2.5 text-[11px] font-medium tracking-wider text-subtle uppercase">Dashboard</p>
-          {LINKS.map(({ to, label, icon: Icon }) => (
-            <NavLink key={to} to={to} end={to === '/'}
-              className={({ isActive }) => `group relative flex h-9 items-center gap-3 rounded-lg px-2.5 text-sm font-medium transition-colors ${isActive
-                ? 'bg-raised text-fg' : 'text-muted hover:bg-raised/60 hover:text-fg'}`}>
-              {({ isActive }) => (
-                <>
-                  {isActive && <span className="absolute top-2 bottom-2 left-0 w-0.5 rounded-full bg-accent" aria-hidden />}
-                  <Icon className={`h-4 w-4 ${isActive ? 'text-accent' : 'text-subtle group-hover:text-muted'}`} aria-hidden />
-                  {label}
-                </>
-              )}
-            </NavLink>
-          ))}
-        </nav>
-        <div className="mt-auto space-y-4">
-          <NavLink to="/about"
-            className={({ isActive }) => `flex h-9 items-center gap-3 rounded-lg px-2.5 text-sm font-medium transition-colors ${isActive ? 'bg-raised text-fg' : 'text-muted hover:bg-raised/60 hover:text-fg'}`}>
-            <Info className="h-4 w-4 text-subtle" aria-hidden /> About & method
-          </NavLink>
-          <div className="rounded-lg border border-line bg-surface p-3">
-            <Status />
-            <p className="mt-2 text-[11px] leading-relaxed text-subtle">CPCB data 2015–2020 · AQI by the official CPCB method · Not medical advice</p>
-          </div>
-        </div>
-      </aside>
+  const [open, setOpen] = useState(false)
+  const menuId = useId()
+  useEffect(() => {
+    if (!open) return
+    const close = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    document.addEventListener('keydown', close)
+    return () => document.removeEventListener('keydown', close)
+  }, [open])
 
-      {/* Tablet and phone: top bar. Tablet shows the tabs here; phones use the bottom bar. */}
-      <header className="sticky top-0 z-30 border-b border-line bg-canvas/85 backdrop-blur-lg lg:hidden">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4">
+  return (
+    <div className="flex min-h-screen flex-col">
+      <header className="sticky top-0 z-30 border-b border-line bg-canvas/80 backdrop-blur-md">
+        <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
           <Brand />
-          <nav aria-label="Main" className="hidden items-center gap-1 sm:flex">
-            {LINKS.map(({ to, label, icon: Icon }) => (
+          <nav aria-label="Main" className="absolute top-1/2 left-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-8 md:flex">
+            {LINKS.map(({ to, label }) => (
               <NavLink key={to} to={to} end={to === '/'}
-                className={({ isActive }) => `flex h-8 items-center gap-2 rounded-md px-3 text-[13px] font-medium transition-colors ${isActive ? 'bg-raised text-fg' : 'text-muted hover:text-fg'}`}>
-                <Icon className="h-4 w-4" aria-hidden />{label}
+                className={({ isActive }) => `py-2 text-sm transition-colors hover:text-fg ${isActive ? 'text-fg' : 'text-muted'}`}>
+                {label}
               </NavLink>
             ))}
           </nav>
-          <Link to="/about" aria-label="About & method" className="flex h-8 w-8 items-center justify-center rounded-md text-muted hover:bg-raised hover:text-fg sm:hidden">
-            <Info className="h-4 w-4" aria-hidden />
-          </Link>
+          <div className="hidden md:block"><Status short /></div>
+          <button type="button" onClick={() => setOpen(!open)} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls={menuId}
+            className="-mr-2 flex h-11 w-11 items-center justify-center rounded-lg text-fg md:hidden">
+            {open ? <X className="h-6 w-6" aria-hidden /> : <Menu className="h-6 w-6" aria-hidden />}
+          </button>
         </div>
+        {open && (
+          <nav id={menuId} aria-label="Main" className="animate-slide-down absolute inset-x-0 top-full border-y border-line bg-canvas px-4 pt-2 pb-5 md:hidden">
+            {LINKS.map(({ to, label }) => (
+              <NavLink key={to} to={to} end={to === '/'} onClick={() => setOpen(false)}
+                className={({ isActive }) => `flex h-12 items-center text-base ${isActive ? 'text-fg' : 'text-muted'}`}>
+                {label}
+              </NavLink>
+            ))}
+            <div className="mt-2 border-t border-line pt-4"><Status /></div>
+          </nav>
+        )}
       </header>
 
       <WakeUpBanner />
 
-      <main>
+      <main className="flex-1 overflow-x-clip">
         {/* The key replays the entrance animation on each page. */}
-        <div key={pathname} className="animate-fade-up mx-auto max-w-6xl px-4 pt-6 pb-28 sm:px-6 sm:pt-8 sm:pb-12 lg:px-10 lg:pt-10">
+        <div key={pathname} className="animate-fade-up mx-auto max-w-6xl px-4 pt-10 pb-16 sm:px-6 sm:pt-14 sm:pb-20">
           <Suspense fallback={<Loading label="Loading page…" />}>
             <Outlet />
           </Suspense>
         </div>
       </main>
 
-      <footer className="hidden border-t border-line sm:block lg:hidden">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-5 text-xs text-subtle">
+      <footer className="border-t border-line">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-xs text-subtle sm:px-6">
           <Status />
-          <p>CPCB, WAQI and OpenAQ data · Not medical advice · <Link to="/about" className="text-muted hover:text-fg">About & method</Link></p>
+          <p>AQI by the official CPCB method · Not medical advice · <Link to="/about" className="text-muted hover:text-fg">About & method</Link></p>
         </div>
       </footer>
-
-      {/* Phones: bottom tab bar within thumb reach. */}
-      <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-[#080e1b]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-lg sm:hidden">
-        <div className="grid grid-cols-3">
-          {LINKS.map(({ to, label, icon: Icon }) => (
-            <NavLink key={to} to={to} end={to === '/'}
-              className={({ isActive }) => `flex flex-col items-center gap-1 py-2.5 text-[11px] font-medium transition-colors ${isActive ? 'text-accent' : 'text-subtle'}`}>
-              <Icon className="h-5 w-5" aria-hidden />{label}
-            </NavLink>
-          ))}
-        </div>
-      </nav>
     </div>
   )
 }

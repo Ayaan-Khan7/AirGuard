@@ -33,7 +33,7 @@ export function CategoryBadge({ category, aqi, size = 'md' }: { category?: strin
 export function Loading({ label = 'Loading…' }: { label?: string }) {
   return (
     <div role="status" className="flex items-center gap-3 py-8 text-sm text-subtle">
-      <span className="h-4 w-4 animate-spin rounded-full border-2 border-line border-t-accent" aria-hidden />
+      <span className="h-4 w-4 animate-spin rounded-full border-2 border-line-strong border-t-white" aria-hidden />
       {label}
     </div>
   )
@@ -81,8 +81,8 @@ export function PageHeader({ title, intro, eyebrow, actions }: { title: string; 
   return (
     <header className="mb-6 flex flex-col gap-4 sm:mb-8 md:flex-row md:items-end md:justify-between">
       <div>
-        {eyebrow && <p className="mb-2 text-xs font-medium tracking-wide text-accent uppercase">{eyebrow}</p>}
-        <h1 className="text-2xl font-semibold sm:text-[28px]">{title}</h1>
+        {eyebrow && <p className="mb-2 text-xs font-medium tracking-wide text-subtle uppercase">{eyebrow}</p>}
+        <h1 className="text-fade text-3xl leading-tight font-medium tracking-[-0.04em] sm:text-5xl">{title}</h1>
         {intro && <div className="mt-1.5 max-w-2xl text-[15px] leading-relaxed text-muted">{intro}</div>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
@@ -95,7 +95,7 @@ export function Card({ title, subtitle, children, className = '', style, actions
 }) {
   return (
     <section style={style}
-      className={`rounded-xl border border-line bg-surface/80 shadow-[inset_0_1px_0_rgb(255_255_255/.03),0_10px_30px_-18px_rgb(0_0_0/.7)] ${padded ? 'p-5 sm:p-6' : ''} ${className}`}>
+      className={`rounded-xl border border-line bg-surface/80 ${padded ? 'p-5 sm:p-6' : ''} ${className}`}>
       {(title || actions) && (
         <div className="flex items-start justify-between gap-4">
           <div>
@@ -127,8 +127,8 @@ export function Button({ children, variant = 'primary', size = 'md', icon, class
   children: ReactNode; variant?: 'primary' | 'secondary' | 'ghost'; size?: 'sm' | 'md'; icon?: ReactNode
 } & ButtonHTMLAttributes<HTMLButtonElement>) {
   const styles = {
-    primary: 'bg-accent text-[#04140d] hover:bg-[#5fe0ae] shadow-[0_1px_0_rgb(255_255_255/.25)_inset]',
-    secondary: 'border border-line bg-raised text-fg hover:border-line-strong hover:bg-[#16223a]',
+    primary: 'bg-bright hover:brightness-90',
+    secondary: 'border border-line bg-raised text-fg hover:border-line-strong hover:bg-[#202124]',
     ghost: 'text-muted hover:bg-raised hover:text-fg',
   }[variant]
   return (
@@ -149,14 +149,14 @@ export function Pills<T extends string>({ options, value, onChange, label, rende
 }) {
   return (
     <div role="radiogroup" aria-label={label}
-      className="no-scrollbar inline-flex max-w-full gap-0.5 overflow-x-auto rounded-lg border border-line bg-surface p-0.5">
+      className="no-scrollbar inline-flex max-w-full gap-0.5 overflow-x-auto rounded-xl border border-line bg-surface p-1">
       {options.map((o) => {
         const active = o === value
         return (
           <button key={o} type="button" role="radio" aria-checked={active} onClick={() => onChange(o)}
-            className={`h-8 shrink-0 rounded-md px-3 text-[13px] font-medium whitespace-nowrap transition-colors ${active
-              ? 'bg-raised text-fg shadow-[inset_0_0_0_1px_var(--color-line-strong)]'
-              : 'text-subtle hover:text-fg'}`}>
+            className={`h-9 shrink-0 rounded-lg px-3.5 text-[13px] font-medium whitespace-nowrap transition-colors ${active
+              ? 'bg-bright'
+              : 'text-muted hover:text-fg'}`}>
             {render ? render(o) : o}
           </button>
         )
@@ -206,7 +206,7 @@ export function SearchSelect({ value, options, onChange, label, render = (o) => 
         <ChevronDown className={`h-4 w-4 text-subtle transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden />
       </button>
       {open && (
-        <div className="animate-fade-up absolute z-40 mt-1.5 w-full overflow-hidden rounded-lg border border-line-strong bg-[#0f182b] shadow-[0_20px_40px_-12px_rgb(0_0_0/.7)]">
+        <div className="animate-fade-up absolute z-40 mt-1.5 w-full overflow-hidden rounded-lg border border-line-strong bg-[#111113] shadow-[0_20px_40px_-12px_rgb(0_0_0/.7)]">
           <div className="flex items-center gap-2 border-b border-line px-3">
             <Search className="h-4 w-4 text-subtle" aria-hidden />
             <input autoFocus type="text" value={query} placeholder={placeholder} aria-label={`Search ${label.toLowerCase()}`}
@@ -219,7 +219,7 @@ export function SearchSelect({ value, options, onChange, label, render = (o) => 
               <li key={o} role="option" aria-selected={o === value} onMouseEnter={() => setActive(i)} onClick={() => choose(o)}
                 className={`flex cursor-pointer items-center justify-between rounded-md px-3 py-2 text-sm ${i === active ? 'bg-raised text-fg' : 'text-muted'}`}>
                 {render(o)}
-                {o === value && <Check className="h-4 w-4 text-accent" aria-hidden />}
+                {o === value && <Check className="h-4 w-4 text-fg" aria-hidden />}
               </li>
             ))}
           </ul>
@@ -247,8 +247,8 @@ export function WakeUpBanner() {
   }, [fetching])
   if (!fetching || !slow) return null
   return (
-    <div role="status" className="flex items-center justify-center gap-2 border-b border-accent/20 bg-accent/10 px-4 py-2 text-[13px] text-fg">
-      <span className="h-3 w-3 animate-spin rounded-full border-2 border-accent/30 border-t-accent" aria-hidden />
+    <div role="status" className="flex items-center justify-center gap-2 border-b border-line bg-raised px-4 py-2 text-[13px] text-fg">
+      <span className="h-3 w-3 animate-spin rounded-full border-2 border-line-strong border-t-white" aria-hidden />
       Waking up the server. It sleeps when idle, so this can take up to a minute.
     </div>
   )
