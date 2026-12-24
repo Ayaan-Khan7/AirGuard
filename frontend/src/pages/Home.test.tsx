@@ -57,6 +57,7 @@ describe('Home (live air quality)', () => {
     await waitFor(() => expect(screen.getByLabelText('AQI 183, Moderate')).toBeTruthy())
     expect(screen.getByText(/limit long outdoor activity/)).toBeTruthy()      // plain-language tip
     expect(screen.getByText(/Updated 20 min ago/)).toBeTruthy()
+    expect(screen.getByText(/One station's latest reading, not the city's official AQI/)).toBeTruthy()
     expect(screen.getByText(/Hidden risk:/)).toBeTruthy()
     expect(screen.getByText('142% of limit')).toBeTruthy()
     expect(screen.getByText(/28% of days labelled/)).toBeTruthy()
@@ -67,6 +68,12 @@ describe('Home (live air quality)', () => {
     expect(screen.getByText(/lean towards the more careful advice/)).toBeTruthy()
     // The dial shows 183, and so do the five other city tiles.
     await waitFor(() => expect(screen.getAllByText('183').length).toBe(6))
+  })
+
+  it('says how many stations a reading covers', async () => {
+    mockApi((city) => json({ ...live(city), stations: ['A', 'B', 'C'] }))
+    renderHome()
+    await waitFor(() => expect(screen.getByText(/Latest readings from 3 stations, not the city's official AQI/)).toBeTruthy())
   })
 
   it('switches city from the pills and remembers the choice', async () => {

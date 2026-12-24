@@ -72,7 +72,8 @@ Deployment steps: [DEPLOY.md](DEPLOY.md).
 * Not a health model and not medical advice.
 * The historical data ends in July 2020, so the project's own model can only forecast past dates.
   The coming-days forecast in the app is WAQI's, and it can differ a lot from the live reading.
-* Live AQI is provisional: it uses the latest readings, not official 24-hour (8-hour for CO and O₃) averages.
+* Live AQI is not the city's official AQI: it is the latest reading, usually from one station. CPCB averages
+  24 hours (8 for CO and O₃) over all of a city's stations.
 * The 80% "near the limit" threshold is a choice; the exact percentages change with it.
 * No weather data, so the lockdown and Diwali results are associations, not proof.
 

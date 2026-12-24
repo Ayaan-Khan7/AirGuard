@@ -6,7 +6,7 @@ import type { LiveResponse } from '../api/types'
 import { Gauge } from '../components/Gauge'
 import { Button, Card, CategoryBadge, Loading, PageHeader, Pills, Skeleton } from '../components/ui'
 import { categoryOf, cityLabel, groupLabel, joinList, percentOfLimit, pollutantLabel, timeAgo, todayInIndia, type Category } from '../lib/aqi'
-import { LIVE_CITIES, adviceFor, liveErrorText, type LiveCity } from '../lib/live'
+import { CPCB_URL, LIVE_CITIES, adviceFor, liveErrorText, readingScope, type LiveCity } from '../lib/live'
 import { LEVEL_STYLE, SAFETY } from '../lib/safety'
 
 const STORAGE_KEY = 'airguard.city'
@@ -39,7 +39,7 @@ export function Home() {
       <section className="mt-10" aria-labelledby="other-cities">
         <div className="mb-4 flex items-baseline justify-between">
           <h2 id="other-cities" className="text-[15px] font-semibold">Other cities</h2>
-          <p className="text-xs text-subtle">Tap a city to see details</p>
+          <p className="text-xs text-subtle">Latest station readings, not official city AQIs</p>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {LIVE_CITIES.filter((c) => c !== city).map((c) => <CityTile key={c} city={c} onSelect={() => choose(c)} />)}
@@ -91,6 +91,10 @@ function NowCard({ city }: { city: LiveCity }) {
           <div className="flex flex-col items-center">
             <Gauge aqi={cpcb.aqi ?? null} />
             <div className="-mt-3"><CategoryBadge category={cpcb.category} /></div>
+            <p className="mt-3 max-w-56 text-center text-xs leading-relaxed text-subtle">
+              {readingScope(d.stations)}, not the city's official AQI.{' '}
+              <a href={CPCB_URL} target="_blank" rel="noreferrer" className="text-accent underline underline-offset-2">See CPCB's</a>
+            </p>
           </div>
           <div>
             {cpcb.valid && cat ? (
@@ -113,7 +117,7 @@ function NowCard({ city }: { city: LiveCity }) {
                 <p className="text-fg">The station reported too few pollutants for an official AQI ({cpcb.reason}).</p>
                 {advice && (
                   <p className="mt-2 text-sm text-muted">
-                    What it did report already puts the air at <strong className="font-medium text-fg">{advice.category.name}</strong> or worse.
+                    What it did report already puts the air there, right now, at <strong className="font-medium text-fg">{advice.category.name}</strong> or worse.
                   </p>
                 )}
               </>
@@ -194,7 +198,7 @@ function SafetyCard({ category, partial, hiddenRisk }: { category: Category; par
   ]
   return (
     <Card className="xl:col-span-3" title={<span className="flex items-center gap-2"><ShieldPlus className="h-4 w-4 text-accent" aria-hidden />Safety today</span>}
-      subtitle="What to do at this air quality" actions={<Verdict category={category} />}>
+      subtitle="Based on the latest reading, which can change within hours" actions={<Verdict category={category} />}>
       <ul className="grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 xl:grid-cols-4">
         {items.map(({ icon: Icon, title, text }) => (
           <li key={title} className="flex gap-3 bg-surface p-4">
@@ -231,13 +235,13 @@ function ComingDays({ city }: { city: LiveCity }) {
             <>
               {now && forecastNow && now.min > forecastNow.min && (
                 <p className="mb-4 text-[13px] text-amber-200/90">
-                  The live reading ({now.name}) is worse than today's forecast ({forecastNow.name}). Today's advice follows the live
-                  reading; the coming days may also turn out worse than forecast.
+                  The latest station reading ({now.name}) is worse than today's forecast ({forecastNow.name}). Today's advice follows the
+                  station; the coming days may also turn out worse than forecast.
                 </p>
               )}
               {now && forecastNow && now.min < forecastNow.min && (
                 <p className="mb-4 text-[13px] text-muted">
-                  The air is better right now ({now.name}) than the forecast for today as a whole ({forecastNow.name}), so it may get worse.
+                  The air at the station is better right now ({now.name}) than the forecast for today as a whole ({forecastNow.name}), so it may get worse.
                 </p>
               )}
               <ForecastStrip days={f.data.days} today={today} now={now} />

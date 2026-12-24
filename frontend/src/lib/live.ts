@@ -55,3 +55,10 @@ export function adviceFor(live: LiveResponse | undefined): { category: Category;
   const highest = Math.max(0, ...sub_indices.map((s) => s.sub_index_rounded))
   return highest > 100 ? { category: categoryOf(highest), partial: true } : undefined
 }
+
+/** CPCB's dashboard, with the official 24-hour AQI of each city. */
+export const CPCB_URL = 'https://airquality.cpcb.gov.in/ccr/'
+
+/** What a live number covers. It is never the city's AQI: CPCB averages 24 hours over all of a city's stations. */
+export const readingScope = (stations: string[]) =>
+  stations.length > 1 ? `Latest readings from ${stations.length} stations` : "One station's latest reading"
