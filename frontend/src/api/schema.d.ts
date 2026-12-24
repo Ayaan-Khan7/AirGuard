@@ -191,9 +191,9 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * WAQI's daily forecast for the coming days, as estimated CPCB AQI
-         * @description Real-time outlook from WAQI (PM2.5, PM10, O3), from today on. Shares WAQI's
-         *     cached feed with /live, so it adds no extra WAQI call within the cache window.
+         * Estimated CPCB AQI for the coming days
+         * @description From today on: Open-Meteo's forecast, corrected with CPCB's current reading. Without a CPCB
+         *     reading it is WAQI's own forecast (PM2.5, PM10, O3), uncorrected. `provider` says which.
          */
         get: operations["live_forecast_api_v1_live__city__forecast_get"];
         put?: never;
@@ -482,12 +482,12 @@ export interface components {
             dominant: string;
             /**
              * Aqi Low
-             * @description Estimate from WAQI's daily minimum values
+             * @description open-meteo: low end of the likely range. waqi: from the day's minimum values
              */
             aqi_low: number | null;
             /**
              * Aqi High
-             * @description Estimate from WAQI's daily maximum values
+             * @description open-meteo: high end of the likely range. waqi: from the day's maximum values
              */
             aqi_high: number | null;
             /**

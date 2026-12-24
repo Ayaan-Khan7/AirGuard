@@ -55,7 +55,7 @@ export const useLive = (city: string) =>
     retry: (failures, error) => failures < 1 && !(error instanceof ApiError && [404, 429, 503].includes(error.status)),
   })
 
-/** WAQI's forecast for the coming days. It changes a few times a day at most. */
+/** The forecast for the coming days. It changes a few times a day at most. */
 export const useLiveForecast = (city: string) =>
   useQuery({
     queryKey: ['live-forecast', city],

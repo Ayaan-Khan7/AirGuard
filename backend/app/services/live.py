@@ -1,6 +1,7 @@
 """
 Live air quality: CPCB's own data first, then WAQI, then OpenAQ (order set by LIVE_PROVIDERS),
-cached for LIVE_CACHE_SECONDS. Also WAQI's own daily forecast for the coming days.
+cached for LIVE_CACHE_SECONDS. Also the coming days: Open-Meteo's forecast
+corrected with CPCB's reading, or WAQI's own forecast when that isn't possible.
 
 CPCB (via data.gov.in) gives each station's 24-h / 8-h averages, so its AQI is the city's
 official kind of AQI. WAQI and OpenAQ return the LATEST readings, so the AQI computed
@@ -19,6 +20,7 @@ import aqi
 import hidden_risk
 
 from app.config import Settings
+from app.services import outlook
 from app.services.cache import TTLCache
 from app.services.units import CPCB_NAME, WAQI_BREAKPOINTS, epa_index_to_concentration, to_cpcb_units
 
@@ -49,7 +51,7 @@ class NoProvidersConfigured(Exception):
 
 
 class ForecastUnavailable(Exception):
-    """WAQI is switched off, failed, or has no forecast for this city."""
+    """No forecast source worked for this city."""
 
 
 class AllProvidersFailed(Exception):
@@ -68,6 +70,7 @@ class LiveReading:
     caveats: list[str] = field(default_factory=list)
     provider_aqi: dict | None = None          # the provider's own index, for transparency
     city_aqi: int | None = None               # CPCB only: the city's AQI (mean of its stations)
+    location: tuple[float, float] | None = None   # CPCB only: the middle of its stations
     fetched_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
 
 
@@ -101,6 +104,7 @@ class LiveService:
         self.cache = TTLCache(settings.live_cache_seconds)
         # Raw WAQI feed per city: one WAQI call serves both /live and the forecast.
         self.feed_cache = TTLCache(settings.live_cache_seconds)
+        self.outlook_cache = TTLCache(settings.live_cache_seconds)
         self.locations_cache = TTLCache(24 * 3600)     # OpenAQ station list changes rarely
         self.failure_cache = TTLCache(FAILURE_CACHE_SECONDS)
         # One lock per item being fetched, so simultaneous requests share one provider call.
@@ -226,12 +230,58 @@ class LiveService:
             provider_aqi={"value": data.get("aqi"), "scale": "US EPA", "dominant": data.get("dominentpol")},
         )
 
-    # ------------------------------------------------------- WAQI forecast --
+    # ------------------------------------------------------------ forecast --
     async def forecast(self, city: str) -> tuple[dict, float]:
+        """Coming days: Open-Meteo corrected with CPCB, else WAQI's forecast.
+        Returns (forecast, seconds_until_cache_expires)."""
+        try:
+            async with self._locks["outlook", city]:
+                return await self._corrected_forecast(city)
+        except (AllProvidersFailed, NoProvidersConfigured, ProviderError,
+                httpx.HTTPError, KeyError, IndexError, TypeError, ValueError) as e:
+            log.warning("corrected forecast failed", extra={"city": city, "error": _safe_message(e)})
+        return await self._waqi_forecast(city)
+
+    async def _corrected_forecast(self, city: str) -> tuple[dict, float]:
+        now = datetime.now(IST)
+        cached = self.outlook_cache.get(city)
+        if cached is not None and cached["days"][0]["date"] == now.date():     # not across midnight
+            return cached, self.outlook_cache.remaining(city)
+        reading, _, _ = await self.get(city)
+        if reading.city_aqi is None or reading.location is None or reading.measured_at is None:
+            raise ProviderError("no CPCB reading to correct the forecast with")
+        if (error := self.failure_cache.get("open-meteo")) is not None:
+            raise ProviderError(error)
+        try:
+            r = await self.client.get(outlook.OPEN_METEO_URL, params=outlook.params(*reading.location))
+            r.raise_for_status()
+        except httpx.HTTPError as e:
+            self.failure_cache.set("open-meteo", _safe_message(e))
+            raise
+        days = outlook.corrected_days(r.json()["hourly"], reading.concentrations, reading.city_aqi,
+                                      reading.measured_at.astimezone(IST), now)
+        if not days or days[0]["date"] != now.date():
+            raise ProviderError("Open-Meteo's forecast could not be corrected")
+        result = {
+            "city": city, "provider": "open-meteo",
+            "station": f"Average of {len(reading.stations)} CPCB station(s)",
+            "issued_at": None,          # Open-Meteo doesn't say when its model last ran
+            "days": days,
+            "caveats": [
+                "CPCB's current reading, moved by half of the change that Open-Meteo's forecast (CAMS model) expects, "
+                "because the model tends to swing too much. CO, O3 and NH3 are kept at their current level.",
+                "The low-high range is how much these cities' AQI usually changed over the same number of days "
+                "in 2015-2020 (the middle 80%). The accuracy of this forecast itself has not been measured yet.",
+            ],
+        }
+        self.outlook_cache.set(city, result)
+        return result, self.outlook_cache.remaining(city)
+
+    async def _waqi_forecast(self, city: str) -> tuple[dict, float]:
         """WAQI's daily forecast from today on, turned into estimated CPCB AQI values.
         Returns (forecast, seconds_until_cache_expires)."""
         if not self.settings.waqi_token:
-            raise ForecastUnavailable("Forecasts need WAQI, which is not configured on this server (no WAQI_TOKEN).")
+            raise ForecastUnavailable("No forecast: CPCB's reading is unavailable, and the backup, WAQI, is not configured (no WAQI_TOKEN).")
         try:
             data = await self._waqi_feed(city)
         except (ProviderError, httpx.HTTPError, KeyError, TypeError, ValueError) as e:
@@ -326,6 +376,7 @@ def cpcb_city_reading(rows: list[dict], oldest: datetime) -> LiveReading:
     AQIs and the 11 cities compared were identical."""
     stations: dict[str, dict[str, float]] = {}
     updated: dict[str, datetime] = {}
+    places: dict[str, tuple[float, float]] = {}
     newest = None
     for row in rows:
         pollutant, value = CPCB_POLLUTANTS.get(row.get("pollutant_id")), row.get("avg_value")
@@ -336,6 +387,10 @@ def cpcb_city_reading(rows: list[dict], oldest: datetime) -> LiveReading:
         if when >= oldest:
             stations.setdefault(row["station"], {})[pollutant] = float(value)
             updated[row["station"]] = when
+            try:
+                places[row["station"]] = float(row["latitude"]), float(row["longitude"])
+            except (KeyError, TypeError, ValueError):
+                pass                       # some stations have no position
     if newest is None:
         raise ProviderError("no usable pollutant values")
     if not stations:
@@ -347,6 +402,7 @@ def cpcb_city_reading(rows: list[dict], oldest: datetime) -> LiveReading:
 
     def mean(values: list[float]) -> float:
         return sum(values) / len(values)
+    located = [places[name] for name in valid if name in places]
     conc = {}
     for p in aqi.POLLUTANTS:
         subs = [s[p] for s in valid.values() if p in s]
@@ -357,6 +413,7 @@ def cpcb_city_reading(rows: list[dict], oldest: datetime) -> LiveReading:
         concentrations=conc,
         measured_at=max(updated[name] for name in valid),
         stations=sorted(valid),
+        location=(mean([x for x, _ in located]), mean([y for _, y in located])) if located else None,
         city_aqi=aqi.round_half_up(mean([max(s.values()) for s in valid.values()])),
         concentration_source="Estimated: CPCB publishes sub-indices of 24-hour (CO and O3: 8-hour) averages; "
                              "their mean over the stations is converted back with CPCB's breakpoint table.",
@@ -378,15 +435,10 @@ def _cpcb_conc(key: str, epa_index: float | None) -> float | None:
     return None if c is None else to_cpcb_units(key, c, WAQI_BREAKPOINTS[key][0])
 
 
-def _estimated_aqi(conc: dict[str, float]) -> tuple[int, str] | None:
-    """Highest CPCB sub-index and its pollutant. Not an official AQI: CPCB needs 3+ pollutants,
-    and a forecast has at most PM2.5, PM10 and O3."""
-    subs = {p: aqi.sub_index(p, c) for p, c in conc.items() if c is not None}
-    subs = {p: v for p, v in subs.items() if v is not None}
-    if not subs or not any(p in subs for p in aqi.PM):     # needs a particle value to mean anything
-        return None
-    best = max(subs, key=lambda p: (aqi.round_half_up(subs[p]), -aqi.POLLUTANTS.index(p)))
-    return aqi.round_half_up(subs[best]), best
+def _estimated_aqi(conc: dict[str, float | None]) -> tuple[int, str] | None:
+    """Not an official AQI: CPCB needs 3+ pollutants, and WAQI forecasts at most PM2.5, PM10 and O3."""
+    best = outlook.estimated_aqi(conc)
+    return None if best is None else (aqi.round_half_up(best[0]), best[1])
 
 
 def forecast_days(daily: dict, today: date) -> list[dict]:

@@ -113,8 +113,8 @@ class LiveForecastDay(BaseModel):
     aqi: int = Field(description="Estimated CPCB AQI from the day's forecast averages")
     category: str
     dominant: str
-    aqi_low: int | None = Field(description="Estimate from WAQI's daily minimum values")
-    aqi_high: int | None = Field(description="Estimate from WAQI's daily maximum values")
+    aqi_low: int | None = Field(description="open-meteo: low end of the likely range. waqi: from the day's minimum values")
+    aqi_high: int | None = Field(description="open-meteo: high end of the likely range. waqi: from the day's maximum values")
     concentrations: dict[str, float] = Field(description="Forecast daily averages, CPCB units")
 
 

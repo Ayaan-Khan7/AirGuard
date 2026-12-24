@@ -165,6 +165,14 @@ describe('Home (live air quality)', () => {
     expect(screen.getByText('Avoid going out')).toBeTruthy()            // Very Poor day
   })
 
+  it('labels the corrected forecast as an estimate with a likely range', async () => {
+    mockApi((city) => json(live(city)), () => json({ ...forecast, provider: 'open-meteo' }))
+    renderHome()
+    await waitFor(() => expect(screen.getByText('Likely 180–300')).toBeTruthy())
+    expect(screen.getByText(/from CPCB's readings and Open-Meteo's forecast/)).toBeTruthy()
+    expect(screen.queryByText(/during the day/)).toBeNull()
+  })
+
   it('says so when no forecast is available', async () => {
     mockApi((city) => json(live(city)), () => json({ detail: 'WAQI has no forecast for Delhi.' }, 503))
     renderHome()

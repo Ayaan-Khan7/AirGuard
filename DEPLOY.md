@@ -13,8 +13,8 @@ Files: `backend/Dockerfile`, `.dockerignore`, `render.yaml`, `frontend/vercel.js
 * Everything the image copies must be **committed and pushed**: `analysis/src`, `data/processed`, `models/`, `backend/app`.
   Render builds from GitHub, not from your laptop.
 * Free accounts: [render.com](https://render.com) and [vercel.com](https://vercel.com), both signed in with GitHub.
-* For live data: a free data.gov.in key (CPCB's official data, main source). Optional: WAQI token (backup, and the
-  coming-days forecast) and OpenAQ key (backup). See `backend/.env.example`.
+* For live data: a free data.gov.in key (CPCB's official data, main source). Optional: WAQI token (backup for
+  readings and forecast) and OpenAQ key (backup). See `backend/.env.example`.
 
 ## 1. Test the Docker image locally
 
