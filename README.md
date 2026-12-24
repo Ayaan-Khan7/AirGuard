@@ -1,4 +1,4 @@
-# AQI Insight: When the Index Hides the Risk
+# AirGuard: When the Index Hides the Risk
 
 India's Air Quality Index (AQI) only reports the **single worst pollutant**. So a day can be labelled
 "Moderate" even when several pollutants are high at the same time. This project measures how often
@@ -12,12 +12,15 @@ that happens, using 5½ years of CPCB data from 26 Indian cities.
 ## What's in the app
 
 * **Now:** live air quality for six major cities: an AQI dial, plain-language advice, each pollutant
-  against its safe limit, an alert with safety steps when the AQI looks fine but a pollutant is high, and an estimate for the coming days (CPCB's
-  reading, moved by Open-Meteo's forecast). The live AQI is CPCB's own 24-hour city average; if that is
+  against its safe limit, and an estimate for the coming days (CPCB's reading, moved by Open-Meteo's forecast). The live AQI is CPCB's own 24-hour city average; if that is
   unavailable, the latest WAQI or OpenAQ reading is shown and labelled as such.
-* **Map:** any of the 26 cities coloured by pollution (where CPCB has stations reporting), with each station's own AQI, pollutants and safety steps, and the
-  station nearest to you or to any place you tap. Colours between stations are rough estimates.
+* **Pollutant alert:** when the AQI is Moderate or better but a pollutant is over its safe limit, the app says so and
+  lists steps to stay safe. A gentler notice starts at 80% of the limit.
+* **Map:** any of the 26 cities coloured by pollution, with each CPCB station's own AQI, pollutants and safety steps.
+  "Near me" opens your own city and finds the nearest station; tapping the map does the same for any place. Colours between
+  stations are rough estimates, and a city with no CPCB readings at the moment shows a message instead.
 * **Cities:** daily AQI and pollutant history for 26 cities (2015–2020), with quick year buttons.
+* **City search** (Map and Cities) also understands older names, common misspellings and states: Bombay, Banglore, Bihar.
 * **Insights:** hidden-risk days by city and season, the 2020 COVID-19 lockdown, and Diwali.
 
 The project's own next-day model is still available from the API (`/api/v1/forecast/{city}`). It needs
@@ -39,19 +42,26 @@ More detail: [findings summary](analysis/reports/findings_summary.md).
 
 ## Screenshots
 
-| Hidden risk by city and season | City Explorer |
+| Live air quality and forecast | Pollution map |
 |---|---|
-| ![Hidden-risk heatmap](docs/screenshots/hidden-risk.png) | ![City Explorer, Delhi](docs/screenshots/explorer.png) |
-| **COVID-19 lockdown** | **Live air quality and forecast** |
-| ![Lockdown page](docs/screenshots/events.png) | ![Now page, Delhi](docs/screenshots/now.png) |
+| ![Now page, Delhi](docs/screenshots/now.png) | ![Pollution map of Delhi](docs/screenshots/map.png) |
+
+| Hidden risk by city and season | City history |
+|---|---|
+| ![Hidden-risk days by city](docs/screenshots/hidden-risk.png) | ![Cities page, Delhi](docs/screenshots/explorer.png) |
+
+| COVID-19 lockdown |
+|---|
+| ![Lockdown page](docs/screenshots/events.png) |
 
 ## How it's built
 
 * **Analysis (Python):** cleans the Kaggle data, recomputes the AQI with the official CPCB method,
   and trains the forecast model. Code in `analysis/`.
 * **Backend (FastAPI):** serves the results as an API. Hosted on Render.
-* **Frontend (React + TypeScript + Tailwind):** the web app. Hosted on Vercel.
-* **CI (GitHub Actions):** runs the tests on every push; Render and Vercel redeploy automatically.
+* **Frontend (React + TypeScript + Tailwind, Leaflet for the map):** the web app. Hosted on Vercel.
+* **CI (GitHub Actions):** runs the tests on every push. `main` is protected: changes go in through a pull request once
+  every check passes, then Render and Vercel redeploy automatically.
 
 ## Run it locally (Windows PowerShell)
 
@@ -76,6 +86,7 @@ Deployment steps: [DEPLOY.md](DEPLOY.md).
   The coming-days numbers in the app are estimates, and their accuracy has not been measured yet.
 * The live AQI is a 24-hour average over the city's stations, so the air right now, or in one area, can differ.
   When a backup source is used it is one station's latest reading, not the city's official AQI.
+* The map can only show stations that report to CPCB, and some cities have few or none (Bengaluru had 8 on 24 Dec 2026).
 * The 80% "near the limit" threshold is a choice; the exact percentages change with it.
 * No weather data, so the lockdown and Diwali results are associations, not proof.
 

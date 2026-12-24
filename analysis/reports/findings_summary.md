@@ -1,4 +1,4 @@
-# AQI Insight: findings on one page
+# AirGuard: findings on one page
 
 **Question.** India's AQI reports only the worst pollutant (the maximum sub-index). How often does that
 single number hide a second pollutant that is also near or above its national standard?

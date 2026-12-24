@@ -39,6 +39,7 @@ export function About() {
             <li>Historical data was audited and cleaned (impossible values such as copied sensor columns and stuck sensors removed; short gaps filled).</li>
             <li>The AQI was recomputed with the CPCB method from cleaned <strong className="font-medium text-fg">hourly</strong> data, so CO and O₃ use real 8-hour averages.</li>
             <li><strong className="font-medium text-fg">Pollutant alert:</strong> shown when the AQI is Moderate or better but any pollutant is over its national limit, with a gentler notice from 80% of it. The safety steps are our own general guidance.</li>
+            <li><strong className="font-medium text-fg">Pollution map:</strong> each dot is a CPCB station with its own 24-hour AQI. The colour between stations is estimated from the nearby ones, closer stations counting more, and fades out 4–9 km from the nearest. Stations not reporting PM2.5 are left out of the colours, because their AQI can look too low.</li>
             <li><strong className="font-medium text-fg">Hidden-risk day:</strong> category Satisfactory or Moderate, but 2+ pollutant groups at ≥ 80% of their standard (PM2.5 and PM10 counted once).</li>
             <li>Forecasts were tested with time-based validation against the rule "tomorrow = today", which no model beat.</li>
             <li>Live AQI comes from CPCB's own station data (data.gov.in): each station's 24-hour AQI, averaged over the city. If that is unavailable, it is recomputed from the latest readings of WAQI (US EPA index values converted back to concentrations with the tables WAQI uses) or OpenAQ.</li>
@@ -53,6 +54,7 @@ export function About() {
             <li>City values average monitoring stations; personal exposure can differ a lot.</li>
             <li>Historical data ends in July 2020 and includes the COVID-19 lockdown.</li>
             <li>The live AQI is a 24-hour city average, so the air right now, or in one area, can be better or worse. When a backup source is used, it is one station's latest reading instead; the page says which.</li>
+            <li>Map colours between stations are rough: in a one-hour test on Delhi they were no more accurate than the city average. Trust the station readings. Some cities have few stations, or none reporting.</li>
             <li>The coming-days numbers are estimates, and their accuracy has not been measured yet.</li>
             <li>Event comparisons (lockdown, Diwali) do not control for weather.</li>
           </ul>
@@ -64,6 +66,7 @@ export function About() {
             <li>AQI method, breakpoints and health statements: CPCB National Air Quality Index report (2014) and CPCB AQI calculator.</li>
             <li>Live data: CPCB via data.gov.in (Government Open Data License - India); World Air Quality Index Project (waqi.info) and its originating monitoring agencies; OpenAQ (openaq.org).</li>
             <li>Forecast: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer" className="text-fg underline underline-offset-2">Open-Meteo.com</a> (CC BY 4.0), adjusted by this project; generated using Copernicus Atmosphere Monitoring Service (CAMS) information.</li>
+            <li>Map: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="text-fg underline underline-offset-2">OpenStreetMap</a> contributors, drawn with Leaflet.</li>
             <li>US EPA AQI breakpoints for converting WAQI values: the older versions WAQI uses (aqicn.org/calculator).</li>
           </ul>
           {health.data && (

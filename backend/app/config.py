@@ -14,7 +14,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
-    app_name: str = "AQI Insight API"
+    app_name: str = "AirGuard API"
     app_version: str = "1.0.0"
     log_level: str = "INFO"
 

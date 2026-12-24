@@ -1,5 +1,5 @@
 """
-AQI Insight API.
+AirGuard API.
 
 Run locally (from the backend/ folder):
     uvicorn app.main:app --reload
