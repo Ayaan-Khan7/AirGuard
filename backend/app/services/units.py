@@ -3,21 +3,27 @@ Unit conversions for live data.
 
 WAQI reports each pollutant as a US EPA AQI value ("iaqi"), NOT a concentration
 (verified: in a live response, iaqi.pm25 equals the overall aqi). To use the CPCB
-method we turn the EPA value back into a concentration with the EPA breakpoint
-table (same straight-line formula, run backwards), then convert gas units.
+method we turn the EPA value back into a concentration with the SAME breakpoint
+table WAQI used (same straight-line formula, run backwards), then convert gas units.
 
-Source: US EPA, 40 CFR Part 58 Appendix G, Table 2 (as amended 89 FR 16403,
-March 6, 2024), with the AQI-500 values from its footnote 4.
+WAQI does NOT use the current EPA tables. For PM2.5 it still uses the 2012 table
+(index 50 = 12 µg/m³, not 9) and for ozone the 2008 one (index 100 = 0.075 ppm, not
+0.070). Undoing them with the 2024 tables made PM2.5 look up to a third too low.
+
+Source: WAQI's own calculator, https://aqicn.org/calculator/ (checked 2026-12-24).
+If WAQI moves to the 2024 tables, this must change with it.
 """
 
-# (index_low, index_high, conc_low, conc_high) in EPA's native units.
-EPA_BREAKPOINTS = {
-    "pm25": ("ug/m3", [(0, 50, 0.0, 9.0), (51, 100, 9.1, 35.4), (101, 150, 35.5, 55.4),
-                        (151, 200, 55.5, 125.4), (201, 300, 125.5, 225.4), (301, 500, 225.5, 325.4)]),
+# (index_low, index_high, conc_low, conc_high) in EPA's native units, as used by WAQI.
+WAQI_BREAKPOINTS = {
+    "pm25": ("ug/m3", [(0, 50, 0.0, 12.0), (51, 100, 12.1, 35.4), (101, 150, 35.5, 55.4),
+                        (151, 200, 55.5, 150.4), (201, 300, 150.5, 250.4), (301, 400, 250.5, 350.4),
+                        (401, 500, 350.5, 500.4)]),
     "pm10": ("ug/m3", [(0, 50, 0, 54), (51, 100, 55, 154), (101, 150, 155, 254),
-                        (151, 200, 255, 354), (201, 300, 355, 424), (301, 500, 425, 604)]),
-    "o3":   ("ppm",   [(0, 50, 0.000, 0.054), (51, 100, 0.055, 0.070), (101, 150, 0.071, 0.085),
-                        (151, 200, 0.086, 0.105), (201, 300, 0.106, 0.200)]),   # 8-h O3 ends at 300
+                        (151, 200, 255, 354), (201, 300, 355, 424), (301, 400, 425, 504),
+                        (401, 500, 505, 604)]),
+    "o3":   ("ppm",   [(0, 50, 0.000, 0.059), (51, 100, 0.060, 0.075), (101, 150, 0.076, 0.095),
+                        (151, 200, 0.096, 0.115), (201, 300, 0.116, 0.374)]),   # 8-h O3 ends at 300
     "co":   ("ppm",   [(0, 50, 0.0, 4.4), (51, 100, 4.5, 9.4), (101, 150, 9.5, 12.4),
                         (151, 200, 12.5, 15.4), (201, 300, 15.5, 30.4), (301, 500, 30.5, 50.4)]),
     "so2":  ("ppb",   [(0, 50, 0, 35), (51, 100, 36, 75), (101, 150, 76, 185),
@@ -38,9 +44,9 @@ def epa_index_to_concentration(pollutant: str, index: float) -> float | None:
     """Run the EPA formula backwards. None if the pollutant is unknown or the index
     is negative. An index above the table gives the table's highest concentration:
     dropping it would hide the pollutant exactly when pollution is worst."""
-    if pollutant not in EPA_BREAKPOINTS or index is None or index < 0:
+    if pollutant not in WAQI_BREAKPOINTS or index is None or index < 0:
         return None
-    _, rows = EPA_BREAKPOINTS[pollutant]
+    _, rows = WAQI_BREAKPOINTS[pollutant]
     for i_lo, i_hi, c_lo, c_hi in rows:
         # Published index bands have 1-point holes (50 -> 51); treat each band as
         # running up to the next band's start so values like 50.5 still map.

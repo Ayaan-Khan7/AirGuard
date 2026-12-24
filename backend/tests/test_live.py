@@ -152,14 +152,39 @@ def test_too_few_waqi_pollutants_tries_openaq(client, network):
 
 # ---------------------------------------------------------------- building blocks --
 def test_epa_inverse_boundaries():
-    assert epa_index_to_concentration("pm25", 50) == pytest.approx(9.0)
-    assert epa_index_to_concentration("pm25", 51) == pytest.approx(9.1)     # next band starts
-    assert epa_index_to_concentration("pm25", 50.5) == pytest.approx(9.0)   # in the 1-point hole
+    assert epa_index_to_concentration("pm25", 50) == pytest.approx(12.0)
+    assert epa_index_to_concentration("pm25", 51) == pytest.approx(12.1)    # next band starts
+    assert epa_index_to_concentration("pm25", 50.5) == pytest.approx(12.0)  # in the 1-point hole
     assert epa_index_to_concentration("pm25", 0) == 0
-    assert epa_index_to_concentration("o3", 350) == 0.2                    # above the table: capped, not dropped
-    assert epa_index_to_concentration("pm25", 700) == 325.4
+    assert epa_index_to_concentration("o3", 350) == 0.374                   # above the table: capped, not dropped
+    assert epa_index_to_concentration("pm25", 700) == 500.4
     assert epa_index_to_concentration("pm25", -1) is None
     assert epa_index_to_concentration("xyz", 10) is None
+
+
+@pytest.mark.parametrize("pollutant, conc, index", [
+    # Rows of the conversion table printed on aqicn.org/calculator (PM2.5 µg/m³ -> index).
+    ("pm25", 20, 67), ("pm25", 55, 149), ("pm25", 100, 173), ("pm25", 149, 199), ("pm25", 199, 249),
+    # Band edges from the same calculator.
+    ("pm25", 350.5, 401), ("pm10", 505, 401), ("o3", 0.060, 51), ("o3", 0.076, 101), ("o3", 0.116, 201),
+    ("no2", 101, 101), ("so2", 76, 101), ("co", 9.5, 101),
+])
+def test_conversion_matches_the_table_waqi_uses(pollutant, conc, index):
+    """WAQI is still on older EPA tables; using the 2024 ones understates PM2.5."""
+    # The index is rounded, so allow the concentration one index step either way.
+    low, high = (epa_index_to_concentration(pollutant, index + d) for d in (-1, 1))
+    assert low <= conc <= high
+
+
+def test_delhi_reading_of_24_december_2026(client, network):
+    """Index 381 is about 331 µg/m³ to WAQI. The 2024 table gave 266, and an AQI of 412."""
+    body = waqi_ok()
+    body["data"]["iaqi"]["pm25"]["v"] = 381
+    network.waqi = lambda req: httpx.Response(200, json=body)
+    live = client.get(f"{API}/live/Delhi").json()
+    assert live["concentrations"]["PM2.5"] == pytest.approx(331.2, abs=0.1)
+    assert live["cpcb"]["aqi"] == 463
+    assert any("One monitoring station" in c for c in live["caveats"])
 
 
 def test_unit_conversions():

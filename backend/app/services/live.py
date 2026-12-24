@@ -18,7 +18,7 @@ import aqi
 
 from app.config import Settings
 from app.services.cache import TTLCache
-from app.services.units import CPCB_NAME, EPA_BREAKPOINTS, epa_index_to_concentration, to_cpcb_units
+from app.services.units import CPCB_NAME, WAQI_BREAKPOINTS, epa_index_to_concentration, to_cpcb_units
 
 log = logging.getLogger(__name__)
 
@@ -180,7 +180,7 @@ class LiveService:
     async def _waqi(self, city: str) -> LiveReading:
         data = await self._waqi_feed(city)
         conc = {}
-        for key, (unit, _) in EPA_BREAKPOINTS.items():
+        for key, (unit, _) in WAQI_BREAKPOINTS.items():
             v = data.get("iaqi", {}).get(key, {}).get("v")
             if v is None:
                 continue
@@ -193,8 +193,9 @@ class LiveService:
             measured_at=_parse_time(data.get("time", {}).get("iso")),
             stations=[data.get("city", {}).get("name", "unknown")],
             concentration_source="Estimated: WAQI reports US EPA index values; converted back to "
-                                 "concentrations with the US EPA breakpoint table (40 CFR 58 App. G).",
+                                 "concentrations with the breakpoint tables WAQI uses (aqicn.org/calculator).",
             caveats=[COMMON_CAVEAT,
+                     "One monitoring station, not a city average: other parts of the city can differ a lot.",
                      "Concentrations are reconstructed from WAQI's US EPA indices, so they are approximate. "
                      "Gases are converted from ppb/ppm at 25 °C, 1 atm."],
             provider_aqi={"value": data.get("aqi"), "scale": "US EPA", "dominant": data.get("dominentpol")},
@@ -301,7 +302,7 @@ def _cpcb_conc(key: str, epa_index: float | None) -> float | None:
     if epa_index is None:
         return None
     c = epa_index_to_concentration(key, float(epa_index))
-    return None if c is None else to_cpcb_units(key, c, EPA_BREAKPOINTS[key][0])
+    return None if c is None else to_cpcb_units(key, c, WAQI_BREAKPOINTS[key][0])
 
 
 def _estimated_aqi(conc: dict[str, float]) -> tuple[int, str] | None:
