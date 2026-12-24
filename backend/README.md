@@ -39,12 +39,13 @@ City names are case-insensitive. Errors: 404 unknown city, 422 invalid input,
 
 ## Important behaviour
 
-* **Live AQI is indicative.** Providers give the latest readings; CPCB's AQI uses
-  24-h means (8-h for CO/O3).
+* **Live AQI comes from CPCB first** (data.gov.in): 24-h averages (8-h for CO/O3), averaged over the city's
+  stations, the way CPCB's dashboard does it (`basis: city_24h`). CPCB's own feed blocks servers outside
+  India, so the API uses data.gov.in, which needs a free key (`DATA_GOV_API_KEY`).
+* **The backups are indicative** (`basis: latest_reading`): WAQI and OpenAQ give the latest readings, often of one station.
 * **WAQI gives US EPA index values, not concentrations.** The API converts them back with the
   older US EPA tables WAQI uses (see `app/services/units.py`) before applying the CPCB method, so the result is an estimate.
-  OpenAQ gives real concentrations. The deployed order is `LIVE_PROVIDERS=waqi,openaq`: WAQI first,
-  OpenAQ as the backup.
+  OpenAQ gives real concentrations. The order is `LIVE_PROVIDERS=cpcb,waqi,openaq`.
 * **`/forecast/{city}` uses the historical dataset** (ends 2020-07-01), not today's data. The live
   outlook for the coming days is `/live/{city}/forecast`, from WAQI only.
   Persistence is the main forecast because the model did not beat it (Part 5).

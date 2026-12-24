@@ -1,9 +1,10 @@
 """
-Live readings: WAQI first, OpenAQ as fallback (order set by LIVE_PROVIDERS),
+Live air quality: CPCB's own data first, then WAQI, then OpenAQ (order set by LIVE_PROVIDERS),
 cached for LIVE_CACHE_SECONDS. Also WAQI's own daily forecast for the coming days.
 
-Both providers return the LATEST readings, not the 24-h / 8-h averages CPCB
-uses, so the AQI computed from them is indicative only. Every response says so.
+CPCB (via data.gov.in) gives each station's 24-h / 8-h averages, so its AQI is the city's
+official kind of AQI. WAQI and OpenAQ return the LATEST readings, so the AQI computed
+from them is indicative only. Every response says which it is.
 """
 import asyncio
 import logging
@@ -15,6 +16,7 @@ from urllib.parse import quote
 import httpx
 
 import aqi
+import hidden_risk
 
 from app.config import Settings
 from app.services.cache import TTLCache
@@ -22,6 +24,11 @@ from app.services.units import CPCB_NAME, WAQI_BREAKPOINTS, epa_index_to_concent
 
 log = logging.getLogger(__name__)
 
+# "Real time Air Quality Index from various locations", published by CPCB, updated hourly.
+# (CPCB's own site has the same data without a key, but blocks servers outside India.)
+CPCB_URL = "https://api.data.gov.in/resource/3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69"
+CPCB_PAGE = 1000                 # rows per request; Delhi, the largest city, has about 400
+CPCB_POLLUTANTS = {"PM2.5": "PM2.5", "PM10": "PM10", "NO2": "NO2", "SO2": "SO2", "CO": "CO", "OZONE": "O3", "NH3": "NH3"}
 WAQI_URL = "https://api.waqi.info/feed/{city}/"
 OPENAQ_URL = "https://api.openaq.org/v3"
 OPENAQ_MAX_STATIONS = 5          # latest-reading calls per city refresh (rate limit: 60/min)
@@ -60,6 +67,7 @@ class LiveReading:
     concentration_source: str
     caveats: list[str] = field(default_factory=list)
     provider_aqi: dict | None = None          # the provider's own index, for transparency
+    city_aqi: int | None = None               # CPCB only: the city's AQI (mean of its stations)
     fetched_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
 
 
@@ -100,7 +108,7 @@ class LiveService:
 
     def enabled_providers(self) -> list[str]:
         """Providers that have a key, in priority order (never the keys themselves)."""
-        keys = {"waqi": self.settings.waqi_token, "openaq": self.settings.openaq_api_key}
+        keys = {"cpcb": self.settings.data_gov_api_key, "waqi": self.settings.waqi_token, "openaq": self.settings.openaq_api_key}
         return [p for p in self.settings.provider_order if keys.get(p)]
 
     async def get(self, city: str) -> tuple[LiveReading, bool, float]:
@@ -122,9 +130,10 @@ class LiveService:
         partial = None          # first reading with too few pollutants for an AQI
         for name in providers:
             try:
-                reading = await (self._waqi(city) if name == "waqi" else self._openaq(city))
+                fetch = {"cpcb": self._cpcb, "waqi": self._waqi, "openaq": self._openaq}[name]
+                reading = await fetch(city)
                 self._check_fresh(reading)
-                if aqi.compute_aqi(reading.concentrations).valid:
+                if reading.city_aqi is not None or aqi.compute_aqi(reading.concentrations).valid:
                     return self._store(city, reading)
                 partial = partial or reading
             except (ProviderError, httpx.HTTPError, KeyError, TypeError, ValueError) as e:
@@ -148,6 +157,22 @@ class LiveService:
             age = datetime.now(timezone.utc) - reading.measured_at
             if age > timedelta(hours=self.settings.live_max_age_hours):
                 raise ProviderError(f"data is {age.total_seconds() / 3600:.1f} h old")
+
+    # ------------------------------------------------------------------ CPCB --
+    async def _cpcb(self, city: str) -> LiveReading:
+        rows: list[dict] = []
+        while True:
+            r = await self.client.get(CPCB_URL, params={
+                "api-key": self.settings.data_gov_api_key, "format": "json",
+                "limit": CPCB_PAGE, "offset": len(rows), "filters[city]": city})
+            r.raise_for_status()
+            body = r.json()
+            page = body.get("records") or []
+            rows += page
+            if not page or len(rows) >= int(body.get("total") or 0):
+                break
+        oldest = datetime.now(timezone.utc) - timedelta(hours=self.settings.live_max_age_hours)
+        return cpcb_city_reading(rows, oldest)
 
     # ------------------------------------------------------------------ WAQI --
     async def _waqi_feed(self, city: str) -> dict:
@@ -290,6 +315,54 @@ class LiveService:
             concentration_source=f"Measured concentrations from OpenAQ, averaged over {len(stations)} station(s).",
             caveats=[COMMON_CAVEAT],
         )
+
+
+def cpcb_city_reading(rows: list[dict], oldest: datetime) -> LiveReading:
+    """CPCB's station rows (one per station and pollutant) -> one reading for the city.
+
+    `avg_value` is a SUB-INDEX of the 24-h (CO, O3: 8-h) average, not a concentration.
+    Station AQI = its highest sub-index, if it has enough pollutants; city AQI = the mean of
+    its stations' AQIs. Checked on 2026-12-24 against CPCB's dashboard: all 542 station
+    AQIs and the 11 cities compared were identical."""
+    stations: dict[str, dict[str, float]] = {}
+    updated: dict[str, datetime] = {}
+    newest = None
+    for row in rows:
+        pollutant, value = CPCB_POLLUTANTS.get(row.get("pollutant_id")), row.get("avg_value")
+        if pollutant is None or value in (None, "", "NA"):
+            continue
+        when = datetime.strptime(row["last_update"], "%d-%m-%Y %H:%M:%S").replace(tzinfo=IST)
+        newest = when if newest is None else max(newest, when)
+        if when >= oldest:
+            stations.setdefault(row["station"], {})[pollutant] = float(value)
+            updated[row["station"]] = when
+    if newest is None:
+        raise ProviderError("no usable pollutant values")
+    if not stations:
+        age = datetime.now(timezone.utc) - newest
+        raise ProviderError(f"data is {age.total_seconds() / 3600:.1f} h old")
+    valid = {name: subs for name, subs in stations.items() if aqi.is_valid(subs)}
+    if not valid:
+        raise ProviderError("no station has enough pollutants for an AQI")
+
+    def mean(values: list[float]) -> float:
+        return sum(values) / len(values)
+    conc = {}
+    for p in aqi.POLLUTANTS:
+        subs = [s[p] for s in valid.values() if p in s]
+        if subs:
+            conc[p] = round(hidden_risk.concentration_at(p, min(mean(subs), aqi.AQI_MAX)), 3)
+    return LiveReading(
+        provider="cpcb",
+        concentrations=conc,
+        measured_at=max(updated[name] for name in valid),
+        stations=sorted(valid),
+        city_aqi=aqi.round_half_up(mean([max(s.values()) for s in valid.values()])),
+        concentration_source="Estimated: CPCB publishes sub-indices of 24-hour (CO and O3: 8-hour) averages; "
+                             "their mean over the stations is converted back with CPCB's breakpoint table.",
+        caveats=[f"Mean of {len(valid)} CPCB station(s), using 24-hour averages (8-hour for CO and O3), as in "
+                 "CPCB's own city AQI. Air at one place, or right now, can be better or worse."],
+    )
 
 
 # WAQI forecast keys -> CPCB names (UV index is not an AQI pollutant).

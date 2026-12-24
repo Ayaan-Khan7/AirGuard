@@ -1,7 +1,7 @@
 """Schemas for hidden risk, events (lockdown, Diwali) and health."""
 from datetime import date, datetime
 from enum import Enum
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
@@ -98,6 +98,9 @@ class LiveResponse(BaseModel):
     fetched_at: datetime             # when this API fetched it
     cached: bool
     cache_expires_in_seconds: int
+    basis: Literal["city_24h", "latest_reading"] = Field(
+        description="city_24h: CPCB's official kind of AQI (24-hour averages, mean of the city's stations). "
+                    "latest_reading: computed from the latest readings, usually of one station.")
     concentrations: dict[str, float]
     concentration_source: str
     provider_aqi: dict[str, Any] | None

@@ -15,7 +15,7 @@ function renderHome() {
 }
 
 const live = (city: string) => ({
-  city, provider: 'openaq', stations: [`${city} station`], measured_at: new Date(Date.now() - 20 * 60_000).toISOString(),
+  city, provider: 'openaq', basis: 'latest_reading', stations: [`${city} station`], measured_at: new Date(Date.now() - 20 * 60_000).toISOString(),
   fetched_at: new Date().toISOString(), cached: false, cache_expires_in_seconds: 1800,
   concentrations: { 'PM2.5': 85 }, concentration_source: 'test', provider_aqi: null, caveats: [],
   cpcb: { aqi: 183, category: 'Moderate', dominant: 'PM2.5', valid: true, reason: null,
@@ -74,6 +74,15 @@ describe('Home (live air quality)', () => {
     mockApi((city) => json({ ...live(city), stations: ['A', 'B', 'C'] }))
     renderHome()
     await waitFor(() => expect(screen.getByText(/Latest readings from 3 stations, not the city's official AQI/)).toBeTruthy())
+  })
+
+  it("shows CPCB's data as the city's 24-hour AQI", async () => {
+    mockApi((city) => json({ ...live(city), provider: 'cpcb', basis: 'city_24h', stations: ['A', 'B', 'C', 'D'] }))
+    renderHome()
+    await waitFor(() => expect(screen.getByText(/24-hour average of 4 CPCB stations/)).toBeTruthy())
+    expect(screen.getByText('CPCB · provisional')).toBeTruthy()
+    expect(screen.getByText(/city's average over the last 24 hours/)).toBeTruthy()
+    expect(screen.queryByText(/not the city's official AQI/)).toBeNull()
   })
 
   it('switches city from the pills and remembers the choice', async () => {

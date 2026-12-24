@@ -3,6 +3,7 @@ import { Suspense, useId } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { useHealth } from '../api/hooks'
 import { Loading, WakeUpBanner } from './ui'
+import { providerName } from '../lib/live'
 
 const LINKS: { to: string; label: string; icon: LucideIcon }[] = [
   { to: '/', label: 'Now', icon: Gauge },
@@ -44,7 +45,7 @@ function Status() {
   const dot = { checking: 'bg-subtle', offline: 'bg-rose-400', live: 'bg-accent', history: 'bg-amber-400' }[state]
   const text = {
     checking: 'Connecting…', offline: 'API unreachable',
-    live: `Live data · ${providers.map((p) => (p === 'waqi' ? 'WAQI' : 'OpenAQ')).join(', ')}`, history: 'History only',
+    live: `Live data · ${providers.map(providerName).join(', ')}`, history: 'History only',
   }[state]
   return (
     <div className="flex items-center gap-2 text-xs text-muted">
@@ -124,7 +125,7 @@ export function Layout() {
       <footer className="hidden border-t border-line sm:block lg:hidden">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-5 text-xs text-subtle">
           <Status />
-          <p>CPCB data 2015–2020 · WAQI and OpenAQ · Not medical advice · <Link to="/about" className="text-muted hover:text-fg">About & method</Link></p>
+          <p>CPCB, WAQI and OpenAQ data · Not medical advice · <Link to="/about" className="text-muted hover:text-fg">About & method</Link></p>
         </div>
       </footer>
 

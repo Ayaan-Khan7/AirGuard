@@ -213,9 +213,9 @@ export interface paths {
         };
         /**
          * Current readings with the AQI recomputed by the CPCB method
-         * @description WAQI first, OpenAQ as fallback (configurable), cached 15-30 minutes,
-         *     rate-limited per client. The AQI uses the latest readings, not 24-h/8-h
-         *     averages, so it is indicative. See `caveats` in the response.
+         * @description CPCB's own data first, then WAQI, then OpenAQ (configurable), cached 15-30 minutes,
+         *     rate-limited per client. `basis` says what the AQI is: CPCB's gives the city's 24-hour
+         *     AQI; the others give the latest readings, so theirs is indicative. See `caveats`.
          */
         get: operations["live_api_v1_live__city__get"];
         put?: never;
@@ -534,6 +534,12 @@ export interface components {
             cached: boolean;
             /** Cache Expires In Seconds */
             cache_expires_in_seconds: number;
+            /**
+             * Basis
+             * @description city_24h: CPCB's official kind of AQI (24-hour averages, mean of the city's stations). latest_reading: computed from the latest readings, usually of one station.
+             * @enum {string}
+             */
+            basis: "city_24h" | "latest_reading";
             /** Concentrations */
             concentrations: {
                 [key: string]: number;

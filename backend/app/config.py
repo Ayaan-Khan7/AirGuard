@@ -25,9 +25,10 @@ class Settings(BaseSettings):
     model_dir: Path = REPO_ROOT / "models"
 
     # Live data. Empty key = that provider is switched off.
+    data_gov_api_key: str = ""                     # data.gov.in: CPCB's own feed
     waqi_token: str = ""
     openaq_api_key: str = ""
-    live_providers: str = "waqi,openaq"            # order = priority
+    live_providers: str = "cpcb,waqi,openaq"       # order = priority
     live_cache_seconds: int = Field(1800, ge=900, le=1800)   # 15-30 minutes, as specified
     live_max_age_hours: float = Field(6, gt=0)    # ignore readings older than this
     http_timeout_seconds: float = Field(10, gt=0)
@@ -42,7 +43,7 @@ class Settings(BaseSettings):
     @classmethod
     def _known_providers(cls, v: str) -> str:
         names = [p.strip() for p in v.split(",") if p.strip()]
-        unknown = set(names) - {"waqi", "openaq"}
+        unknown = set(names) - {"cpcb", "waqi", "openaq"}
         if unknown:
             raise ValueError(f"Unknown live providers: {sorted(unknown)}")
         return ",".join(names)

@@ -57,14 +57,14 @@ async def live_forecast(request: Request, city: str = Depends(city_name)):
 @router.get("/live/{city}", response_model=LiveResponse, dependencies=[Depends(live_rate_limit)],
             summary="Current readings with the AQI recomputed by the CPCB method")
 async def live(request: Request, city: str = Depends(city_name)):
-    """WAQI first, OpenAQ as fallback (configurable), cached 15-30 minutes,
-    rate-limited per client. The AQI uses the latest readings, not 24-h/8-h
-    averages, so it is indicative. See `caveats` in the response."""
+    """CPCB's own data first, then WAQI, then OpenAQ (configurable), cached 15-30 minutes,
+    rate-limited per client. `basis` says what the AQI is: CPCB's gives the city's 24-hour
+    AQI; the others give the latest readings, so theirs is indicative. See `caveats`."""
     try:
         reading, cached, expires_in = await request.app.state.live.get(city)
     except NoProvidersConfigured:
         raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE,
-                            detail="Live data is not configured on this server (no WAQI_TOKEN or OPENAQ_API_KEY).")
+                            detail="Live data is not configured on this server (no DATA_GOV_API_KEY, WAQI_TOKEN or OPENAQ_API_KEY).")
     except AllProvidersFailed as e:
         raise HTTPException(status.HTTP_502_BAD_GATEWAY,
                             detail={"message": "All live data providers failed.", "errors": e.errors})
@@ -72,9 +72,10 @@ async def live(request: Request, city: str = Depends(city_name)):
         "city": city, "provider": reading.provider, "stations": reading.stations,
         "measured_at": reading.measured_at, "fetched_at": reading.fetched_at,
         "cached": cached, "cache_expires_in_seconds": int(expires_in),
+        "basis": "latest_reading" if reading.city_aqi is None else "city_24h",
         "concentrations": reading.concentrations,
         "concentration_source": reading.concentration_source,
         "provider_aqi": reading.provider_aqi,
-        "cpcb": assess(reading.concentrations),
+        "cpcb": assess(reading.concentrations, reading.city_aqi),
         "caveats": reading.caveats,
     }
