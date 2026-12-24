@@ -169,8 +169,10 @@ export function Pills<T extends string>({ options, value, onChange, label, rende
  * Searchable dropdown (combobox): type to filter, arrow keys to move, Enter to
  * choose, Escape to close.
  */
-export function SearchSelect({ value, options, onChange, label, render = (o) => o, disabled, placeholder = 'Search…' }: {
+export function SearchSelect({ value, options, onChange, label, render = (o) => o, otherNames, disabled, placeholder = 'Search…' }: {
   value: string; options: string[]; onChange: (v: string) => void; label: string
+  /** Further words that find an option, such as a city's older names. Define it outside the component. */
+  otherNames?: (o: string) => string[]
   render?: (o: string) => string; disabled?: boolean; placeholder?: string
 }) {
   const [open, setOpen] = useState(false)
@@ -179,8 +181,11 @@ export function SearchSelect({ value, options, onChange, label, render = (o) => 
   const root = useRef<HTMLDivElement>(null)
   const listId = useId()
   const filtered = useMemo(
-    () => options.filter((o) => render(o).toLowerCase().includes(query.trim().toLowerCase())),
-    [options, query, render])
+    () => {
+      const q = query.trim().toLowerCase()
+      return options.filter((o) => [render(o), ...(otherNames?.(o) ?? [])].some((name) => name.toLowerCase().includes(q)))
+    },
+    [options, query, render, otherNames])
 
   useEffect(() => {
     if (!open) return

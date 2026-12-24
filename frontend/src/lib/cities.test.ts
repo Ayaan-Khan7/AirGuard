@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { ALL_CITIES, cityNear, cityWithState } from './cities'
+import { ALL_CITIES, cityNear, citySearchNames, cityWithState } from './cities'
 
 describe('cities', () => {
+  it('gives every city other names, and no name to two cities', () => {
+    const names = ALL_CITIES.flatMap((c) => citySearchNames(c).slice(1).map((n) => n.toLowerCase()))
+    expect(ALL_CITIES.filter((c) => citySearchNames(c).length < 2)).toEqual([])
+    expect(names.filter((n, i) => names.indexOf(n) !== i)).toEqual([])
+  })
+
   it('names the state, and finds the city a place belongs to', () => {
     expect(ALL_CITIES).toHaveLength(26)
     expect(cityWithState('Patna')).toBe('Patna, Bihar')

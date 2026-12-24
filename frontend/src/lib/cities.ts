@@ -22,6 +22,22 @@ export const ALL_CITIES = Object.keys(CITIES)
 /** "Patna, Bihar"; just "Delhi" where the city and the state share a name. */
 export const cityWithState = (city: string) => (CITIES[city] && CITIES[city][0] !== city ? `${cityLabel(city)}, ${CITIES[city][0]}` : cityLabel(city))
 
+/** Older names, other spellings and common misspellings, so a search for them still finds the city. */
+const OTHER_NAMES: Record<string, string[]> = {
+  Ahmedabad: ['Ahmadabad', 'Amdavad', 'Ahemdabad'], Aizawl: ['Aijal', 'Aizwal'], Amaravati: ['Amravati', 'Amaravathi'], Amritsar: ['Amritsir'],
+  Bengaluru: ['Bangalore', 'Banglore', 'Bangalor', 'Bengalore', 'Bengluru', 'Bangaluru', 'Blr'], Bhopal: ['Bopal'],
+  Brajrajnagar: ['Brajraj Nagar', 'Brajarajnagar'], Chandigarh: ['Chandigar', 'Chandighar', 'Chandigadh'], Chennai: ['Madras', 'Chenai', 'Chinnai'],
+  Coimbatore: ['Kovai', 'Coimbatur', 'Coimbator'], Delhi: ['New Delhi', 'Dilli', 'Dehli', 'NCR'], Ernakulam: ['Eranakulam', 'Ernakulum'],
+  Gurugram: ['Gurgaon', 'Gurgoan', 'Gurugaon', 'Gurgram'], Guwahati: ['Gauhati', 'Guwahti', 'Gawahati'], Hyderabad: ['Hydrabad', 'Hyderbad', 'Hyd', 'Secunderabad'],
+  Jaipur: ['Jaypur', 'Jeypore'], Jorapokhar: ['Jorapokar'], Kochi: ['Cochin', 'Kochin'], Kolkata: ['Calcutta', 'Kolkatta', 'Kolkota', 'Calcuta'],
+  Lucknow: ['Lakhnau', 'Luknow', 'Lucknw'], Mumbai: ['Bombay', 'Mumbay', 'Bombai'], Patna: ['Pataliputra', 'Patana'], Shillong: ['Shilong'],
+  Talcher: ['Talchar'], Thiruvananthapuram: ['Trivandrum', 'Trivandram', 'Tiruvananthapuram', 'Thiruvanantapuram'],
+  Visakhapatnam: ['Vizag', 'Vishakhapatnam', 'Visakapatnam', 'Vishakapatnam', 'Waltair'],
+}
+
+/** Everything a city can be found by, besides the label on screen: its state and its other names. */
+export const citySearchNames = (city: string) => [CITIES[city]?.[0] ?? '', ...(OTHER_NAMES[city] ?? [])]
+
 /**
  * The city a place belongs to, or the closest one. `outside` is the distance beyond the city's own
  * reach, so a place in west Delhi counts as Delhi although Gurugram's centre is closer.
