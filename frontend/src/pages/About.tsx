@@ -62,7 +62,7 @@ export function About() {
             <li>Historical data: "Air Quality Data in India (2015–2020)" on Kaggle (CC0), compiled from the Central Pollution Control Board (CPCB).</li>
             <li>AQI method, breakpoints and health statements: CPCB National Air Quality Index report (2014) and CPCB AQI calculator.</li>
             <li>Live data: CPCB via data.gov.in (Government Open Data License - India); World Air Quality Index Project (waqi.info) and its originating monitoring agencies; OpenAQ (openaq.org).</li>
-            <li>Forecast: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer" className="text-accent underline underline-offset-2">Open-Meteo.com</a> (CC BY 4.0), adjusted by this project; generated using Copernicus Atmosphere Monitoring Service (CAMS) information.</li>
+            <li>Forecast: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer" className="text-fg underline underline-offset-2">Open-Meteo.com</a> (CC BY 4.0), adjusted by this project; generated using Copernicus Atmosphere Monitoring Service (CAMS) information.</li>
             <li>US EPA AQI breakpoints for converting WAQI values: the older versions WAQI uses (aqicn.org/calculator).</li>
           </ul>
           {health.data && (

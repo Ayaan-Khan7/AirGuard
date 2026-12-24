@@ -1,10 +1,10 @@
-import { ArrowRight, CalendarDays, Clock, CloudOff, Footprints, HeartPulse, House, MapPin, RefreshCw, Shield, ShieldPlus, Sparkles, TriangleExclamationPoint, Wind } from 'lucide-react'
+import { ArrowRight, CalendarDays, Clock, CloudOff, Footprints, HeartPulse, House, MapPin, RefreshCw, Shield, ShieldPlus, TriangleExclamationPoint, Wind } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { useHiddenRisk, useLive, useLiveForecast } from '../api/hooks'
 import type { LiveResponse } from '../api/types'
 import { Gauge } from '../components/Gauge'
-import { Button, Card, CategoryBadge, Loading, PageHeader, Pills, Skeleton } from '../components/ui'
+import { Button, Card, CategoryBadge, Loading, Pills, Skeleton } from '../components/ui'
 import { categoryOf, cityLabel, groupLabel, joinList, percentOfLimit, pollutantLabel, timeAgo, todayInIndia, type Category } from '../lib/aqi'
 import { CPCB_URL, LIVE_CITIES, adviceFor, liveErrorText, providerName, readingScope, type LiveCity } from '../lib/live'
 import { LEVEL_STYLE, SAFETY } from '../lib/safety'
@@ -26,28 +26,50 @@ export function Home() {
     setCity(c)
     try { localStorage.setItem(STORAGE_KEY, c) } catch { /* private mode: just don't remember */ }
   }
+  const live = useLive(city).data
+  const category = adviceFor(live)?.category
   return (
     <>
-      <PageHeader eyebrow="Live air quality" title={`How's the air in ${cityLabel(city)}?`} />
-      <div className="-mt-2 mb-6 sm:-mt-4"><Pills label="City" options={LIVE_CITIES} value={city} onChange={choose} /></div>
-
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 xl:grid-cols-3 xl:gap-5">
-        <NowCard city={city} />
-        <ComingDays city={city} />
-      </div>
-
-      <section className="mt-10" aria-labelledby="other-cities">
-        <div className="mb-4 flex items-baseline justify-between">
-          <h2 id="other-cities" className="text-[15px] font-semibold">Other cities</h2>
-          <p className="text-xs text-subtle">Tap a city to see details</p>
-        </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          {LIVE_CITIES.filter((c) => c !== city).map((c) => <CityTile key={c} city={c} onSelect={() => choose(c)} />)}
-        </div>
+      <section className="relative z-10 flex flex-col items-center text-center">
+        <RiskPill />
+        <h1 className="text-fade mt-7 text-[2.5rem] leading-[1.12] font-medium tracking-[-0.05em] sm:text-6xl">
+          How's the air <br />in {cityLabel(city)}?
+        </h1>
+        <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
+          {live?.cpcb.aqi != null && <strong className="font-medium text-fg">The AQI is {live.cpcb.aqi}, {live.cpcb.category}. </strong>}
+          Live air quality for six Indian cities, with plain advice for today and an estimate for the days ahead.
+        </p>
+        <div className="mt-7 max-w-full"><Pills label="City" options={LIVE_CITIES} value={city} onChange={choose} /></div>
       </section>
 
-      <HiddenRiskTeaser />
+      <div className="relative mt-10">
+        {/* Light behind the dashboard, in the colour of the city's current AQI category. */}
+        <div aria-hidden className="pointer-events-none absolute -top-28 left-1/2 h-72 w-[85%] -translate-x-1/2 rounded-[100%] opacity-30 blur-[90px] transition-colors duration-700"
+          style={{ backgroundColor: category?.bg ?? '#71757d' }} />
+        <div className="relative grid grid-cols-[minmax(0,1fr)] gap-3 sm:rounded-2xl sm:border sm:border-line-strong/70 sm:bg-canvas/70 sm:p-3 lg:grid-cols-3">
+          <NowCard city={city} />
+          <ComingDays city={city} />
+        </div>
+      </div>
+
+      <section className="mt-14" aria-labelledby="other-cities">
+        <h2 id="other-cities" className="mb-5 text-xl font-medium">Other cities</h2>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          {LIVE_CITIES.filter((c) => c !== city).map((c) => <CityTile key={c} city={c} onSelect={() => { choose(c); window.scrollTo({ top: 0 }) }} />)}
+        </div>
+      </section>
     </>
+  )
+}
+
+/** The project's main finding, linking to the page that explains it. */
+function RiskPill() {
+  const pct = useHiddenRisk().data?.stats.pct_of_ok_days
+  return (
+    <Link to="/insights" className="group inline-flex max-w-full items-center gap-2 rounded-full border border-line-strong bg-raised/60 px-4 py-2 text-xs text-muted transition-colors hover:text-fg">
+      <span>{pct != null ? `${Math.round(pct)}% of` : 'Many'} "okay" air days hide a second risk</span>
+      <span className="inline-flex shrink-0 items-center gap-1 text-fg">See why <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" aria-hidden /></span>
+    </Link>
   )
 }
 
@@ -56,7 +78,7 @@ function NowCard({ city }: { city: LiveCity }) {
   const live = useLive(city)
   if (live.isPending) {
     return (
-      <Card className="xl:col-span-3">
+      <Card className="lg:col-span-3">
         <div className="grid gap-8 md:grid-cols-[auto_1fr] md:items-center">
           <Skeleton className="mx-auto h-56 w-56 rounded-full" />
           <div className="space-y-3"><Skeleton className="h-7 w-3/4" /><Skeleton className="h-4 w-1/2" /><Skeleton className="h-24 w-full" /></div>
@@ -67,7 +89,7 @@ function NowCard({ city }: { city: LiveCity }) {
   }
   if (live.error || !live.data) {
     return (
-      <Card className="xl:col-span-3">
+      <Card className="lg:col-span-3">
         <div className="flex flex-col items-center py-10 text-center">
           <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-line bg-raised"><CloudOff className="h-5 w-5 text-muted" aria-hidden /></span>
           <p className="mt-4 max-w-md text-fg">{liveErrorText(live.error)}</p>
@@ -84,16 +106,16 @@ function NowCard({ city }: { city: LiveCity }) {
   return (
     <>
       <section aria-label={`Live air quality in ${cityLabel(city)}`}
-        className="relative overflow-hidden rounded-xl border border-line bg-surface/80 p-5 shadow-[inset_0_1px_0_rgb(255_255_255/.03),0_10px_30px_-18px_rgb(0_0_0/.7)] sm:p-6 xl:col-span-2">
+        className="relative flex items-center overflow-hidden rounded-xl border border-line bg-surface/80 p-5 sm:p-6 lg:col-span-2">
         {/* A faint wash of the category colour: the only colour on the card besides the dial. */}
         <div aria-hidden className="pointer-events-none absolute -top-32 -left-24 h-80 w-80 rounded-full opacity-[.13] blur-3xl" style={{ backgroundColor: cat?.bg }} />
-        <div className="relative grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-[auto_minmax(0,1fr)] md:items-center md:gap-10">
+        <div className="relative grid w-full grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-[auto_minmax(0,1fr)] md:items-center md:gap-10">
           <div className="flex flex-col items-center">
             <Gauge aqi={cpcb.aqi ?? null} />
             <div className="-mt-3"><CategoryBadge category={cpcb.category} /></div>
             <p className="mt-3 max-w-56 text-center text-xs leading-relaxed text-subtle">
               {readingScope(d)}{' '}
-              <a href={CPCB_URL} target="_blank" rel="noreferrer" className="text-accent underline underline-offset-2">{d.basis === 'city_24h' ? 'CPCB dashboard' : "See CPCB's"}</a>
+              <a href={CPCB_URL} target="_blank" rel="noreferrer" className="text-fg underline underline-offset-2">{d.basis === 'city_24h' ? 'CPCB dashboard' : "See CPCB's"}</a>
             </p>
           </div>
           <div>
@@ -105,7 +127,7 @@ function NowCard({ city }: { city: LiveCity }) {
                   Mostly from <strong className="font-medium text-fg">{pollutantLabel(cpcb.dominant ?? '')}</strong>
                 </p>
                 <details className="group mt-3 text-[13px] text-subtle">
-                  <summary className="cursor-pointer list-none font-medium text-accent hover:text-[#5fe0ae]">
+                  <summary className="cursor-pointer list-none font-medium text-fg hover:text-muted">
                     <span className="group-open:hidden">Show official CPCB health note</span>
                     <span className="hidden group-open:inline">Hide official CPCB health note</span>
                   </summary>
@@ -197,7 +219,7 @@ function SafetyCard({ category, partial, basis, hiddenRisk }: { category: Catego
     { icon: HeartPulse, title: 'Sensitive groups', text: a.sensitive },
   ]
   return (
-    <Card className="xl:col-span-3" title={<span className="flex items-center gap-2"><ShieldPlus className="h-4 w-4 text-accent" aria-hidden />Safety today</span>}
+    <Card className="lg:col-span-3" title={<span className="flex items-center gap-2"><ShieldPlus className="h-4 w-4 text-fg" aria-hidden />Safety today</span>}
       subtitle={basis === 'city_24h' ? 'Based on the city\'s average over the last 24 hours' : 'Based on the latest reading, which can change within hours'} actions={<Verdict category={category} />}>
       <ul className="grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 xl:grid-cols-4">
         {items.map(({ icon: Icon, title, text }) => (
@@ -227,7 +249,7 @@ function ComingDays({ city }: { city: LiveCity }) {
   const todayAqi = f.data?.days.find((d) => d.date === today)?.aqi
   const forecastNow = todayAqi != null ? categoryOf(todayAqi) : undefined
   return (
-    <Card className="xl:col-span-3" title={<span className="flex items-center gap-2"><CalendarDays className="h-4 w-4 text-accent" aria-hidden />Coming days</span>}
+    <Card className="lg:col-span-3" title={<span className="flex items-center gap-2"><CalendarDays className="h-4 w-4 text-fg" aria-hidden />Coming days</span>}
       actions={f.data && <p className="hidden text-xs text-subtle sm:block">{f.data.provider === 'waqi' ? 'Forecast by WAQI · estimated on the CPCB scale' : "Estimate · from CPCB's readings and Open-Meteo's forecast"}</p>}>
       {f.isPending ? <Loading label="Loading the forecast…" />
         : f.error || !f.data?.days.length ? <p className="text-sm text-subtle">The forecast for {cityLabel(city)} isn't available right now.</p>
@@ -310,28 +332,5 @@ function CityTile({ city, onSelect }: { city: LiveCity; onSelect: () => void }) 
         </div>
       )}
     </button>
-  )
-}
-
-function HiddenRiskTeaser() {
-  const risk = useHiddenRisk()
-  const pct = risk.data?.stats.pct_of_ok_days
-  return (
-    <Link to="/insights"
-      className="group mt-10 flex flex-col gap-4 rounded-xl border border-line bg-gradient-to-r from-accent/[.08] via-surface/80 to-surface/80 p-5 transition-colors hover:border-accent/30 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-      <div className="flex gap-4">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-accent/25 bg-accent/10"><Sparkles className="h-5 w-5 text-accent" aria-hidden /></span>
-        <div>
-          <p className="text-xs font-medium tracking-wide text-accent uppercase">Did you know?</p>
-          <p className="mt-1 max-w-2xl text-[15px] leading-relaxed text-fg">
-            {pct != null ? <>{Math.round(pct)}% of days labelled "Satisfactory" or "Moderate"</> : <>Many "okay" days</>} had two or more
-            pollutants near their limits. The AQI number only shows the worst one.
-          </p>
-        </div>
-      </div>
-      <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-fg">
-        See why <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
-      </span>
-    </Link>
   )
 }

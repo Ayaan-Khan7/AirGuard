@@ -60,7 +60,7 @@ describe('Home (live air quality)', () => {
     expect(screen.getByText(/One station's latest reading, not the city's official AQI/)).toBeTruthy()
     expect(screen.getByText(/Hidden risk:/)).toBeTruthy()
     expect(screen.getByText('142% of limit')).toBeTruthy()
-    expect(screen.getByText(/28% of days labelled/)).toBeTruthy()
+    expect(screen.getByText(/28% of "okay" air days/)).toBeTruthy()
     // Safety advice for a Moderate day, with the hidden-risk nudge.
     expect(screen.getByText('Safety today')).toBeTruthy()
     expect(screen.getByText('OK to go out, take it easy')).toBeTruthy()

@@ -31,7 +31,7 @@ export default function App() {
             <Route path="hidden-risk" element={<Navigate to="/insights" replace />} />
             <Route path="events" element={<Navigate to="/insights?t=Lockdown" replace />} />
             <Route path="forecast" element={<Navigate to="/cities" replace />} />
-            <Route path="*" element={<Empty>Page not found. <Link className="font-medium text-accent underline" to="/">Go home</Link></Empty>} />
+            <Route path="*" element={<Empty>Page not found. <Link className="font-medium text-fg underline" to="/">Go home</Link></Empty>} />
           </Route>
         </Routes>
       </BrowserRouter>

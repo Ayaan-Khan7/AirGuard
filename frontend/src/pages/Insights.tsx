@@ -29,10 +29,9 @@ export function Insights() {
 function Headline({ icon, kicker, value, children, foot }: { icon: ReactNode; kicker: string; value: ReactNode; children: ReactNode; foot?: ReactNode }) {
   return (
     <Card className="relative overflow-hidden lg:col-span-2">
-      <div aria-hidden className="pointer-events-none absolute -top-24 -right-20 h-56 w-56 rounded-full bg-accent/10 blur-3xl" />
       <div className="relative">
         <p className="flex items-center gap-2 text-[13px] text-muted">
-          <span className="flex h-7 w-7 items-center justify-center rounded-md border border-accent/25 bg-accent/10 text-accent [&>svg]:h-4 [&>svg]:w-4" aria-hidden>{icon}</span>
+          <span className="flex h-7 w-7 items-center justify-center rounded-md border border-line-strong bg-raised text-fg [&>svg]:h-4 [&>svg]:w-4" aria-hidden>{icon}</span>
           {kicker}
         </p>
         <p className="mt-5 font-display text-5xl font-semibold tracking-tight text-fg tabular-nums">{value}</p>
@@ -172,7 +171,7 @@ function LockdownStory() {
               <Headline icon={<TrendingDown />} kicker="COVID-19 lockdown · 25 Mar – 31 May 2020" value={`−${Math.round(Math.abs(pm.median_raw_change_pct ?? 0))}%`}
                 foot={<p className="text-sm leading-relaxed text-muted">
                   But early 2020 was <span className="text-fg">already cleaner</span> before the lockdown began. Allowing for that,
-                  the lockdown's own effect is closer to <span className="font-medium text-accent">−{Math.round(Math.abs(pm.median_adjusted_change_pct ?? 0))}%</span>.
+                  the lockdown's own effect is closer to <span className="font-medium text-fg">−{Math.round(Math.abs(pm.median_adjusted_change_pct ?? 0))}%</span>.
                 </p>}>
                 PM2.5 compared with the same weeks in 2018–19.
               </Headline>
@@ -257,7 +256,7 @@ function DiwaliStory() {
                   <LineChart data={curve} margin={{ top: 8, right: 8, left: -14, bottom: 0 }}>
                     <ReferenceArea x1={-0.5} x2={1.5} fill={CHART.accent} fillOpacity={0.06} />
                     <CartesianGrid stroke={CHART.grid} vertical={false} />
-                    <ReferenceLine y={1} stroke="#2a3754" strokeDasharray="4 4" />
+                    <ReferenceLine y={1} stroke="#3a3c41" strokeDasharray="4 4" />
                     <XAxis dataKey="offset" type="number" domain={[-10, 10]} ticks={[-10, -5, 0, 5, 10]} tick={CHART.axis} dy={6}
                       tickLine={false} axisLine={false} tickFormatter={(d: number) => (d === 0 ? 'Diwali' : `${d > 0 ? '+' : ''}${d}d`)} />
                     <YAxis tick={CHART.axis} tickLine={false} axisLine={false} domain={['auto', 'auto']} tickFormatter={(v: number) => `${v}×`} />
@@ -266,7 +265,7 @@ function DiwaliStory() {
                       labelFormatter={(d) => (Number(d) === 0 ? 'Diwali' : `${Number(d) > 0 ? Number(d) + ' days after' : -Number(d) + ' days before'}`)} />
                     {Object.entries(DIWALI_LINES).map(([k, color]) => (
                       <Line key={k} dataKey={k} stroke={color} strokeWidth={1.8} dot={false} isAnimationActive={false}
-                        activeDot={{ r: 4, fill: color, stroke: '#070c17', strokeWidth: 2 }} />
+                        activeDot={{ r: 4, fill: color, stroke: '#000000', strokeWidth: 2 }} />
                     ))}
                   </LineChart>
                 </ResponsiveContainer>

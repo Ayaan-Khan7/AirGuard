@@ -24,17 +24,17 @@ export function Gauge({ aqi, size = 240, caption = 'AQI' }: { aqi: number | null
     <svg viewBox="0 0 200 186" width={size} height={(size * 186) / 200} role="img" className="max-w-full"
       aria-label={aqi != null ? `AQI ${aqi}, ${cat?.name}` : 'No AQI'}>
       {/* Track */}
-      <path d={arc(0, 500)} stroke="#16213a" strokeWidth={12} fill="none" strokeLinecap="round" />
+      <path d={arc(0, 500)} stroke="#232427" strokeWidth={12} fill="none" strokeLinecap="round" />
       {CATEGORIES.map((c, i) => (
         <path key={c.name} d={arc(i === 0 ? 0 : c.min - 0.5, c.max - 1.5)} stroke={c.bg} strokeWidth={12} fill="none"
           opacity={!cat ? 0.5 : cat.name === c.name ? 1 : 0.22} />
       ))}
-      {aqi != null && <circle cx={mx} cy={my} r={8} fill="#070c17" stroke="#e8eef7" strokeWidth={3} />}
-      <text x={cx} y={cy + 8} textAnchor="middle" fill="#e8eef7" fontSize="46" fontWeight="600"
+      {aqi != null && <circle cx={mx} cy={my} r={8} fill="#000000" stroke="#fafafa" strokeWidth={3} />}
+      <text x={cx} y={cy + 8} textAnchor="middle" fill="#fafafa" fontSize="46" fontWeight="600"
         style={{ fontFamily: 'var(--font-display)', fontVariantNumeric: 'tabular-nums', letterSpacing: '-0.02em' }}>
         {aqi ?? '–'}
       </text>
-      <text x={cx} y={cy + 30} textAnchor="middle" fill="#66758f" fontSize="11" fontWeight="500" letterSpacing="0.12em">{caption}</text>
+      <text x={cx} y={cy + 30} textAnchor="middle" fill="#7f858f" fontSize="11" fontWeight="500" letterSpacing="0.12em">{caption}</text>
     </svg>
   )
 }
