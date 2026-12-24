@@ -6,7 +6,7 @@ import type { LiveResponse } from '../api/types'
 import { Gauge } from '../components/Gauge'
 import { Button, Card, CategoryBadge, Loading, PageHeader, Pills, Skeleton } from '../components/ui'
 import { categoryOf, cityLabel, groupLabel, joinList, percentOfLimit, pollutantLabel, timeAgo, todayInIndia, type Category } from '../lib/aqi'
-import { LIVE_CITIES, liveErrorText, type LiveCity } from '../lib/live'
+import { LIVE_CITIES, adviceFor, liveErrorText, type LiveCity } from '../lib/live'
 import { LEVEL_STYLE, SAFETY } from '../lib/safety'
 
 const STORAGE_KEY = 'airguard.city'
@@ -80,6 +80,7 @@ function NowCard({ city }: { city: LiveCity }) {
   const d = live.data
   const cpcb = d.cpcb
   const cat = cpcb.aqi != null ? categoryOf(cpcb.aqi) : undefined
+  const advice = adviceFor(d)
   return (
     <>
       <section aria-label={`Live air quality in ${cityLabel(city)}`}
@@ -108,7 +109,14 @@ function NowCard({ city }: { city: LiveCity }) {
                 </details>
               </>
             ) : (
-              <p className="text-fg">The station reported too few pollutants for an official AQI ({cpcb.reason}).</p>
+              <>
+                <p className="text-fg">The station reported too few pollutants for an official AQI ({cpcb.reason}).</p>
+                {advice && (
+                  <p className="mt-2 text-sm text-muted">
+                    What it did report already puts the air at <strong className="font-medium text-fg">{advice.category.name}</strong> or worse.
+                  </p>
+                )}
+              </>
             )}
             {cpcb.hidden_risk.flag && (
               <div className="mt-5 flex gap-3 rounded-lg border border-amber-400/25 bg-amber-400/[.07] p-3.5 text-sm">
@@ -128,7 +136,7 @@ function NowCard({ city }: { city: LiveCity }) {
         </div>
       </section>
       <PollutantBars data={d} />
-      {cpcb.valid && cat && <SafetyCard category={cat} hiddenRisk={cpcb.hidden_risk.flag} />}
+      {advice && <SafetyCard category={advice.category} partial={advice.partial} hiddenRisk={cpcb.hidden_risk.flag} />}
     </>
   )
 }
@@ -176,7 +184,7 @@ function Verdict({ category, size = 'md' }: { category: Category; size?: 'sm' | 
 }
 
 /** What to do today: going out, masks, at home, and people who are more sensitive. */
-function SafetyCard({ category, hiddenRisk }: { category: Category; hiddenRisk: boolean }) {
+function SafetyCard({ category, partial, hiddenRisk }: { category: Category; partial: boolean; hiddenRisk: boolean }) {
   const a = SAFETY[category.name]
   const items = [
     { icon: Footprints, title: 'Going out', text: a.outdoors },
@@ -199,6 +207,7 @@ function SafetyCard({ category, hiddenRisk }: { category: Category; hiddenRisk: 
         ))}
       </ul>
       <p className="mt-4 text-xs text-subtle">
+        {partial && <span className="text-amber-200/90">Based on the few pollutants reported, so the air may be worse than this. </span>}
         {hiddenRisk && <span className="text-amber-200/90">Several pollutants are high at once today, so lean towards the more careful advice. </span>}
         General guidance based on CPCB's health statements, not medical advice.
       </p>
@@ -209,17 +218,37 @@ function SafetyCard({ category, hiddenRisk }: { category: Category; hiddenRisk: 
 /** WAQI's forecast for today and the next few days. */
 function ComingDays({ city }: { city: LiveCity }) {
   const f = useLiveForecast(city)
+  const now = adviceFor(useLive(city).data)?.category
+  const today = todayInIndia()
+  const todayAqi = f.data?.days.find((d) => d.date === today)?.aqi
+  const forecastNow = todayAqi != null ? categoryOf(todayAqi) : undefined
   return (
     <Card className="xl:col-span-3" title={<span className="flex items-center gap-2"><CalendarDays className="h-4 w-4 text-accent" aria-hidden />Coming days</span>}
       actions={<p className="hidden text-xs text-subtle sm:block">Forecast by WAQI · estimated on the CPCB scale</p>}>
       {f.isPending ? <Loading label="Loading the forecast…" />
         : f.error || !f.data?.days.length ? <p className="text-sm text-subtle">The forecast for {cityLabel(city)} isn't available right now.</p>
-          : <ForecastStrip days={f.data.days} today={todayInIndia()} />}
+          : (
+            <>
+              {now && forecastNow && now.min > forecastNow.min && (
+                <p className="mb-4 text-[13px] text-amber-200/90">
+                  The live reading ({now.name}) is worse than today's forecast ({forecastNow.name}). Today's advice follows the live
+                  reading; the coming days may also turn out worse than forecast.
+                </p>
+              )}
+              {now && forecastNow && now.min < forecastNow.min && (
+                <p className="mb-4 text-[13px] text-muted">
+                  The air is better right now ({now.name}) than the forecast for today as a whole ({forecastNow.name}), so it may get worse.
+                </p>
+              )}
+              <ForecastStrip days={f.data.days} today={today} now={now} />
+            </>
+          )}
     </Card>
   )
 }
 
-function ForecastStrip({ days, today }: { days: NonNullable<ReturnType<typeof useLiveForecast>['data']>['days']; today: string }) {
+/** `now` is the live category: today's advice uses it when it is worse than the forecast, so the page never gives two answers. */
+function ForecastStrip({ days, today, now }: { days: NonNullable<ReturnType<typeof useLiveForecast>['data']>['days']; today: string; now?: Category }) {
   const label = (d: string) => {
     const diff = Math.round((Date.parse(d) - Date.parse(today)) / 86_400_000)
     if (diff === 0) return 'Today'
@@ -231,12 +260,13 @@ function ForecastStrip({ days, today }: { days: NonNullable<ReturnType<typeof us
     <ol className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 sm:grid sm:grid-cols-3 lg:grid-cols-6">
       {days.map((d) => {
         const cat = categoryOf(d.aqi)
+        const adviceCat = d.date === today && now && now.min > cat.min ? now : cat
         return (
           <li key={d.date} className="w-36 shrink-0 rounded-lg border border-line bg-raised/40 p-3.5 transition-colors hover:border-line-strong sm:w-auto">
             <p className="text-xs font-medium text-muted">{label(d.date)}</p>
             <p className="mt-1.5 font-display text-2xl font-semibold tabular-nums text-fg">{d.aqi}</p>
             <div className="mt-1.5"><CategoryBadge category={d.category} size="sm" /></div>
-            <div className="mt-2"><Verdict category={cat} size="sm" /></div>
+            <div className="mt-2"><Verdict category={adviceCat} size="sm" /></div>
             {/* The day's range as a small bar on a shared scale. */}
             <div className="relative mt-3 h-1 rounded-full bg-line" aria-hidden>
               <span className="absolute inset-y-0 rounded-full" style={{

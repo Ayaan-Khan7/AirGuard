@@ -90,6 +90,53 @@ describe('Home (live air quality)', () => {
     await waitFor(() => expect(screen.getByText(/last reported about 3 days ago/)).toBeTruthy(), { timeout: 4000 })
   })
 
+  it('says the station is out of date even when the backup failed for another reason', async () => {
+    mockApi(() => json({ detail: { message: 'All live data providers failed.', errors: ['waqi: data is 19.0 h old', 'openaq: no usable pollutant values'] } }, 502))
+    renderHome()
+    await waitFor(() => expect(screen.getByText(/last reported about 19 hours ago/)).toBeTruthy(), { timeout: 4000 })
+    expect(screen.queryByText(/did not respond/)).toBeNull()
+  })
+
+  it('only blames the providers when they really did not respond', async () => {
+    mockApi(() => json({ detail: { message: 'All live data providers failed.', errors: ['waqi: timed out', 'openaq: HTTP 500'] } }, 502))
+    renderHome()
+    await waitFor(() => expect(screen.getByText(/did not respond/)).toBeTruthy(), { timeout: 4000 })
+  })
+
+  it("never advises going out today when the live reading says stay indoors", async () => {
+    const severe = live('Delhi')
+    severe.cpcb = { ...severe.cpcb, aqi: 412, category: 'Severe', hidden_risk: { ...severe.cpcb.hidden_risk, flag: false } }
+    const mild = { ...forecast, days: [{ ...forecast.days[0], aqi: 165, category: 'Moderate' }] }
+    mockApi(() => json(severe), () => json(mild))
+    renderHome()
+    await waitFor(() => expect(screen.getByText(/worse than today's forecast \(Moderate\)/)).toBeTruthy())
+    expect(screen.getAllByText('Stay indoors').length).toBe(2)          // safety card and today's tile
+    expect(screen.queryByText('OK to go out, take it easy')).toBeNull()
+  })
+
+  /** One pollutant only: no official AQI. */
+  const partial = (subIndex: number) => {
+    const base = live('Mumbai')
+    return { ...base, cpcb: { ...base.cpcb, aqi: null, category: null, dominant: null, valid: false, reason: 'needs >= 3 pollutants, got 1',
+      sub_indices: [{ ...base.cpcb.sub_indices[0], sub_index: subIndex, sub_index_rounded: subIndex }],
+      hidden_risk: { ...base.cpcb.hidden_risk, flag: false } } }
+  }
+
+  it('still gives safety advice when one reported pollutant is already very high', async () => {
+    mockApi(() => json(partial(339)), () => json({ detail: 'none' }, 503))
+    renderHome()
+    await waitFor(() => expect(screen.getByText('Safety today')).toBeTruthy())
+    expect(screen.getByText('Avoid going out')).toBeTruthy()
+    expect(screen.getByText(/the air may be worse than this/)).toBeTruthy()
+  })
+
+  it('gives no all-clear from a low partial reading', async () => {
+    mockApi(() => json(partial(40)), () => json({ detail: 'none' }, 503))
+    renderHome()
+    await waitFor(() => expect(screen.getByText(/too few pollutants/)).toBeTruthy())
+    expect(screen.queryByText('Safety today')).toBeNull()
+  })
+
   it('shows the coming days from the forecast', async () => {
     mockApi((city) => json(live(city)))
     renderHome()

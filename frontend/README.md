@@ -38,7 +38,7 @@ src/
   api/         client.ts (fetch + errors), hooks.ts (React Query), types.ts, schema.d.ts (generated)
   components/  Layout, CitySelect, ui.tsx (badge, loading/error/empty, wake-up banner)
   lib/aqi.ts   CPCB categories, official colours + health statements, pollutant labels
-  pages/       Home, CityExplorer, HiddenRisk, Events, Forecast, Calculator, About
+  pages/       Home (live), Cities, Insights (hidden risk, lockdown, Diwali), About
 ```
 
 ## Design decisions

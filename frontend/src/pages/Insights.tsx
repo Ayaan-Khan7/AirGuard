@@ -55,7 +55,7 @@ function HiddenRiskStory() {
       <div className="grid gap-5 lg:grid-cols-5">
         <QueryView query={overall}>
           {(o) => (
-            <Headline icon={<Layers />} kicker="Across 26 cities" value={`${Math.round(o.stats.pct_of_ok_days ?? 0)}%`}
+            <Headline icon={<Layers />} kicker={matrix.data ? `Across ${matrix.data.cities.length} cities` : 'Across India'} value={`${Math.round(o.stats.pct_of_ok_days ?? 0)}%`}
               foot={<>
                 <p className="text-xs text-subtle">Most common pairs</p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
