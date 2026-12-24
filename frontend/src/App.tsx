@@ -9,6 +9,7 @@ import { Home } from './pages/Home'
 // Each page is downloaded only when first opened. The charting library is large,
 // and the Home page doesn't need it, so the first load stays small.
 const Cities = lazy(() => import('./pages/Cities').then((m) => ({ default: m.Cities })))
+const MapPage = lazy(() => import('./pages/Map').then((m) => ({ default: m.MapPage })))
 const Insights = lazy(() => import('./pages/Insights').then((m) => ({ default: m.Insights })))
 const About = lazy(() => import('./pages/About').then((m) => ({ default: m.About })))
 
@@ -22,6 +23,7 @@ export default function App() {
           <Route element={<Layout />}>
             <Route index element={<Home />} />
             <Route path="cities" element={<Cities />} />
+            <Route path="map" element={<MapPage />} />
             <Route path="insights" element={<Insights />} />
             <Route path="about" element={<About />} />
             {/* Old addresses from the previous design still work. */}

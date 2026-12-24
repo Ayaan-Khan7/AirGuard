@@ -36,7 +36,7 @@ const GAS_MEASURES: Record<string, string> = {
 
 const MASK_ON = 'Wear a well-fitted N95 outside, especially near traffic or on longer trips.'
 
-export function pollutantAlert(cpcb: LiveResponse['cpcb'], category: Category): PollutantAlert | null {
+export function pollutantAlert(cpcb: Pick<LiveResponse['cpcb'], 'sub_indices'>, category: Category): PollutantAlert | null {
   const base = SAFETY[category.name]
   if (base.level !== 'go' && base.level !== 'care') return null
   const subs = cpcb.sub_indices.filter((s) => s.sub_index_rounded >= NEAR).sort((a, b) => b.sub_index - a.sub_index)

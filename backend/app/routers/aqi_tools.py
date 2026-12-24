@@ -5,10 +5,10 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 
 from app.deps import city_name, live_rate_limit
 from app.schemas.aqi import AQIResult, PollutantInput
-from app.schemas.insights import ForecastResponse, LiveForecastResponse, LiveResponse
+from app.schemas.insights import ForecastResponse, LiveForecastResponse, LiveResponse, StationsResponse
 from app.services.assess import assess
 from app.services.forecast import NotEnoughHistory
-from app.services.live import AllProvidersFailed, ForecastUnavailable, NoProvidersConfigured
+from app.services.live import AllProvidersFailed, ForecastUnavailable, NoProvidersConfigured, StationsUnavailable
 
 router = APIRouter(tags=["aqi"])
 
@@ -54,6 +54,30 @@ async def live_forecast(request: Request, city: str = Depends(city_name)):
     return forecast | {"cache_expires_in_seconds": int(expires_in)}
 
 
+def _live_error(e: NoProvidersConfigured | AllProvidersFailed) -> HTTPException:
+    if isinstance(e, NoProvidersConfigured):
+        return HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE,
+                             detail="Live data is not configured on this server (no DATA_GOV_API_KEY, WAQI_TOKEN or OPENAQ_API_KEY).")
+    return HTTPException(status.HTTP_502_BAD_GATEWAY,
+                         detail={"message": "All live data providers failed.", "errors": e.errors})
+
+
+@router.get("/live/{city}/stations", response_model=StationsResponse, dependencies=[Depends(live_rate_limit)],
+            summary="Each CPCB station in the city, with its own AQI and position")
+async def live_stations(request: Request, city: str = Depends(city_name)):
+    """The stations behind the city's AQI. Only CPCB's data has them: while a backup source is in
+    use this answers 503."""
+    try:
+        reading, expires_in = await request.app.state.live.stations(city)
+    except StationsUnavailable as e:
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(e))
+    except (NoProvidersConfigured, AllProvidersFailed) as e:
+        raise _live_error(e)
+    return {"city": city, "provider": reading.provider, "measured_at": reading.measured_at,
+            "city_aqi": reading.city_aqi, "cache_expires_in_seconds": int(expires_in),
+            "stations": reading.station_readings}
+
+
 @router.get("/live/{city}", response_model=LiveResponse, dependencies=[Depends(live_rate_limit)],
             summary="Current readings with the AQI recomputed by the CPCB method")
 async def live(request: Request, city: str = Depends(city_name)):
@@ -62,12 +86,8 @@ async def live(request: Request, city: str = Depends(city_name)):
     AQI; the others give the latest readings, so theirs is indicative. See `caveats`."""
     try:
         reading, cached, expires_in = await request.app.state.live.get(city)
-    except NoProvidersConfigured:
-        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE,
-                            detail="Live data is not configured on this server (no DATA_GOV_API_KEY, WAQI_TOKEN or OPENAQ_API_KEY).")
-    except AllProvidersFailed as e:
-        raise HTTPException(status.HTTP_502_BAD_GATEWAY,
-                            detail={"message": "All live data providers failed.", "errors": e.errors})
+    except (NoProvidersConfigured, AllProvidersFailed) as e:
+        raise _live_error(e)
     return {
         "city": city, "provider": reading.provider, "stations": reading.stations,
         "measured_at": reading.measured_at, "fetched_at": reading.fetched_at,

@@ -129,6 +129,11 @@ function NowCard({ city }: { city: LiveCity }) {
                   <Wind className="h-4 w-4 text-subtle" aria-hidden />
                   Mostly from <strong className="font-medium text-fg">{pollutantLabel(cpcb.dominant ?? '')}</strong>
                 </p>
+                {d.basis === 'city_24h' && (
+                  <Link to={`/map?city=${encodeURIComponent(city)}`} className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-medium text-fg hover:text-muted">
+                    See the pollution map <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                  </Link>
+                )}
                 <details className="group mt-3 text-[13px] text-subtle">
                   <summary className="cursor-pointer list-none font-medium text-fg hover:text-muted">
                     <span className="group-open:hidden">Show official CPCB health note</span>

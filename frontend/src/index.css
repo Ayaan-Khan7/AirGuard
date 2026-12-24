@@ -101,3 +101,18 @@ input[type="range"]:disabled { @apply cursor-not-allowed opacity-35; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Station map: OpenStreetMap's light tiles, darkened to match the page.
+   Two classes per rule, because Leaflet's own stylesheet loads after this one. */
+.station-map.leaflet-container { background: #0e0f10; font: inherit; }
+.station-map.leaflet-container .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.85) contrast(.85) saturate(.35);
+  mix-blend-mode: screen; }   /* the map is drawn over the pollution colours, so roads and names stay readable */
+.station-map.leaflet-container .leaflet-control-attribution { background: rgb(0 0 0 / .7); color: var(--color-muted); font-size: 11px; }
+.station-map.leaflet-container .leaflet-control-attribution a { color: var(--color-fg); }
+.station-map.leaflet-container .leaflet-bar a { background: var(--color-raised); color: var(--color-fg); border-color: var(--color-line-strong); }
+.station-map .map-pin { display: grid; place-items: center; font-size: 11px; font-weight: 600; }
+.station-map .map-pin > * { grid-area: 1 / 1; }
+.station-map .map-pin i { width: 5px; height: 5px; border-radius: 99px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .55); }
+.map-pin span { color: #fff; text-shadow: 0 0 3px #000, 0 0 3px #000, 0 1px 2px #000; }
+.station-map:not(.map-far) .map-pin i, .map-far .map-pin span { display: none; }
+.map-pin.is-selected { border: 2.5px solid #fff; border-radius: 99px; box-shadow: 0 0 0 1px rgb(0 0 0 / .5), inset 0 0 0 1px rgb(0 0 0 / .5); }

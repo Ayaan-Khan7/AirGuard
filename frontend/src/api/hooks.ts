@@ -55,6 +55,16 @@ export const useLive = (city: string) =>
     retry: (failures, error) => failures < 1 && !(error instanceof ApiError && [404, 429, 503].includes(error.status)),
   })
 
+/** Every CPCB station in a city, with its own AQI. */
+export const useStations = (city: string) =>
+  useQuery({
+    queryKey: ['stations', city],
+    queryFn: () => api.stations(city),
+    staleTime: 15 * 60 * 1000,
+    refetchInterval: 15 * 60 * 1000,
+    retry: (failures, error) => failures < 1 && !(error instanceof ApiError && [404, 429, 503].includes(error.status)),
+  })
+
 /** The forecast for the coming days. It changes a few times a day at most. */
 export const useLiveForecast = (city: string) =>
   useQuery({

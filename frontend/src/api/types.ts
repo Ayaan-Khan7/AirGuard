@@ -19,6 +19,7 @@ export type HiddenRiskMatrix = S['HiddenRiskMatrix']
 export type EventPayload = S['EventPayload']
 export type ForecastResponse = S['ForecastResponse']
 export type LiveResponse = S['LiveResponse']
+export type StationsResponse = S['StationsResponse']
 export type LiveForecast = S['LiveForecastResponse']
 export type AQIResult = S['AQIResult']
 /** Request body for /aqi/calculate, keyed by CPCB pollutant names ("PM2.5", ...). */

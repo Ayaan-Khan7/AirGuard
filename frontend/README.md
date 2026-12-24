@@ -38,7 +38,7 @@ src/
   api/         client.ts (fetch + errors), hooks.ts (React Query), types.ts, schema.d.ts (generated)
   components/  Layout, CitySelect, ui.tsx (badge, loading/error/empty, wake-up banner)
   lib/aqi.ts   CPCB categories, official colours + health statements, pollutant labels
-  pages/       Home (live), Cities, Insights (hidden risk, lockdown, Diwali), About
+  pages/       Home (live), Map (stations and pollution colours), Cities, Insights (hidden risk, lockdown, Diwali), About
 ```
 
 ## Design decisions
@@ -46,4 +46,9 @@ src/
 * **CPCB colours with text labels:** colours come from CPCB's AQI calculator; a category is never shown by colour alone.
 * **One chart per pollutant** in City Explorer: AQI (index), µg/m³ and mg/m³ never share one axis.
 * **Cold starts:** if any request runs over 4 s, a banner explains the free server is waking up; requests time out after 90 s.
+* **Pollution map:** the colour between stations is an inverse-distance estimate, and a rough one: hiding each Delhi station
+  and estimating it from the others was no better than using the city average (both about 56 AQI points off, one hour on
+  24 Dec 2026). So the page labels it as an estimate, fades it out 4-9 km from stations, and gives the nearest real reading.
+  Tiles come from OpenStreetMap's
+  public server, which is for light use; a busy site needs its own tile provider.
 * **Pages load on demand** (`React.lazy`), so the Home page doesn't download the charting library.
