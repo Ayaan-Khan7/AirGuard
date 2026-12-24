@@ -428,8 +428,8 @@
     "tags": [
      "aqi"
     ],
-    "summary": "WAQI's daily forecast for the coming days, as estimated CPCB AQI",
-    "description": "Real-time outlook from WAQI (PM2.5, PM10, O3), from today on. Shares WAQI's\ncached feed with /live, so it adds no extra WAQI call within the cache window.",
+    "summary": "Estimated CPCB AQI for the coming days",
+    "description": "From today on: Open-Meteo's forecast, corrected with CPCB's current reading. Without a CPCB\nreading it is WAQI's own forecast (PM2.5, PM10, O3), uncorrected. `provider` says which.",
     "operationId": "live_forecast_api_v1_live__city__forecast_get",
     "parameters": [
      {
@@ -1179,7 +1179,7 @@
        }
       ],
       "title": "Aqi Low",
-      "description": "Estimate from WAQI's daily minimum values"
+      "description": "open-meteo: low end of the likely range. waqi: from the day's minimum values"
      },
      "aqi_high": {
       "anyOf": [
@@ -1191,7 +1191,7 @@
        }
       ],
       "title": "Aqi High",
-      "description": "Estimate from WAQI's daily maximum values"
+      "description": "open-meteo: high end of the likely range. waqi: from the day's maximum values"
      },
      "concentrations": {
       "additionalProperties": {

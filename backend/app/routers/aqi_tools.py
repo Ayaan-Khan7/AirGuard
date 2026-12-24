@@ -43,10 +43,10 @@ def forecast(
 
 
 @router.get("/live/{city}/forecast", response_model=LiveForecastResponse, dependencies=[Depends(live_rate_limit)],
-            summary="WAQI's daily forecast for the coming days, as estimated CPCB AQI")
+            summary="Estimated CPCB AQI for the coming days")
 async def live_forecast(request: Request, city: str = Depends(city_name)):
-    """Real-time outlook from WAQI (PM2.5, PM10, O3), from today on. Shares WAQI's
-    cached feed with /live, so it adds no extra WAQI call within the cache window."""
+    """From today on: Open-Meteo's forecast, corrected with CPCB's current reading. Without a CPCB
+    reading it is WAQI's own forecast (PM2.5, PM10, O3), uncorrected. `provider` says which."""
     try:
         forecast, expires_in = await request.app.state.live.forecast(city)
     except ForecastUnavailable as e:

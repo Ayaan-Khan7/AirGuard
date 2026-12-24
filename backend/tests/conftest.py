@@ -54,6 +54,7 @@ class FakeNetwork:
     def __init__(self):
         self.calls: list[str] = []
         self.cpcb = lambda req: httpx.Response(200, json={"total": 0, "records": []})
+        self.open_meteo = lambda req: httpx.Response(503)
         self.waqi = lambda req: httpx.Response(200, json=waqi_ok())
         self.openaq_locations = lambda req: httpx.Response(200, json=openaq_locations())
         self.openaq_latest = lambda req: httpx.Response(200, json=openaq_latest())
@@ -63,6 +64,8 @@ class FakeNetwork:
         self.calls.append(url)
         if "api.data.gov.in" in url:
             return self.cpcb(request)
+        if "open-meteo.com" in url:
+            return self.open_meteo(request)
         if "api.waqi.info" in url:
             return self.waqi(request)
         if url.endswith("/latest"):

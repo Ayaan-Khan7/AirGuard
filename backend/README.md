@@ -30,7 +30,7 @@ Run the tests (from `backend\`): `python -m pytest -q`
 | GET | `/events/lockdown`, `/events/diwali` | Part 3 natural-experiment results |
 | GET | `/forecast/{city}?date=` | next-day forecast (persistence, plus the model with top SHAP drivers) |
 | GET | `/live/{city}` | latest readings → CPCB AQI (WAQI, then OpenAQ; cached; rate-limited) |
-| GET | `/live/{city}/forecast` | WAQI's daily forecast (today onwards) as estimated CPCB AQI; shares the cached WAQI feed |
+| GET | `/live/{city}/forecast` | estimated CPCB AQI for today and the coming days |
 | POST | `/aqi/calculate` | sub-indices, AQI, category, dominant pollutant, hidden-risk flag |
 
 City names are case-insensitive. Errors: 404 unknown city, 422 invalid input,
@@ -47,6 +47,7 @@ City names are case-insensitive. Errors: 404 unknown city, 422 invalid input,
   older US EPA tables WAQI uses (see `app/services/units.py`) before applying the CPCB method, so the result is an estimate.
   OpenAQ gives real concentrations. The order is `LIVE_PROVIDERS=cpcb,waqi,openaq`.
 * **`/forecast/{city}` uses the historical dataset** (ends 2020-07-01), not today's data. The live
-  outlook for the coming days is `/live/{city}/forecast`, from WAQI only.
+  outlook for the coming days is `/live/{city}/forecast`: CPCB's current reading moved by half of the change Open-Meteo expects (no key)
+  (`app/services/outlook.py`), or WAQI's own forecast when there is no CPCB reading.
   Persistence is the main forecast because the model did not beat it (Part 5).
 * Cache and rate limit live **in memory, per process**: fine for one Render instance.

@@ -12,14 +12,14 @@ that happens, using 5½ years of CPCB data from 26 Indian cities.
 ## What's in the app
 
 * **Now:** live air quality for six major cities: an AQI dial, plain-language advice, each pollutant
-  against its safe limit, a hidden-risk warning, and a forecast for the coming days (from WAQI,
-  converted to the CPCB scale). The live AQI is CPCB's own 24-hour city average; if that is
+  against its safe limit, a hidden-risk warning, and an estimate for the coming days (CPCB's
+  reading, moved by Open-Meteo's forecast). The live AQI is CPCB's own 24-hour city average; if that is
   unavailable, the latest WAQI or OpenAQ reading is shown and labelled as such.
 * **Cities:** daily AQI and pollutant history for 26 cities (2015–2020), with quick year buttons.
 * **Insights:** hidden-risk days by city and season, the 2020 COVID-19 lockdown, and Diwali.
 
 The project's own next-day model is still available from the API (`/api/v1/forecast/{city}`). It needs
-the past week of daily data, which only exists up to 2020, so the app shows WAQI's live forecast instead.
+the past week of daily data, which only exists up to 2020, so the app doesn't use it for the coming days.
 
 ## Key findings
 
@@ -29,7 +29,7 @@ the past week of daily data, which only exists up to 2020, so the app shows WAQI
 3. **Hidden risk changes city rankings.** By AQI, Bengaluru is the cleanest of 13 cities (2019);
    by hidden-risk days, it's 3rd.
 4. **No model beat the simple rule "tomorrow = today"**, so the API's own forecast uses that rule.
-   The app shows WAQI's live forecast instead.
+   The app's coming days come from a weather-based forecast instead, whose accuracy hasn't been measured yet.
 5. **The COVID-19 lockdown effect is smaller than it looks.** PM2.5 fell 45%, but 2020 was already
    cleaner before the lockdown; adjusting for that halves the drop to 24%.
 
@@ -71,7 +71,7 @@ Deployment steps: [DEPLOY.md](DEPLOY.md).
 
 * Not a health model and not medical advice.
 * The historical data ends in July 2020, so the project's own model can only forecast past dates.
-  The coming-days forecast in the app is WAQI's, and it can differ a lot from the live reading.
+  The coming-days numbers in the app are estimates, and their accuracy has not been measured yet.
 * The live AQI is a 24-hour average over the city's stations, so the air right now, or in one area, can differ.
   When a backup source is used it is one station's latest reading, not the city's official AQI.
 * The 80% "near the limit" threshold is a choice; the exact percentages change with it.
@@ -83,4 +83,6 @@ Deployment steps: [DEPLOY.md](DEPLOY.md).
   on Kaggle (CC0), compiled from Central Pollution Control Board (CPCB) data.
 * **Live data:** [CPCB via data.gov.in](https://www.data.gov.in/resource/real-time-air-quality-index-various-locations)
   (Government Open Data License - India), [World Air Quality Index Project](https://waqi.info) and [OpenAQ](https://openaq.org).
+* **Forecast:** [Open-Meteo](https://open-meteo.com) (CC BY 4.0), adjusted by this project; generated using Copernicus
+  Atmosphere Monitoring Service (CAMS) information.
 * **AQI method, colours and health statements:** CPCB National Air Quality Index report.

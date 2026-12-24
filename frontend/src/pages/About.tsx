@@ -41,6 +41,7 @@ export function About() {
             <li><strong className="font-medium text-fg">Hidden-risk day:</strong> category Satisfactory or Moderate, but 2+ pollutant groups at ≥ 80% of their standard (PM2.5 and PM10 counted once).</li>
             <li>Forecasts were tested with time-based validation against the rule "tomorrow = today", which no model beat.</li>
             <li>Live AQI comes from CPCB's own station data (data.gov.in): each station's 24-hour AQI, averaged over the city. If that is unavailable, it is recomputed from the latest readings of WAQI (US EPA index values converted back to concentrations with the tables WAQI uses) or OpenAQ.</li>
+            <li>The coming days start from CPCB's reading and move it by half of the change Open-Meteo's forecast expects, because that model tends to swing too much. CO, O₃ and NH₃ are kept at their current level. The likely range is how much these cities' AQI usually changed over as many days in 2015–2020. If CPCB's reading is unavailable, WAQI's own forecast is shown instead.</li>
           </ul>
         </Card>
 
@@ -51,6 +52,7 @@ export function About() {
             <li>City values average monitoring stations; personal exposure can differ a lot.</li>
             <li>Historical data ends in July 2020 and includes the COVID-19 lockdown.</li>
             <li>The live AQI is a 24-hour city average, so the air right now, or in one area, can be better or worse. When a backup source is used, it is one station's latest reading instead; the page says which.</li>
+            <li>The coming-days numbers are estimates, and their accuracy has not been measured yet.</li>
             <li>Event comparisons (lockdown, Diwali) do not control for weather.</li>
           </ul>
         </Card>
@@ -60,6 +62,7 @@ export function About() {
             <li>Historical data: "Air Quality Data in India (2015–2020)" on Kaggle (CC0), compiled from the Central Pollution Control Board (CPCB).</li>
             <li>AQI method, breakpoints and health statements: CPCB National Air Quality Index report (2014) and CPCB AQI calculator.</li>
             <li>Live data: CPCB via data.gov.in (Government Open Data License - India); World Air Quality Index Project (waqi.info) and its originating monitoring agencies; OpenAQ (openaq.org).</li>
+            <li>Forecast: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer" className="text-accent underline underline-offset-2">Open-Meteo.com</a> (CC BY 4.0), adjusted by this project; generated using Copernicus Atmosphere Monitoring Service (CAMS) information.</li>
             <li>US EPA AQI breakpoints for converting WAQI values: the older versions WAQI uses (aqicn.org/calculator).</li>
           </ul>
           {health.data && (

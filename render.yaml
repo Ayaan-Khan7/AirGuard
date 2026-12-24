@@ -22,7 +22,7 @@ services:
         sync: false
       - key: OPENAQ_API_KEY
         sync: false
-      # CPCB's own data first. WAQI (also the source of the forecast) and OpenAQ are the
+      # CPCB's own data first. WAQI (also the backup forecast) and OpenAQ are the
       # backups when it fails or is too old.
       - key: LIVE_PROVIDERS
         value: cpcb,waqi,openaq

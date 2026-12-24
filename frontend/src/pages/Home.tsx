@@ -219,7 +219,7 @@ function SafetyCard({ category, partial, basis, hiddenRisk }: { category: Catego
   )
 }
 
-/** WAQI's forecast for today and the next few days. */
+/** Today and the next few days: CPCB's reading moved by Open-Meteo's forecast, or WAQI's own forecast as a backup. */
 function ComingDays({ city }: { city: LiveCity }) {
   const f = useLiveForecast(city)
   const now = adviceFor(useLive(city).data)?.category
@@ -228,7 +228,7 @@ function ComingDays({ city }: { city: LiveCity }) {
   const forecastNow = todayAqi != null ? categoryOf(todayAqi) : undefined
   return (
     <Card className="xl:col-span-3" title={<span className="flex items-center gap-2"><CalendarDays className="h-4 w-4 text-accent" aria-hidden />Coming days</span>}
-      actions={<p className="hidden text-xs text-subtle sm:block">Forecast by WAQI · estimated on the CPCB scale</p>}>
+      actions={f.data && <p className="hidden text-xs text-subtle sm:block">{f.data.provider === 'waqi' ? 'Forecast by WAQI · estimated on the CPCB scale' : "Estimate · from CPCB's readings and Open-Meteo's forecast"}</p>}>
       {f.isPending ? <Loading label="Loading the forecast…" />
         : f.error || !f.data?.days.length ? <p className="text-sm text-subtle">The forecast for {cityLabel(city)} isn't available right now.</p>
           : (
@@ -244,7 +244,7 @@ function ComingDays({ city }: { city: LiveCity }) {
                   The current AQI ({now.name}) is better than the forecast for today as a whole ({forecastNow.name}), so it may get worse.
                 </p>
               )}
-              <ForecastStrip days={f.data.days} today={today} now={now} />
+              <ForecastStrip days={f.data.days} today={today} now={now} rangeIsLikely={f.data.provider !== 'waqi'} />
             </>
           )}
     </Card>
@@ -252,7 +252,7 @@ function ComingDays({ city }: { city: LiveCity }) {
 }
 
 /** `now` is the live category: today's advice uses it when it is worse than the forecast, so the page never gives two answers. */
-function ForecastStrip({ days, today, now }: { days: NonNullable<ReturnType<typeof useLiveForecast>['data']>['days']; today: string; now?: Category }) {
+function ForecastStrip({ days, today, now, rangeIsLikely }: { days: NonNullable<ReturnType<typeof useLiveForecast>['data']>['days']; today: string; now?: Category; rangeIsLikely: boolean }) {
   const label = (d: string) => {
     const diff = Math.round((Date.parse(d) - Date.parse(today)) / 86_400_000)
     if (diff === 0) return 'Today'
@@ -261,7 +261,7 @@ function ForecastStrip({ days, today, now }: { days: NonNullable<ReturnType<type
   }
   const max = Math.max(...days.map((d) => d.aqi_high ?? d.aqi), 100)
   return (
-    <ol className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 sm:grid sm:grid-cols-3 lg:grid-cols-6">
+    <ol className={`no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 sm:grid sm:grid-cols-3 ${days.length > 5 ? 'lg:grid-cols-6' : 'lg:grid-cols-5'}`}>
       {days.map((d) => {
         const cat = categoryOf(d.aqi)
         const adviceCat = d.date === today && now && now.min > cat.min ? now : cat
@@ -280,7 +280,7 @@ function ForecastStrip({ days, today, now }: { days: NonNullable<ReturnType<type
               }} />
             </div>
             {d.aqi_low != null && d.aqi_high != null && d.aqi_low !== d.aqi_high && (
-              <p className="mt-1.5 text-[11px] tabular-nums text-subtle">{d.aqi_low}–{d.aqi_high} during the day</p>
+              <p className="mt-1.5 text-[11px] tabular-nums text-subtle">{rangeIsLikely ? `Likely ${d.aqi_low}–${d.aqi_high}` : `${d.aqi_low}–${d.aqi_high} during the day`}</p>
             )}
           </li>
         )
