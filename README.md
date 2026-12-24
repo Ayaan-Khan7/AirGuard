@@ -13,8 +13,8 @@ that happens, using 5½ years of CPCB data from 26 Indian cities.
 
 * **Now:** live air quality for six major cities: an AQI dial, plain-language advice, each pollutant
   against its safe limit, a hidden-risk warning, and a forecast for the coming days (from WAQI,
-  converted to the CPCB scale). A city shows a live AQI only while its station is reporting: readings
-  over 6 hours old are rejected, and at least 3 pollutants are needed.
+  converted to the CPCB scale). The live AQI is CPCB's own 24-hour city average; if that is
+  unavailable, the latest WAQI or OpenAQ reading is shown and labelled as such.
 * **Cities:** daily AQI and pollutant history for 26 cities (2015–2020), with quick year buttons.
 * **Insights:** hidden-risk days by city and season, the 2020 COVID-19 lockdown, and Diwali.
 
@@ -72,8 +72,8 @@ Deployment steps: [DEPLOY.md](DEPLOY.md).
 * Not a health model and not medical advice.
 * The historical data ends in July 2020, so the project's own model can only forecast past dates.
   The coming-days forecast in the app is WAQI's, and it can differ a lot from the live reading.
-* Live AQI is not the city's official AQI: it is the latest reading, usually from one station. CPCB averages
-  24 hours (8 for CO and O₃) over all of a city's stations.
+* The live AQI is a 24-hour average over the city's stations, so the air right now, or in one area, can differ.
+  When a backup source is used it is one station's latest reading, not the city's official AQI.
 * The 80% "near the limit" threshold is a choice; the exact percentages change with it.
 * No weather data, so the lockdown and Diwali results are associations, not proof.
 
@@ -81,5 +81,6 @@ Deployment steps: [DEPLOY.md](DEPLOY.md).
 
 * **Data:** [Air Quality Data in India (2015–2020)](https://www.kaggle.com/datasets/rohanrao/air-quality-data-in-india)
   on Kaggle (CC0), compiled from Central Pollution Control Board (CPCB) data.
-* **Live data:** [World Air Quality Index Project](https://waqi.info) and [OpenAQ](https://openaq.org).
+* **Live data:** [CPCB via data.gov.in](https://www.data.gov.in/resource/real-time-air-quality-index-various-locations)
+  (Government Open Data License - India), [World Air Quality Index Project](https://waqi.info) and [OpenAQ](https://openaq.org).
 * **AQI method, colours and health statements:** CPCB National Air Quality Index report.

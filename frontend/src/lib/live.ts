@@ -59,6 +59,15 @@ export function adviceFor(live: LiveResponse | undefined): { category: Category;
 /** CPCB's dashboard, with the official 24-hour AQI of each city. */
 export const CPCB_URL = 'https://airquality.cpcb.gov.in/ccr/'
 
-/** What a live number covers. It is never the city's AQI: CPCB averages 24 hours over all of a city's stations. */
-export const readingScope = (stations: string[]) =>
-  stations.length > 1 ? `Latest readings from ${stations.length} stations` : "One station's latest reading"
+/**
+ * What a live number covers, in one sentence. With CPCB's data it is the city's AQI (24-hour
+ * averages over its stations); otherwise it is only the latest reading of one or a few stations.
+ */
+export function readingScope({ basis, stations }: Pick<LiveResponse, 'basis' | 'stations'>): string {
+  const n = stations.length
+  if (basis === 'city_24h') return `24-hour average of ${n} CPCB station${n === 1 ? '' : 's'}.`
+  return `${n > 1 ? `Latest readings from ${n} stations` : "One station's latest reading"}, not the city's official AQI.`
+}
+
+const PROVIDER_NAMES: Record<string, string> = { cpcb: 'CPCB', waqi: 'WAQI', openaq: 'OpenAQ' }
+export const providerName = (p: string) => PROVIDER_NAMES[p] ?? p

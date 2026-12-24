@@ -14,16 +14,18 @@ services:
     envVars:
       # sync: false = Render asks for the value when the Blueprint is created.
       # Secrets are never written in this file.
-      - key: CORS_ORIGINS          # your Vercel URL, e.g. https://aqi-insight.vercel.app (no trailing slash)
+      - key: CORS_ORIGINS          # your Vercel URL, e.g. https://air-gaurd-hazel.vercel.app (no trailing slash)
+        sync: false
+      - key: DATA_GOV_API_KEY      # CPCB's official data, from data.gov.in
         sync: false
       - key: WAQI_TOKEN
         sync: false
       - key: OPENAQ_API_KEY
         sync: false
-      # WAQI first (it also provides the forecast); OpenAQ is the backup when WAQI
-      # fails or its station data is too old.
+      # CPCB's own data first. WAQI (also the source of the forecast) and OpenAQ are the
+      # backups when it fails or is too old.
       - key: LIVE_PROVIDERS
-        value: waqi,openaq
+        value: cpcb,waqi,openaq
       # Behind Render's proxy, the visitor's IP arrives in CF-Connecting-IP.
       - key: TRUST_PROXY_HEADERS
         value: "true"

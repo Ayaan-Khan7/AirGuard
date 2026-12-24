@@ -324,7 +324,7 @@
      "aqi"
     ],
     "summary": "CPCB AQI from pollutant concentrations",
-    "description": "Send AVERAGED concentrations: 24-h means, except CO and O3 (highest 8-h mean).\nUnits: µg/m³, CO in mg/m³. Fewer than 3 pollutants, or no PM2.5/PM10, is not an\nerror: the response says `valid: false` with the reason, as CPCB's own\ncalculator does.",
+    "description": "Send AVERAGED concentrations: 24-h means, except CO and O3 (highest 8-h mean).\nUnits: \u00b5g/m\u00b3, CO in mg/m\u00b3. Fewer than 3 pollutants, or no PM2.5/PM10, is not an\nerror: the response says `valid: false` with the reason, as CPCB's own\ncalculator does.",
     "operationId": "calculate_api_v1_aqi_calculate_post",
     "requestBody": {
      "content": {
@@ -474,7 +474,7 @@
      "aqi"
     ],
     "summary": "Current readings with the AQI recomputed by the CPCB method",
-    "description": "WAQI first, OpenAQ as fallback (configurable), cached 15-30 minutes,\nrate-limited per client. The AQI uses the latest readings, not 24-h/8-h\naverages, so it is indicative. See `caveats` in the response.",
+    "description": "CPCB's own data first, then WAQI, then OpenAQ (configurable), cached 15-30 minutes,\nrate-limited per client. `basis` says what the AQI is: CPCB's gives the city's 24-hour\nAQI; the others give the latest readings, so theirs is indicative. See `caveats`.",
     "operationId": "live_api_v1_live__city__get",
     "parameters": [
      {
@@ -1313,6 +1313,15 @@
       "type": "integer",
       "title": "Cache Expires In Seconds"
      },
+     "basis": {
+      "type": "string",
+      "enum": [
+       "city_24h",
+       "latest_reading"
+      ],
+      "title": "Basis",
+      "description": "city_24h: CPCB's official kind of AQI (24-hour averages, mean of the city's stations). latest_reading: computed from the latest readings, usually of one station."
+     },
      "concentrations": {
       "additionalProperties": {
        "type": "number"
@@ -1356,6 +1365,7 @@
      "fetched_at",
      "cached",
      "cache_expires_in_seconds",
+     "basis",
      "concentrations",
      "concentration_source",
      "provider_aqi",
@@ -1504,7 +1514,7 @@
        }
       ],
       "title": "Pm2.5",
-      "description": "24-h mean, µg/m³"
+      "description": "24-h mean, \u00b5g/m\u00b3"
      },
      "PM10": {
       "anyOf": [
@@ -1518,7 +1528,7 @@
        }
       ],
       "title": "Pm10",
-      "description": "24-h mean, µg/m³"
+      "description": "24-h mean, \u00b5g/m\u00b3"
      },
      "NO2": {
       "anyOf": [
@@ -1532,7 +1542,7 @@
        }
       ],
       "title": "No2",
-      "description": "24-h mean, µg/m³"
+      "description": "24-h mean, \u00b5g/m\u00b3"
      },
      "SO2": {
       "anyOf": [
@@ -1546,7 +1556,7 @@
        }
       ],
       "title": "So2",
-      "description": "24-h mean, µg/m³"
+      "description": "24-h mean, \u00b5g/m\u00b3"
      },
      "CO": {
       "anyOf": [
@@ -1560,7 +1570,7 @@
        }
       ],
       "title": "Co",
-      "description": "highest 8-h mean, mg/m³"
+      "description": "highest 8-h mean, mg/m\u00b3"
      },
      "O3": {
       "anyOf": [
@@ -1574,7 +1584,7 @@
        }
       ],
       "title": "O3",
-      "description": "highest 8-h mean, µg/m³"
+      "description": "highest 8-h mean, \u00b5g/m\u00b3"
      },
      "NH3": {
       "anyOf": [
@@ -1588,7 +1598,7 @@
        }
       ],
       "title": "Nh3",
-      "description": "24-h mean, µg/m³"
+      "description": "24-h mean, \u00b5g/m\u00b3"
      },
      "Pb": {
       "anyOf": [
@@ -1602,7 +1612,7 @@
        }
       ],
       "title": "Pb",
-      "description": "24-h mean, µg/m³"
+      "description": "24-h mean, \u00b5g/m\u00b3"
      }
     },
     "additionalProperties": false,

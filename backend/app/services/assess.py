@@ -11,11 +11,16 @@ import aqi
 import hidden_risk
 
 
-def assess(concentrations: dict[str, float]) -> dict:
-    """concentrations: {"PM2.5": 85, "CO": 1.4, ...}, already averaged, CPCB units."""
+def assess(concentrations: dict[str, float], city_aqi: int | None = None) -> dict:
+    """concentrations: {"PM2.5": 85, "CO": 1.4, ...}, already averaged, CPCB units.
+    city_aqi: CPCB's AQI for a whole city, when known. It is the mean of the stations' AQIs,
+    which can't be recomputed from city-average concentrations, so it replaces the result here."""
     row = pd.DataFrame([{p: concentrations.get(p) for p in aqi.POLLUTANTS}], dtype=float)
     table = aqi.aqi_table(row)                      # vectorised CPCB calculation
     result = aqi.compute_aqi(concentrations)        # scalar version: gives the reason text
+    if city_aqi is not None:
+        result.aqi, result.category = city_aqi, aqi.category(city_aqi)
+        table = table.assign(aqi=city_aqi, category=result.category)
     flags = hidden_risk.add_flags(table.assign(City="-", Date=pd.Timestamp("2000-01-01"))).iloc[0]
 
     sub_indices = [
