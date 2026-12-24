@@ -2,7 +2,7 @@
 Live air quality: CPCB's own data first, then WAQI, then OpenAQ (order set by LIVE_PROVIDERS),
 cached for LIVE_CACHE_SECONDS. Also WAQI's own daily forecast for the coming days.
 
-CPCB (via data.gov.in) gives each station's 24-h / 8-h averages, so its AQI is the city's
+CPCB's feed gives each station's 24-h / 8-h averages, so its AQI is the city's
 official kind of AQI. WAQI and OpenAQ return the LATEST readings, so the AQI computed
 from them is indicative only. Every response says which it is.
 """
@@ -12,6 +12,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from urllib.parse import quote
+from xml.etree import ElementTree
 
 import httpx
 
@@ -24,10 +25,6 @@ from app.services.units import CPCB_NAME, WAQI_BREAKPOINTS, epa_index_to_concent
 
 log = logging.getLogger(__name__)
 
-# "Real time Air Quality Index from various locations", published by CPCB, updated hourly.
-# (CPCB's own site has the same data without a key, but blocks servers outside India.)
-CPCB_URL = "https://api.data.gov.in/resource/3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69"
-CPCB_PAGE = 1000                 # rows per request; Delhi, the largest city, has about 400
 CPCB_POLLUTANTS = {"PM2.5": "PM2.5", "PM10": "PM10", "NO2": "NO2", "SO2": "SO2", "CO": "CO", "OZONE": "O3", "NH3": "NH3"}
 WAQI_URL = "https://api.waqi.info/feed/{city}/"
 OPENAQ_URL = "https://api.openaq.org/v3"
@@ -45,7 +42,7 @@ class ProviderError(Exception):
 
 
 class NoProvidersConfigured(Exception):
-    """No provider has an API key set."""
+    """No provider is switched on."""
 
 
 class ForecastUnavailable(Exception):
@@ -107,9 +104,10 @@ class LiveService:
         self._locks: defaultdict[tuple[str, str], asyncio.Lock] = defaultdict(asyncio.Lock)
 
     def enabled_providers(self) -> list[str]:
-        """Providers that have a key, in priority order (never the keys themselves)."""
-        keys = {"cpcb": self.settings.data_gov_api_key, "waqi": self.settings.waqi_token, "openaq": self.settings.openaq_api_key}
-        return [p for p in self.settings.provider_order if keys.get(p)]
+        """Providers that are configured, in priority order (never the keys themselves)."""
+        s = self.settings
+        configured = {"cpcb": s.cpcb_feed_url, "waqi": s.waqi_token, "openaq": s.openaq_api_key}
+        return [p for p in s.provider_order if configured.get(p)]
 
     async def get(self, city: str) -> tuple[LiveReading, bool, float]:
         """Returns (reading, served_from_cache, seconds_until_cache_expires)."""
@@ -160,19 +158,15 @@ class LiveService:
 
     # ------------------------------------------------------------------ CPCB --
     async def _cpcb(self, city: str) -> LiveReading:
-        rows: list[dict] = []
-        while True:
-            r = await self.client.get(CPCB_URL, params={
-                "api-key": self.settings.data_gov_api_key, "format": "json",
-                "limit": CPCB_PAGE, "offset": len(rows), "filters[city]": city})
-            r.raise_for_status()
-            body = r.json()
-            page = body.get("records") or []
-            rows += page
-            if not page or len(rows) >= int(body.get("total") or 0):
-                break
+        r = await self.client.get(self.settings.cpcb_feed_url)     # all cities; Vercel caches it
+        r.raise_for_status()
+        try:
+            root = ElementTree.fromstring(r.content)
+        except ElementTree.ParseError:
+            raise ProviderError("unreadable feed") from None
+        stations = [s for c in root.iter("City") if c.get("id") == city for s in c.iter("Station")]
         oldest = datetime.now(timezone.utc) - timedelta(hours=self.settings.live_max_age_hours)
-        return cpcb_city_reading(rows, oldest)
+        return cpcb_city_reading(stations, oldest)
 
     # ------------------------------------------------------------------ WAQI --
     async def _waqi_feed(self, city: str) -> dict:
@@ -317,25 +311,29 @@ class LiveService:
         )
 
 
-def cpcb_city_reading(rows: list[dict], oldest: datetime) -> LiveReading:
-    """CPCB's station rows (one per station and pollutant) -> one reading for the city.
+def cpcb_city_reading(feed: list[ElementTree.Element], oldest: datetime) -> LiveReading:
+    """One city of CPCB's feed -> one reading for the whole city.
 
-    `avg_value` is a SUB-INDEX of the 24-h (CO, O3: 8-h) average, not a concentration.
+    `Avg` is a SUB-INDEX of the 24-h (CO, O3: 8-h) average, not a concentration.
     Station AQI = its highest sub-index, if it has enough pollutants; city AQI = the mean of
     its stations' AQIs. Checked on 2026-12-24 against CPCB's dashboard: all 542 station
     AQIs and the 11 cities compared were identical."""
     stations: dict[str, dict[str, float]] = {}
     updated: dict[str, datetime] = {}
     newest = None
-    for row in rows:
-        pollutant, value = CPCB_POLLUTANTS.get(row.get("pollutant_id")), row.get("avg_value")
-        if pollutant is None or value in (None, "", "NA"):
+    for station in feed:
+        subs = {}
+        for item in station.iter("Pollutant_Index"):
+            pollutant, value = CPCB_POLLUTANTS.get(item.get("id")), item.get("Avg")
+            if pollutant and value not in (None, "", "NA"):
+                subs[pollutant] = float(value)
+        if not subs:
             continue
-        when = datetime.strptime(row["last_update"], "%d-%m-%Y %H:%M:%S").replace(tzinfo=IST)
+        name = station.get("id")
+        when = datetime.strptime(station.get("lastupdate"), "%d-%m-%Y %H:%M:%S").replace(tzinfo=IST)
         newest = when if newest is None else max(newest, when)
         if when >= oldest:
-            stations.setdefault(row["station"], {})[pollutant] = float(value)
-            updated[row["station"]] = when
+            stations[name], updated[name] = subs, when
     if newest is None:
         raise ProviderError("no usable pollutant values")
     if not stations:

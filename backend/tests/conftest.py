@@ -13,6 +13,9 @@ from app.config import Settings
 from app.main import create_app
 
 
+CPCB_FEED = "https://site.test/api/cpcb"
+
+
 def now_iso():
     return datetime.now(timezone.utc).isoformat()
 
@@ -53,7 +56,7 @@ class FakeNetwork:
 
     def __init__(self):
         self.calls: list[str] = []
-        self.cpcb = lambda req: httpx.Response(200, json={"total": 0, "records": []})
+        self.cpcb = lambda req: httpx.Response(200, text="<AqIndex/>")
         self.waqi = lambda req: httpx.Response(200, json=waqi_ok())
         self.openaq_locations = lambda req: httpx.Response(200, json=openaq_locations())
         self.openaq_latest = lambda req: httpx.Response(200, json=openaq_latest())
@@ -61,7 +64,7 @@ class FakeNetwork:
     def __call__(self, request: httpx.Request) -> httpx.Response:
         url = str(request.url)
         self.calls.append(url)
-        if "api.data.gov.in" in url:
+        if url == CPCB_FEED:
             return self.cpcb(request)
         if "api.waqi.info" in url:
             return self.waqi(request)
@@ -83,7 +86,7 @@ def make_client(network):
     clients = []
 
     def _make(**overrides):
-        values = {"waqi_token": "test-waqi", "openaq_api_key": "test-openaq"} | overrides
+        values = {"cpcb_feed_url": "", "waqi_token": "test-waqi", "openaq_api_key": "test-openaq"} | overrides
         settings = Settings(_env_file=None, **values)
         http = httpx.AsyncClient(transport=httpx.MockTransport(network))
         client = TestClient(create_app(settings, http_client=http))

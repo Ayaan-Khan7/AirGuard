@@ -13,8 +13,8 @@ Files: `backend/Dockerfile`, `.dockerignore`, `render.yaml`, `frontend/vercel.js
 * Everything the image copies must be **committed and pushed**: `analysis/src`, `data/processed`, `models/`, `backend/app`.
   Render builds from GitHub, not from your laptop.
 * Free accounts: [render.com](https://render.com) and [vercel.com](https://vercel.com), both signed in with GitHub.
-* For live data: a free data.gov.in key (CPCB's official data, main source). Optional: WAQI token (backup, and the
-  coming-days forecast) and OpenAQ key (backup). See `backend/.env.example`.
+* Live data comes from CPCB and needs no key. Optional: WAQI token (backup, and the coming-days forecast) and
+  OpenAQ key (backup). See `backend/.env.example`.
 
 ## 1. Test the Docker image locally
 
@@ -33,7 +33,8 @@ Expect `"status":"ok","cities":26,"data_last_date":"2020-07-01"`. To test the wa
 1. Render Dashboard → **New → Blueprint** → choose the GitHub repo. Render reads `render.yaml`.
 2. When asked for the `sync: false` values:
    * `CORS_ORIGINS`: for now, `http://localhost:5173`. You change it in step 4, once you know the Vercel URL.
-   * `DATA_GOV_API_KEY`, `WAQI_TOKEN`, `OPENAQ_API_KEY`: your keys, or leave them empty (the live cards then say "not switched on").
+   * `WAQI_TOKEN`, `OPENAQ_API_KEY`: your keys, or leave them empty (then there is no forecast and no backup).
+   * `CPCB_FEED_URL` is already set to this project's site. For your own copy, use `https://<your-site>/api/cpcb`.
 3. Deploy. The first build takes a few minutes (it installs pandas, scikit-learn and the rest).
 4. Note the URL, e.g. `https://aqi-insight-api.onrender.com`, and open `/api/v1/health`.
 
@@ -131,7 +132,7 @@ Replace the names with yours.
 | `/api/v1/cities` | 26 cities |
 | `/api/v1/forecast/Delhi` | persistence forecast + model + drivers |
 | `/api/v1/hidden-risk/matrix` | seasons × cities cells |
-| `/api/v1/live/Bengaluru` | 200 with keys; 503 "not configured" without |
+| `/api/v1/live/Bengaluru` | 200, `"provider": "cpcb"` |
 
 **Frontend** (`https://air-gaurd-hazel.vercel.app`): `/`, `/cities` (open directly + refresh), `/insights`, `/about`.
 
