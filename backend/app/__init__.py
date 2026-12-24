@@ -1,1 +1,1 @@
-"""AQI Insight API (FastAPI). Entry point: app.main:app."""
+"""AirGuard API (FastAPI). Entry point: app.main:app."""

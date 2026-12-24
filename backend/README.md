@@ -1,4 +1,4 @@
-# AQI Insight API (FastAPI)
+# AirGuard API (FastAPI)
 
 ## Run locally
 
@@ -27,9 +27,10 @@ Run the tests (from `backend\`): `python -m pytest -q`
 | GET | `/cities/{city}/timeseries?from=&to=&pollutant=` | daily series (`aqi`, `PM2.5`, `PM10`, `NO2`, `SO2`, `CO_8h`, `O3_8h`, `NH3`) |
 | GET | `/cities/{city}/summary` | mean/median AQI, category and dominant-pollutant shares, worst month, hidden risk |
 | GET | `/hidden-risk?city=&season=` | Part 4 hidden-risk statistics for any scope |
+| GET | `/hidden-risk/matrix` | hidden-risk share for every city and season |
 | GET | `/events/lockdown`, `/events/diwali` | Part 3 natural-experiment results |
 | GET | `/forecast/{city}?date=` | next-day forecast (persistence, plus the model with top SHAP drivers) |
-| GET | `/live/{city}` | latest readings → CPCB AQI (WAQI, then OpenAQ; cached; rate-limited) |
+| GET | `/live/{city}` | the city's live AQI and pollutants (CPCB, then WAQI, then OpenAQ; cached; rate-limited) |
 | GET | `/live/{city}/stations` | each CPCB station's own AQI, pollutants and position (503 while a backup source is in use) |
 | GET | `/live/{city}/forecast` | estimated CPCB AQI for today and the coming days |
 | POST | `/aqi/calculate` | sub-indices, AQI, category, dominant pollutant, hidden-risk flag |

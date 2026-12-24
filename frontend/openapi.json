@@ -1,7 +1,7 @@
 {
  "openapi": "3.1.0",
  "info": {
-  "title": "AQI Insight API",
+  "title": "AirGuard API",
   "description": "India AQI analysis: CPCB AQI, hidden multi-pollutant risk, next-day forecast and live readings.",
   "version": "1.0.0"
  },

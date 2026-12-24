@@ -1,9 +1,9 @@
-# Deploying AQI Insight
+# Deploying AirGuard
 
 ```
  Browser ──> Vercel (static React app)  ──fetch──>  Render (Docker: FastAPI + data + model)
                  VITE_API_URL ─────────────────────────┘        CORS_ORIGINS = the Vercel URL
- GitHub push ──> GitHub Actions CI ──(passes)──> Render auto-deploy;  Vercel auto-deploys on push
+ Merge to main ──> GitHub Actions CI ──(passes)──> Render auto-deploy;  Vercel auto-deploys at once
 ```
 
 Files: `backend/Dockerfile`, `.dockerignore`, `render.yaml`, `frontend/vercel.json`, `.github/workflows/ci.yml`.
@@ -69,6 +69,11 @@ Preview URLs (`…-git-branch-….vercel.app`) are blocked on purpose; to test o
 
 Results: the repo's **Actions** tab.
 
+`main` is protected by a GitHub ruleset ("Protect main"): changes need a pull request with all three checks passing,
+and force pushes and deleting the branch are blocked. So push a branch and open a pull request; a direct push to `main` is refused.
+
+After a merge, Vercel updates first and Render a few minutes later, so a new page that needs a new endpoint shows an error in between.
+
 ## 6. Free-tier cold starts
 
 **What happens:** Render's free plan stops the server after **15 minutes without traffic**. The next request
@@ -97,7 +102,7 @@ inactive repos.
 - [ ] Render: health check `/api/v1/health` is green; logs show no errors at startup
 - [ ] Render env: `CORS_ORIGINS` = exact Vercel URL; `TRUST_PROXY_HEADERS=true`; keys set (or knowingly empty)
 - [ ] Vercel: Root Directory `frontend`; `VITE_API_URL` = Render URL; redeployed after setting it
-- [ ] Deep link works: open `https://<vercel>/explore` directly and refresh (no 404)
+- [ ] Deep link works: open `https://<vercel>/map` directly and refresh (no 404)
 - [ ] About page shows server info (proves Vercel → Render + CORS work)
 - [ ] Browser DevTools console has no CORS errors
 - [ ] A phone-width check (DevTools device mode) of every page
@@ -109,7 +114,7 @@ inactive repos.
 |---|---|---|---|
 | 1 | Browser console: *"blocked by CORS policy: No 'Access-Control-Allow-Origin'"* | `CORS_ORIGINS` doesn't exactly match the site's origin (http vs https, `www`, a preview URL) | Set the exact Vercel URL on Render. A trailing `/` is stripped for you. Check the value in the console error. |
 | 2 | Every page errors; Network tab shows calls to `127.0.0.1` or `undefined/api/v1` | `VITE_API_URL` not set at build time, or changed without redeploying | Set it in Vercel and **redeploy**. Our build now fails if it's missing. |
-| 3 | `/explore` works by clicking, but **404 after refresh** on Vercel | Vercel looks for a file `/explore`; it's a client-side route | `frontend/vercel.json` rewrites to `index.html`. Root Directory must be `frontend` so Vercel finds it. |
+| 3 | `/map` works by clicking, but **404 after refresh** on Vercel | Vercel looks for a file `/map`; it's a client-side route | `frontend/vercel.json` rewrites to `index.html`. Root Directory must be `frontend` so Vercel finds it. |
 | 4 | Render: *"No open ports detected"*, deploy times out | Server bound to `127.0.0.1` or a fixed port | Bind `0.0.0.0:$PORT`. The Dockerfile's `CMD` does this. |
 | 5 | Build: *"COPY failed … not found"*, or startup: `FileNotFoundError: …aqi_daily.parquet` | Wrong build context, or files not committed or excluded by `.dockerignore` | Build context = repo root (`dockerContext: .`). Commit `models/` and `data/processed/`. |
 | 6 | Render: *"Ran out of memory (used over 512Mi)"*, restarts | Free plan = 512 MB. Locally the API uses ~345 MB | Keep `--workers 1`. Don't add workers. (SHAP is already imported only on the first /forecast call; the 345 MB was measured after one.) If it still happens, drop SHAP drivers or move to a paid instance. |
@@ -132,8 +137,9 @@ Replace the names with yours.
 | `/api/v1/forecast/Delhi` | persistence forecast + model + drivers |
 | `/api/v1/hidden-risk/matrix` | seasons × cities cells |
 | `/api/v1/live/Bengaluru` | 200 with keys; 503 "not configured" without |
+| `/api/v1/live/Delhi/stations` | each CPCB station with its position, AQI and pollutants |
 
-**Frontend** (`https://air-gaurd-hazel.vercel.app`): `/`, `/cities` (open directly + refresh), `/insights`, `/about`.
+**Frontend** (`https://air-gaurd-hazel.vercel.app`): `/`, `/map`, `/cities` (open directly + refresh), `/insights`, `/about`.
 
 **CORS** (should print NO `access-control-allow-origin` line for a foreign site):
 ```powershell
