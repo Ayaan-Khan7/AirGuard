@@ -5,7 +5,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
-from app.schemas.aqi import AQIResult
+from app.schemas.aqi import AQIResult, SubIndex
 from app.schemas.cities import HiddenRiskStats
 
 
@@ -106,6 +106,26 @@ class LiveResponse(BaseModel):
     provider_aqi: dict[str, Any] | None
     cpcb: AQIResult
     caveats: list[str]
+
+
+class Station(BaseModel):
+    name: str
+    latitude: float | None = Field(description="null if CPCB gives no position")
+    longitude: float | None
+    measured_at: datetime
+    aqi: int = Field(description="The station's AQI: its highest sub-index (24-hour averages; CO and O3: 8-hour)")
+    category: str
+    dominant: str
+    sub_indices: list[SubIndex]
+
+
+class StationsResponse(BaseModel):
+    city: str
+    provider: str
+    measured_at: datetime | None
+    city_aqi: int = Field(description="Mean of the stations' AQIs")
+    cache_expires_in_seconds: int
+    stations: list[Station]
 
 
 class LiveForecastDay(BaseModel):

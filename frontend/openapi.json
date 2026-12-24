@@ -468,6 +468,51 @@
     }
    }
   },
+  "/api/v1/live/{city}/stations": {
+   "get": {
+    "tags": [
+     "aqi"
+    ],
+    "summary": "Each CPCB station in the city, with its own AQI and position",
+    "description": "The stations behind the city's AQI. Only CPCB's data has them: while a backup source is in\nuse this answers 503.",
+    "operationId": "live_stations_api_v1_live__city__stations_get",
+    "parameters": [
+     {
+      "name": "city",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "City name, case-insensitive, e.g. 'delhi'",
+       "title": "City"
+      },
+      "description": "City name, case-insensitive, e.g. 'delhi'"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/StationsResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/v1/live/{city}": {
    "get": {
     "tags": [
@@ -1638,6 +1683,124 @@
      "Post-monsoon"
     ],
     "title": "Season"
+   },
+   "Station": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "latitude": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Latitude",
+      "description": "null if CPCB gives no position"
+     },
+     "longitude": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Longitude"
+     },
+     "measured_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Measured At"
+     },
+     "aqi": {
+      "type": "integer",
+      "title": "Aqi",
+      "description": "The station's AQI: its highest sub-index (24-hour averages; CO and O3: 8-hour)"
+     },
+     "category": {
+      "type": "string",
+      "title": "Category"
+     },
+     "dominant": {
+      "type": "string",
+      "title": "Dominant"
+     },
+     "sub_indices": {
+      "items": {
+       "$ref": "#/components/schemas/SubIndex"
+      },
+      "type": "array",
+      "title": "Sub Indices"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "latitude",
+     "longitude",
+     "measured_at",
+     "aqi",
+     "category",
+     "dominant",
+     "sub_indices"
+    ],
+    "title": "Station"
+   },
+   "StationsResponse": {
+    "properties": {
+     "city": {
+      "type": "string",
+      "title": "City"
+     },
+     "provider": {
+      "type": "string",
+      "title": "Provider"
+     },
+     "measured_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Measured At"
+     },
+     "city_aqi": {
+      "type": "integer",
+      "title": "City Aqi",
+      "description": "Mean of the stations' AQIs"
+     },
+     "cache_expires_in_seconds": {
+      "type": "integer",
+      "title": "Cache Expires In Seconds"
+     },
+     "stations": {
+      "items": {
+       "$ref": "#/components/schemas/Station"
+      },
+      "type": "array",
+      "title": "Stations"
+     }
+    },
+    "type": "object",
+    "required": [
+     "city",
+     "provider",
+     "measured_at",
+     "city_aqi",
+     "cache_expires_in_seconds",
+     "stations"
+    ],
+    "title": "StationsResponse"
    },
    "SubIndex": {
     "properties": {

@@ -7,6 +7,7 @@ import { Loading, WakeUpBanner } from './ui'
 
 const LINKS = [
   { to: '/', label: 'Now' },
+  { to: '/map', label: 'Map' },
   { to: '/cities', label: 'Cities' },
   { to: '/insights', label: 'Insights' },
   { to: '/about', label: 'About' },

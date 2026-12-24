@@ -50,6 +50,10 @@ class NoProvidersConfigured(Exception):
     """No provider has an API key set."""
 
 
+class StationsUnavailable(Exception):
+    """The current reading isn't CPCB's, so there are no per-station AQIs."""
+
+
 class ForecastUnavailable(Exception):
     """No forecast source worked for this city."""
 
@@ -71,6 +75,7 @@ class LiveReading:
     provider_aqi: dict | None = None          # the provider's own index, for transparency
     city_aqi: int | None = None               # CPCB only: the city's AQI (mean of its stations)
     location: tuple[float, float] | None = None   # CPCB only: the middle of its stations
+    station_readings: list[dict] = field(default_factory=list)   # CPCB only: each station's own AQI
     fetched_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
 
 
@@ -230,6 +235,15 @@ class LiveService:
             provider_aqi={"value": data.get("aqi"), "scale": "US EPA", "dominant": data.get("dominentpol")},
         )
 
+    # ------------------------------------------------------------ stations --
+    async def stations(self, city: str) -> tuple[LiveReading, float]:
+        """The reading behind /live/{city}, if it has CPCB's stations (no extra provider call).
+        Returns (reading, seconds_until_cache_expires)."""
+        reading, _, expires_in = await self.get(city)
+        if not reading.station_readings:
+            raise StationsUnavailable(f"Station readings for {city} come from CPCB, which isn't available right now.")
+        return reading, expires_in
+
     # ------------------------------------------------------------ forecast --
     async def forecast(self, city: str) -> tuple[dict, float]:
         """Coming days: Open-Meteo corrected with CPCB, else WAQI's forecast.
@@ -367,6 +381,20 @@ class LiveService:
         )
 
 
+def station_reading(name: str, subs: dict[str, float], measured_at: datetime, place: tuple[float, float] | None) -> dict:
+    """One CPCB station: its AQI (the highest sub-index) and each pollutant."""
+    value = aqi.round_half_up(min(max(subs.values()), aqi.AQI_MAX))
+    return {
+        "name": name, "latitude": place and place[0], "longitude": place and place[1], "measured_at": measured_at,
+        "aqi": value, "category": aqi.category(value), "dominant": max(subs, key=subs.get),
+        "sub_indices": [
+            {"pollutant": p, "concentration": round(hidden_risk.concentration_at(p, min(v, aqi.AQI_MAX)), 3), "unit": aqi.UNITS[p],
+             "averaging_hours": aqi.AVERAGING_HOURS[p], "sub_index": v, "sub_index_rounded": aqi.round_half_up(v)}
+            for p, v in subs.items()
+        ],
+    }
+
+
 def cpcb_city_reading(rows: list[dict], oldest: datetime) -> LiveReading:
     """CPCB's station rows (one per station and pollutant) -> one reading for the city.
 
@@ -388,9 +416,11 @@ def cpcb_city_reading(rows: list[dict], oldest: datetime) -> LiveReading:
             stations.setdefault(row["station"], {})[pollutant] = float(value)
             updated[row["station"]] = when
             try:
-                places[row["station"]] = float(row["latitude"]), float(row["longitude"])
+                place = float(row["latitude"]), float(row["longitude"])
             except (KeyError, TypeError, ValueError):
-                pass                       # some stations have no position
+                continue                   # some stations have no position
+            if 6 <= place[0] <= 38 and 68 <= place[1] <= 98:      # inside India's bounding box, so not 0,0
+                places[row["station"]] = place
     if newest is None:
         raise ProviderError("no usable pollutant values")
     if not stations:
@@ -414,6 +444,7 @@ def cpcb_city_reading(rows: list[dict], oldest: datetime) -> LiveReading:
         measured_at=max(updated[name] for name in valid),
         stations=sorted(valid),
         location=(mean([x for x, _ in located]), mean([y for _, y in located])) if located else None,
+        station_readings=[station_reading(name, subs, updated[name], places.get(name)) for name, subs in sorted(valid.items())],
         city_aqi=aqi.round_half_up(mean([max(s.values()) for s in valid.values()])),
         concentration_source="Estimated: CPCB publishes sub-indices of 24-hour (CO and O3: 8-hour) averages; "
                              "their mean over the stations is converted back with CPCB's breakpoint table.",

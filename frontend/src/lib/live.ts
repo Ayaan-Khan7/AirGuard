@@ -21,6 +21,10 @@ function staleHours(errors: string[]): number | null {
 /** True for messages that mean the provider could not be reached, as opposed to having no usable data. */
 const isOutage = (e: string) => /timed out|connection failed|HTTP \d+/.test(e)
 
+/** True when CPCB itself has nothing usable for a city, whatever the backup sources said. */
+export const cpcbHasNoStations = (error: unknown) => error instanceof ApiError
+  && (error.status === 503 || (error.status === 502 && providerErrors(error.detail).some((e) => e.startsWith('cpcb:') && !isOutage(e))))
+
 /** A friendly sentence for a failed /live request. */
 export function liveErrorText(error: unknown): string {
   if (error instanceof ApiError) {

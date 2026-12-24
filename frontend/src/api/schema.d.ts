@@ -204,6 +204,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/live/{city}/stations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Each CPCB station in the city, with its own AQI and position
+         * @description The stations behind the city's AQI. Only CPCB's data has them: while a backup source is in
+         *     use this answers 503.
+         */
+        get: operations["live_stations_api_v1_live__city__stations_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/live/{city}": {
         parameters: {
             query?: never;
@@ -659,6 +680,52 @@ export interface components {
          * @enum {string}
          */
         Season: "Winter" | "Pre-monsoon" | "Monsoon" | "Post-monsoon";
+        /** Station */
+        Station: {
+            /** Name */
+            name: string;
+            /**
+             * Latitude
+             * @description null if CPCB gives no position
+             */
+            latitude: number | null;
+            /** Longitude */
+            longitude: number | null;
+            /**
+             * Measured At
+             * Format: date-time
+             */
+            measured_at: string;
+            /**
+             * Aqi
+             * @description The station's AQI: its highest sub-index (24-hour averages; CO and O3: 8-hour)
+             */
+            aqi: number;
+            /** Category */
+            category: string;
+            /** Dominant */
+            dominant: string;
+            /** Sub Indices */
+            sub_indices: components["schemas"]["SubIndex"][];
+        };
+        /** StationsResponse */
+        StationsResponse: {
+            /** City */
+            city: string;
+            /** Provider */
+            provider: string;
+            /** Measured At */
+            measured_at: string | null;
+            /**
+             * City Aqi
+             * @description Mean of the stations' AQIs
+             */
+            city_aqi: number;
+            /** Cache Expires In Seconds */
+            cache_expires_in_seconds: number;
+            /** Stations */
+            stations: components["schemas"]["Station"][];
+        };
         /** SubIndex */
         SubIndex: {
             /** Pollutant */
@@ -1017,6 +1084,38 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["LiveForecastResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    live_stations_api_v1_live__city__stations_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description City name, case-insensitive, e.g. 'delhi' */
+                city: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StationsResponse"];
                 };
             };
             /** @description Validation Error */

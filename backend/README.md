@@ -30,6 +30,7 @@ Run the tests (from `backend\`): `python -m pytest -q`
 | GET | `/events/lockdown`, `/events/diwali` | Part 3 natural-experiment results |
 | GET | `/forecast/{city}?date=` | next-day forecast (persistence, plus the model with top SHAP drivers) |
 | GET | `/live/{city}` | latest readings → CPCB AQI (WAQI, then OpenAQ; cached; rate-limited) |
+| GET | `/live/{city}/stations` | each CPCB station's own AQI, pollutants and position (503 while a backup source is in use) |
 | GET | `/live/{city}/forecast` | estimated CPCB AQI for today and the coming days |
 | POST | `/aqi/calculate` | sub-indices, AQI, category, dominant pollutant, hidden-risk flag |
 

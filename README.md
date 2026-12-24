@@ -15,6 +15,8 @@ that happens, using 5½ years of CPCB data from 26 Indian cities.
   against its safe limit, an alert with safety steps when the AQI looks fine but a pollutant is high, and an estimate for the coming days (CPCB's
   reading, moved by Open-Meteo's forecast). The live AQI is CPCB's own 24-hour city average; if that is
   unavailable, the latest WAQI or OpenAQ reading is shown and labelled as such.
+* **Map:** any of the 26 cities coloured by pollution (where CPCB has stations reporting), with each station's own AQI, pollutants and safety steps, and the
+  station nearest to you or to any place you tap. Colours between stations are rough estimates.
 * **Cities:** daily AQI and pollutant history for 26 cities (2015–2020), with quick year buttons.
 * **Insights:** hidden-risk days by city and season, the 2020 COVID-19 lockdown, and Diwali.
 
@@ -85,4 +87,5 @@ Deployment steps: [DEPLOY.md](DEPLOY.md).
   (Government Open Data License - India), [World Air Quality Index Project](https://waqi.info) and [OpenAQ](https://openaq.org).
 * **Forecast:** [Open-Meteo](https://open-meteo.com) (CC BY 4.0), adjusted by this project; generated using Copernicus
   Atmosphere Monitoring Service (CAMS) information.
+* **Map:** © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, drawn with [Leaflet](https://leafletjs.com).
 * **AQI method, colours and health statements:** CPCB National Air Quality Index report.
