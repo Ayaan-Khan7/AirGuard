@@ -61,11 +61,12 @@ describe('Home (live air quality)', () => {
     expect(screen.getByText(/Hidden risk:/)).toBeTruthy()
     expect(screen.getByText('142% of limit')).toBeTruthy()
     expect(screen.getByText(/28% of "okay" air days/)).toBeTruthy()
-    // Safety advice for a Moderate day, with the hidden-risk nudge.
+    // Safety advice for a Moderate day, with the pollutant alert and matching mask advice.
     expect(screen.getByText('Safety today')).toBeTruthy()
     expect(screen.getByText('OK to go out, take it easy')).toBeTruthy()
-    expect(screen.getByText(/A well-fitted N95 helps/)).toBeTruthy()
-    expect(screen.getByText(/lean towards the more careful advice/)).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'OK to go out, but PM2.5 is over its safe limit' })).toBeTruthy()
+    expect(screen.getAllByText(/Wear a well-fitted N95 outside/).length).toBe(2)      // alert and safety card agree
+    expect(screen.queryByText(/Optional\. A well-fitted/)).toBeNull()
     // The dial shows 183, and so do the five other city tiles.
     await waitFor(() => expect(screen.getAllByText('183').length).toBe(6))
   })
@@ -126,6 +127,7 @@ describe('Home (live air quality)', () => {
     mockApi(() => json(severe), () => json(mild))
     renderHome()
     await waitFor(() => expect(screen.getByText(/worse than today's forecast \(Moderate\)/)).toBeTruthy())
+    expect(screen.queryByLabelText('Pollutant alert')).toBeNull()       // the advice is already strict
     expect(screen.getAllByText('Stay indoors').length).toBe(2)          // safety card and today's tile
     expect(screen.queryByText('OK to go out, take it easy')).toBeNull()
   })

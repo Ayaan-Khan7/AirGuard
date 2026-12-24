@@ -7,7 +7,8 @@ import { Gauge } from '../components/Gauge'
 import { Button, Card, CategoryBadge, Loading, Pills, Skeleton } from '../components/ui'
 import { categoryOf, cityLabel, groupLabel, joinList, percentOfLimit, pollutantLabel, timeAgo, todayInIndia, type Category } from '../lib/aqi'
 import { CPCB_URL, LIVE_CITIES, adviceFor, liveErrorText, providerName, readingScope, type LiveCity } from '../lib/live'
-import { LEVEL_STYLE, SAFETY } from '../lib/safety'
+import { pollutantAlert, type PollutantAlert } from '../lib/alert'
+import { LEVEL_STYLE, SAFETY, type SafetyAdvice } from '../lib/safety'
 
 const STORAGE_KEY = 'airguard.city'
 
@@ -103,8 +104,10 @@ function NowCard({ city }: { city: LiveCity }) {
   const cpcb = d.cpcb
   const cat = cpcb.aqi != null ? categoryOf(cpcb.aqi) : undefined
   const advice = adviceFor(d)
+  const alert = advice && pollutantAlert(cpcb, advice.category)
   return (
     <>
+      {alert && <AlertCard alert={alert} hiddenRisk={cpcb.hidden_risk} />}
       <section aria-label={`Live air quality in ${cityLabel(city)}`}
         className="relative flex items-center overflow-hidden rounded-xl border border-line bg-surface/80 p-5 sm:p-6 lg:col-span-2">
         {/* A faint wash of the category colour: the only colour on the card besides the dial. */}
@@ -144,15 +147,6 @@ function NowCard({ city }: { city: LiveCity }) {
                 )}
               </>
             )}
-            {cpcb.hidden_risk.flag && (
-              <div className="mt-5 flex gap-3 rounded-lg border border-amber-400/25 bg-amber-400/[.07] p-3.5 text-sm">
-                <TriangleExclamationPoint className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" aria-hidden />
-                <p className="text-muted">
-                  <strong className="font-medium text-amber-200">Hidden risk:</strong> {joinList(cpcb.hidden_risk.groups_near_limit.map(groupLabel))} are
-                  all close to their limits at the same time. <Link to="/insights" className="font-medium text-fg underline decoration-line-strong underline-offset-2 hover:decoration-fg">What does this mean?</Link>
-                </p>
-              </div>
-            )}
             <dl className="mt-5 flex flex-wrap gap-x-5 gap-y-1.5 border-t border-line pt-4 text-xs text-subtle">
               <div className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" aria-hidden /><dt className="sr-only">Updated</dt><dd>Updated {timeAgo(d.measured_at)}</dd></div>
               <div className="flex min-w-0 items-center gap-1.5"><MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden /><dt className="sr-only">Station</dt><dd className="truncate" title={d.stations.join(', ')}>{d.stations.length > 3 ? `${d.stations.length} stations` : d.stations.join(', ')}</dd></div>
@@ -162,8 +156,41 @@ function NowCard({ city }: { city: LiveCity }) {
         </div>
       </section>
       <PollutantBars data={d} />
-      {advice && <SafetyCard category={advice.category} partial={advice.partial} basis={d.basis} hiddenRisk={cpcb.hidden_risk.flag} />}
+      {advice && <SafetyCard category={advice.category} partial={advice.partial} basis={d.basis} advice={alert?.advice} />}
     </>
+  )
+}
+
+/** Shown first when the AQI says going out is fine but a pollutant is over, or close to, its own limit. */
+function AlertCard({ alert, hiddenRisk }: { alert: PollutantAlert; hiddenRisk: LiveResponse['cpcb']['hidden_risk'] }) {
+  const over = alert.level === 'over'
+  return (
+    <section aria-label="Pollutant alert"
+      className={`rounded-xl border p-5 sm:p-6 lg:col-span-3 ${over ? 'border-amber-400/40 bg-amber-400/[.09]' : 'border-amber-400/20 bg-amber-400/[.04]'}`}>
+      <div className="flex gap-3.5">
+        <TriangleExclamationPoint className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" aria-hidden />
+        <div className="min-w-0 flex-1">
+          <h2 className="text-base leading-snug font-semibold text-amber-100 sm:text-lg">{alert.title}</h2>
+          <ul className="mt-3 flex flex-wrap gap-2 text-xs">
+            {alert.high.map((h) => (
+              <li key={h.pollutant} className="rounded-md border border-amber-400/25 px-2 py-1 text-amber-100">
+                {h.label}{h.percent != null && <span className="tabular-nums"> at {h.percent}% of the limit</span>}
+              </li>
+            ))}
+          </ul>
+          {hiddenRisk.flag && (
+            <p className="mt-3 text-sm text-muted">
+              <strong className="font-medium text-amber-200">Hidden risk:</strong> {joinList(hiddenRisk.groups_near_limit.map(groupLabel))} are
+              high at the same time, which the single AQI number doesn't show. <Link to="/insights" className="font-medium text-fg underline decoration-line-strong underline-offset-2 hover:decoration-fg">What does this mean?</Link>
+            </p>
+          )}
+          <p className="mt-4 text-[13px] font-medium text-fg">To stay safe</p>
+          <ul className="mt-1.5 grid list-disc gap-x-10 gap-y-1.5 pl-4 text-[13px] leading-relaxed text-muted marker:text-amber-300 lg:grid-cols-2">
+            {alert.measures.map((m) => <li key={m}>{m}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
   )
 }
 
@@ -210,8 +237,8 @@ function Verdict({ category, size = 'md' }: { category: Category; size?: 'sm' | 
 }
 
 /** What to do today: going out, masks, at home, and people who are more sensitive. */
-function SafetyCard({ category, partial, basis, hiddenRisk }: { category: Category; partial: boolean; basis: LiveResponse['basis']; hiddenRisk: boolean }) {
-  const a = SAFETY[category.name]
+function SafetyCard({ category, partial, basis, advice }: { category: Category; partial: boolean; basis: LiveResponse['basis']; advice?: SafetyAdvice }) {
+  const a = advice ?? SAFETY[category.name]
   const items = [
     { icon: Footprints, title: 'Going out', text: a.outdoors },
     { icon: Shield, title: 'Mask', text: a.mask },
@@ -234,7 +261,6 @@ function SafetyCard({ category, partial, basis, hiddenRisk }: { category: Catego
       </ul>
       <p className="mt-4 text-xs text-subtle">
         {partial && <span className="text-amber-200/90">Based on the few pollutants reported, so the air may be worse than this. </span>}
-        {hiddenRisk && <span className="text-amber-200/90">Several pollutants are high at once today, so lean towards the more careful advice. </span>}
         General guidance based on CPCB's health statements, not medical advice.
       </p>
     </Card>

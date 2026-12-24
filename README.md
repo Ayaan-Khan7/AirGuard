@@ -12,7 +12,7 @@ that happens, using 5½ years of CPCB data from 26 Indian cities.
 ## What's in the app
 
 * **Now:** live air quality for six major cities: an AQI dial, plain-language advice, each pollutant
-  against its safe limit, a hidden-risk warning, and an estimate for the coming days (CPCB's
+  against its safe limit, an alert with safety steps when the AQI looks fine but a pollutant is high, and an estimate for the coming days (CPCB's
   reading, moved by Open-Meteo's forecast). The live AQI is CPCB's own 24-hour city average; if that is
   unavailable, the latest WAQI or OpenAQ reading is shown and labelled as such.
 * **Cities:** daily AQI and pollutant history for 26 cities (2015–2020), with quick year buttons.
