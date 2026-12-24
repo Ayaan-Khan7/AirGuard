@@ -24,10 +24,8 @@ class Settings(BaseSettings):
     data_dir: Path = REPO_ROOT / "data" / "processed"
     model_dir: Path = REPO_ROOT / "models"
 
-    # Live data. Empty value = that provider is switched off.
-    # CPCB's feed needs no key but refuses servers outside India, so it is read through a small
-    # function on the website, which runs in Mumbai (frontend/api/cpcb.js).
-    cpcb_feed_url: str = "https://air-gaurd-hazel.vercel.app/api/cpcb"
+    # Live data. Empty key = that provider is switched off.
+    data_gov_api_key: str = ""                     # data.gov.in: CPCB's own feed
     waqi_token: str = ""
     openaq_api_key: str = ""
     live_providers: str = "cpcb,waqi,openaq"       # order = priority
