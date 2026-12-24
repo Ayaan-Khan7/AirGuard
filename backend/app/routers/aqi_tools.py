@@ -64,7 +64,7 @@ async def live(request: Request, city: str = Depends(city_name)):
         reading, cached, expires_in = await request.app.state.live.get(city)
     except NoProvidersConfigured:
         raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE,
-                            detail="Live data is not configured on this server (no DATA_GOV_API_KEY, WAQI_TOKEN or OPENAQ_API_KEY).")
+                            detail="Live data is not configured on this server (no CPCB_FEED_URL, WAQI_TOKEN or OPENAQ_API_KEY).")
     except AllProvidersFailed as e:
         raise HTTPException(status.HTTP_502_BAD_GATEWAY,
                             detail={"message": "All live data providers failed.", "errors": e.errors})

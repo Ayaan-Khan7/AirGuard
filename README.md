@@ -81,6 +81,6 @@ Deployment steps: [DEPLOY.md](DEPLOY.md).
 
 * **Data:** [Air Quality Data in India (2015–2020)](https://www.kaggle.com/datasets/rohanrao/air-quality-data-in-india)
   on Kaggle (CC0), compiled from Central Pollution Control Board (CPCB) data.
-* **Live data:** [CPCB via data.gov.in](https://www.data.gov.in/resource/real-time-air-quality-index-various-locations)
-  (Government Open Data License - India), [World Air Quality Index Project](https://waqi.info) and [OpenAQ](https://openaq.org).
+* **Live data:** [Central Pollution Control Board](https://airquality.cpcb.gov.in/ccr/),
+  [World Air Quality Index Project](https://waqi.info) and [OpenAQ](https://openaq.org).
 * **AQI method, colours and health statements:** CPCB National Air Quality Index report.
