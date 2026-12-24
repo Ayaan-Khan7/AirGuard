@@ -6,7 +6,7 @@ import { StationMap } from '../components/StationMap'
 import { Button, Card, CategoryBadge, Loading, PageHeader, SearchSelect } from '../components/ui'
 import { pollutantAlert } from '../lib/alert'
 import { CATEGORIES, categoryOf, cityLabel, percentOfLimit, pollutantLabel, timeAgo } from '../lib/aqi'
-import { ALL_CITIES, cityNear, cityWithState } from '../lib/cities'
+import { ALL_CITIES, cityNear, citySearchNames, cityWithState } from '../lib/cities'
 import { cpcbHasNoStations, liveErrorText } from '../lib/live'
 import { SAFETY } from '../lib/safety'
 import { FAR_KM, OUTSIDE_KM, formatKm, hasPlace, lacksPm25, nearestStation, stationName, type Point, type Station } from '../lib/stations'
@@ -65,7 +65,7 @@ export function MapPage() {
         intro="A city's AQI is an average. See how pollution varies across the city, and find the monitoring station nearest to you."
         actions={(
           <div className="flex w-full flex-wrap gap-2 sm:w-auto sm:flex-nowrap">
-            <SearchSelect label="City" placeholder="Search a city or state…" options={ALL_CITIES} value={city} render={cityWithState}
+            <SearchSelect label="City" placeholder="Search a city or state…" options={ALL_CITIES} value={city} render={cityWithState} otherNames={citySearchNames}
               onChange={(c) => { setMe(null); setMessage(''); open(c) }} />
             <Button variant="secondary" className="shrink-0 whitespace-nowrap" icon={<LocateFixed />} onClick={locate} disabled={locating}>{locating ? 'Locating…' : 'Near me'}</Button>
           </div>

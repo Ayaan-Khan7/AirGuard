@@ -104,6 +104,16 @@ describe('Station map', () => {
     await waitFor(() => expect(urls.at(-1)).toMatch(/\/live\/Mumbai\/stations$/))
   })
 
+  it.each([['Banglore', 'Bengaluru'], ['bombay', 'Mumbai'], ['Calcutta', 'Kolkata'], ['Madras', 'Chennai'], ['Gurgaon', 'Gurugram'], ['vizag', 'Visakhapatnam'], ['Trivandrum', 'Thiruvananthapuram']])(
+    'finds a city by another name: %s', async (typed, city) => {
+      renderMap()
+      fireEvent.click(await screen.findByRole('button', { name: 'City: Delhi' }))
+      fireEvent.change(screen.getByLabelText('Search city'), { target: { value: typed } })
+      expect(screen.getAllByRole('option')).toHaveLength(1)
+      fireEvent.keyDown(screen.getByLabelText('Search city'), { key: 'Enter' })
+      expect(screen.getByRole('heading', { level: 1 }).textContent).toContain(city)
+    })
+
   it('explains when CPCB has no station readings', async () => {
     renderMap(() => new Response(JSON.stringify({ detail: 'x' }), { status: 503 }))
     await waitFor(() => expect(screen.getByText(/no usable station readings for Delhi/)).toBeTruthy())

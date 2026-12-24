@@ -7,6 +7,7 @@ import type { Pollutant } from '../api/types'
 import { Card, CategoryBadge, ErrorState, Loading, PageHeader, Pills, QueryView, SearchSelect, Skeleton } from '../components/ui'
 import { CATEGORIES, MONTHS, POLLUTANT_INFO, categoryOf, cityLabel, pollutantLabel } from '../lib/aqi'
 import { CHART } from '../lib/chart'
+import { citySearchNames } from '../lib/cities'
 
 const MEASURES = ['aqi', 'PM2.5', 'PM10', 'NO2', 'O3_8h', 'CO_8h'] as const satisfies readonly Pollutant[]
 type Measure = (typeof MEASURES)[number]
@@ -32,7 +33,7 @@ export function Cities() {
     <>
       <PageHeader eyebrow="History · 2015–2020" title="Explore a city" intro="How clean or polluted a city's air was, day by day."
         actions={<SearchSelect label="City" value={city} options={cities.data?.cities.map((c) => c.name) ?? [city]}
-          onChange={(c) => update({ city: c })} render={cityLabel} disabled={!cities.data} placeholder="Search 26 cities…" />} />
+          onChange={(c) => update({ city: c })} render={cityLabel} otherNames={citySearchNames} disabled={!cities.data} placeholder="Search 26 cities…" />} />
 
       <Summary city={city} />
 
