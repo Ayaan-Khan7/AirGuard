@@ -16,8 +16,8 @@ services:
       # Secrets are never written in this file.
       - key: CORS_ORIGINS          # your Vercel URL, e.g. https://air-gaurd-hazel.vercel.app (no trailing slash)
         sync: false
-      - key: CPCB_FEED_URL         # CPCB's official data, through the website's function in Mumbai
-        value: https://air-gaurd-hazel.vercel.app/api/cpcb
+      - key: DATA_GOV_API_KEY      # CPCB's official data, from data.gov.in
+        sync: false
       - key: WAQI_TOKEN
         sync: false
       - key: OPENAQ_API_KEY

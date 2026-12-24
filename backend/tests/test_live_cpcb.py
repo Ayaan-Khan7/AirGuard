@@ -1,11 +1,10 @@
-"""/live from CPCB's own data (its public feed): city AQI, averaging, stale data and fallback."""
+"""/live from CPCB's own data (data.gov.in): city AQI, averaging, stale data and fallback."""
 from datetime import datetime, timedelta
 
 import httpx
 import pytest
 
 from app.services.live import IST
-from tests.conftest import CPCB_FEED
 
 API = "/api/v1"
 
@@ -22,62 +21,63 @@ BENGALURU = {
 }
 
 
-def city_xml(stations: dict, city="Bengaluru", hours_old: float = 0.5) -> str:
-    """Same shape as CPCB's feed (checked against the real one)."""
+def rows(stations: dict, hours_old: float = 0.5) -> list[dict]:
     when = (datetime.now(IST) - timedelta(hours=hours_old)).strftime("%d-%m-%Y %H:%M:%S")
-    body = "".join(
-        f'<Station id="{name}" lastupdate="{when}" latitude="12.9" longitude="77.6">'
-        + "".join(f'<Pollutant_Index id="{p}" Min="1" Max="500" Avg="{v}" Hourly_sub_index="9"/>' for p, v in values.items())
-        + '<Air_Quality_Index Value="1" Predominant_Parameter="PM10"/></Station>'
-        for name, values in stations.items())
-    return f'<City id="{city}">{body}</City>'
+    return [{"city": "Bengaluru", "station": name, "last_update": when, "pollutant_id": p,
+             "min_value": v, "max_value": v, "avg_value": v}
+            for name, values in stations.items() for p, v in values.items()]
 
 
-def reply(*cities: str):
-    xml = f'<AqIndex><Country id="India"><State id="S">{"".join(cities)}</State></Country></AqIndex>'
-    return lambda req: httpx.Response(200, text=xml)
+def reply(records: list[dict]):
+    """data.gov.in's behaviour: honours limit and offset, reports the total."""
+    def handler(request: httpx.Request) -> httpx.Response:
+        q = request.url.params
+        start = int(q["offset"])
+        return httpx.Response(200, json={"total": len(records), "records": records[start:start + int(q["limit"])]})
+    return handler
 
 
 @pytest.fixture
 def cpcb_client(make_client):
-    return make_client(cpcb_feed_url=CPCB_FEED)
+    return make_client(data_gov_api_key="SECRET-KEY")
 
 
 def test_city_aqi_matches_cpcb_dashboard(cpcb_client, network):
-    network.cpcb = reply(city_xml(BENGALURU))
+    network.cpcb = reply(rows(BENGALURU))
     body = cpcb_client.get(f"{API}/live/bengaluru").json()
     assert body["provider"] == "cpcb" and body["basis"] == "city_24h"
     assert body["cpcb"]["aqi"] == 110 and body["cpcb"]["category"] == "Moderate" and body["cpcb"]["valid"] is True
     assert len(body["stations"]) == 8
     assert "8 CPCB station" in body["caveats"][0]
     assert not any("waqi" in u for u in network.calls)
+    assert "filters%5Bcity%5D=Bengaluru" in network.calls[0]
 
 
 def test_stations_without_a_valid_aqi_are_left_out(cpcb_client, network):
-    network.cpcb = reply(city_xml({
+    network.cpcb = reply(rows({
         "Good station": {"PM2.5": "100", "PM10": "60", "OZONE": "20"},
         "Other station": {"PM2.5": "201", "PM10": "60", "OZONE": "NA", "NO2": "10"},
         "Too few": {"PM2.5": "400", "PM10": "NA", "OZONE": "20"},
         "No particles": {"CO": "400", "NO2": "20", "OZONE": "20"},
-    }, "Delhi"))
+    }))
     body = cpcb_client.get(f"{API}/live/Delhi").json()
     assert body["cpcb"]["aqi"] == 151                      # (100 + 201) / 2 = 150.5, rounded up
     assert body["stations"] == ["Good station", "Other station"]
 
 
-def test_only_the_requested_city_is_used(cpcb_client, network):
-    other = {"X": {"PM2.5": "400", "PM10": "60", "OZONE": "20"}}
-    network.cpcb = reply(city_xml(other, "Delhi"), city_xml(BENGALURU))
+def test_all_pages_are_read(cpcb_client, network, monkeypatch):
+    monkeypatch.setattr("app.services.live.CPCB_PAGE", 10)
+    network.cpcb = reply(rows(BENGALURU))
     assert cpcb_client.get(f"{API}/live/Bengaluru").json()["cpcb"]["aqi"] == 110
-    assert cpcb_client.get(f"{API}/live/Delhi").json()["cpcb"]["aqi"] == 400
+    assert len(network.calls) == 6                         # 56 rows
 
 
 @pytest.mark.parametrize("cpcb", [
-    reply(),
-    reply(city_xml({"Too few": {"PM2.5": "90"}})),
-    reply(city_xml(BENGALURU, hours_old=9)),
-    lambda req: httpx.Response(502, json={"error": "CPCB feed unavailable"}),
-    lambda req: httpx.Response(200, text="<!doctype html><p>down"),
+    reply([]),
+    reply(rows(BENGALURU, hours_old=9)),
+    lambda req: httpx.Response(429, json={"error": "Rate limit exceeded"}),
+    lambda req: httpx.Response(200, json={"error": "unexpected"}),
+    lambda req: httpx.Response(200, text="<html>down</html>"),
 ])
 def test_falls_back_to_waqi(cpcb_client, network, cpcb):
     network.cpcb = cpcb
@@ -88,12 +88,17 @@ def test_falls_back_to_waqi(cpcb_client, network, cpcb):
 def test_one_old_station_does_not_count(cpcb_client, network):
     fresh = {"Fresh": {"PM2.5": "100", "PM10": "60", "OZONE": "20"}}
     old = {"Old": {"PM2.5": "400", "PM10": "60", "OZONE": "20"}}
-    network.cpcb = reply(city_xml(fresh), city_xml(old, hours_old=9))
+    network.cpcb = reply(rows(fresh) + rows(old, hours_old=9))
     assert cpcb_client.get(f"{API}/live/Bengaluru").json()["cpcb"]["aqi"] == 100
 
 
-def test_works_without_any_api_key(make_client, network):
-    network.cpcb = reply(city_xml(BENGALURU))
-    client = make_client(cpcb_feed_url=CPCB_FEED, waqi_token="", openaq_api_key="")
-    assert client.get(f"{API}/health").json()["live_providers_enabled"] == ["cpcb"]
-    assert client.get(f"{API}/live/Bengaluru").json()["provider"] == "cpcb"
+def test_key_never_reaches_responses_or_logs(make_client, network, capsys):
+    client = make_client(data_gov_api_key="SECRET-KEY")        # created here so its logs are captured
+    network.cpcb = reply(rows(BENGALURU))
+    ok = client.get(f"{API}/live/Bengaluru").text
+    network.cpcb = network.waqi = lambda req: httpx.Response(500)
+    network.openaq_locations = lambda req: httpx.Response(500)
+    r = client.get(f"{API}/live/Delhi")
+    assert r.status_code == 502 and r.json()["detail"]["errors"][0] == "cpcb: HTTP 500"
+    logs = capsys.readouterr().out
+    assert "live provider failed" in logs and "SECRET-KEY" not in ok + r.text + logs

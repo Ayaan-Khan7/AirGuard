@@ -133,7 +133,7 @@ def test_simultaneous_requests_share_one_waqi_call():
 
     async def load_page():
         async with httpx.AsyncClient(transport=httpx.MockTransport(slow_waqi)) as http:
-            service = LiveService(Settings(_env_file=None, cpcb_feed_url="", waqi_token="x"), http)
+            service = LiveService(Settings(_env_file=None, waqi_token="x"), http)
             await asyncio.gather(service.get("Delhi"), service.get("Delhi"), service.forecast("Delhi"))
 
     asyncio.run(load_page())
