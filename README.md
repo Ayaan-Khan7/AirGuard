@@ -90,6 +90,12 @@ Deployment steps: [DEPLOY.md](DEPLOY.md).
 * The 80% "near the limit" threshold is a choice; the exact percentages change with it.
 * No weather data, so the lockdown and Diwali results are associations, not proof.
 
+## Contributing
+
+Contributions are welcome, including first ones. Start with [CONTRIBUTING.md](CONTRIBUTING.md) or pick an
+[open issue](https://github.com/Ayaan-Khan7/AirGuard/issues). The code is under the [MIT License](LICENSE); the data keeps
+its own terms, listed below.
+
 ## Credits
 
 * **Data:** [Air Quality Data in India (2015–2020)](https://www.kaggle.com/datasets/rohanrao/air-quality-data-in-india)
