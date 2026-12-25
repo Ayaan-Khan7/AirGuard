@@ -1,4 +1,5 @@
 import { QueryClientProvider } from '@tanstack/react-query'
+import { Analytics } from '@vercel/analytics/react'
 import { lazy } from 'react'
 import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router'
 import { queryClient } from './api/hooks'
@@ -37,6 +38,7 @@ export default function App() {
           </Route>
         </Routes>
       </BrowserRouter>
+      <Analytics />
     </QueryClientProvider>
   )
 }
